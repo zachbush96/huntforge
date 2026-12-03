@@ -2,10 +2,10 @@
 
 | Workflow | Trigger | Runner and permissions |
 | --- | --- | --- |
-| `release.yml` | Push to `main` or manual dispatch | GitHub-hosted Ubuntu. Read-only collection, Pages-only deployment and a separate archive job. |
+| `release.yml` | 8:15 a.m. and 6:15 p.m. Eastern daily, push to `main`, or manual dispatch | GitHub-hosted Ubuntu. Read-only collection, Pages-only deployment and a separate archive job. |
 | `engineering.yml` | Manual dispatch | GitHub-hosted Ubuntu. Read-only candidate and independent reproduction, then a constrained promotion job. |
 
-A push to `main` queues a GitHub Pages deployment. The new release goes live after collection and validation succeed. Manual releases use the same workflow.
+A push to `main` queues a GitHub Pages deployment. The new release goes live after collection and validation succeed. Manual and scheduled releases use the same workflow. Scheduled runs use `America/New_York` through daylight saving changes, collect from the approved public sources, and archive verified publications to `codex/publications`. The local Codex morning and evening jobs remain review-only and do not push local candidates or publish. Curated local changes still go through ordinary review.
 
 ```text
 gh workflow run release.yml --ref main
