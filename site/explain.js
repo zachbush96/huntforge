@@ -34,7 +34,7 @@ export function explainer() {
         <button class="btn" type="button" data-explain="cancel" hidden>Cancel request</button>
         <button class="btn" type="reset">Clear form</button>
       </div>
-      <p class="explain-status" role="status"></p>
+      <p class="explain-status" role="status" style="white-space: pre-wrap; overflow-wrap: anywhere"></p>
       <div class="explain-response" hidden>
         <h3>Model explanation</h3>
         <pre tabindex="0" aria-label="Model explanation"></pre>
@@ -72,6 +72,49 @@ function modelRequest(values, context) {
   return {model, messages, stream:false, ...(ollama ? {options} : options)};
 }
 
+function httpHint(code) {
+  return ({
+    400:"Check the model ID, API format and generation settings.",
+    401:"Check the API key and authentication header.",
+    403:"The server refused access. Check account permissions and server policy.",
+    404:"Check the full API route and model ID.",
+    405:"The endpoint does not accept POST. Check the API route.",
+    413:"The request is too large. Reduce the input size.",
+    415:"The endpoint does not accept the request content type.",
+    422:"The server rejected the request fields. Check the API format and model.",
+    429:"The server reached a rate or quota limit. Retry later.",
+    500:"The server reported an internal error.",
+    502:"The gateway did not receive a valid upstream response.",
+    503:"The service is unavailable.",
+    504:"The gateway timed out."
+  })[code] || "Check the endpoint documentation or ask its administrator.";
+}
+
+function networkHint(error, url) {
+  const crossOrigin = url.origin !== location.origin;
+  const lines = [
+    "Browser request failed before a readable response was available.",
+    "Browser error: " + (error instanceof Error ? error.name : "Unknown error"),
+    "Page origin: " + location.origin,
+    "Endpoint origin: " + url.origin,
+    "Browser online indicator: " + (navigator.onLine ? "online (not proof of connectivity)" : "offline"),
+    "Possible causes:"
+  ];
+  if (crossOrigin) lines.push(
+    "- CORS: the server must permit this page origin, POST, and the request headers. A cross-origin JSON POST normally requires an OPTIONS preflight.",
+    "- Browser or enterprise local-network access policy."
+  );
+  lines.push(
+    "- DNS, firewall, proxy, VPN or network connectivity.",
+    "- TLS certificate or HTTPS trust failure.",
+    "- An HTTP redirect (this client rejects redirects).",
+    "- Content Security Policy or browser security software.",
+    "The browser does not expose the exact network failure to JavaScript. These are possible causes, not confirmed findings.",
+    "Ask the endpoint administrator to check server and preflight logs. Test only from an approved network."
+  );
+  return lines.join("\n");
+}
+
 export async function explainResults(form, context) {
   if (requests.has(form)) return;
   const values = new FormData(form);
@@ -102,6 +145,8 @@ export async function explainResults(form, context) {
   const controller = new AbortController();
   requests.set(form,controller);
   const timeout = setTimeout(()=>controller.abort("timeout"),Number(values.get("timeout"))*1000);
+  const started = performance.now();
+  const elapsed = () => `${((performance.now() - started) / 1000).toFixed(1)} seconds`;
   status.textContent = `Waiting for ${url.host}…`;
   submit.disabled = true;
   cancel.hidden = false;
@@ -111,23 +156,29 @@ export async function explainResults(form, context) {
       credentials:"omit", redirect:"error", cache:"no-store", referrerPolicy:"no-referrer"
     });
     if (!response.ok) {
-      status.textContent = `The endpoint returned HTTP ${response.status}. Check its URL, model and authentication settings.`;
+      status.textContent = `HTTP ${response.status} after ${elapsed()}. The browser received a readable HTTP response.\n${httpHint(response.status)}\nEndpoint origin: ${url.origin}`;
       return;
     }
-    const payload = await response.json().catch(()=>null);
+    let payload;
+    try { payload = await response.json(); }
+    catch (error) {
+      if (controller.signal.aborted || error instanceof TypeError) throw error;
+      status.textContent = `HTTP ${response.status} after ${elapsed()}, but the response is not valid JSON. Check for a login page, incorrect API route or incompatible response format.`;
+      return;
+    }
     if (controller.signal.aborted) throw controller.signal.reason;
     const message = values.get("format") === "ollama" ? payload?.message?.content : payload?.choices?.[0]?.message?.content;
     if (typeof message !== "string" || !message.trim()) {
-      status.textContent = "The endpoint returned no readable model text. Check the API format.";
+      status.textContent = `HTTP ${response.status} after ${elapsed()}. The response contains valid JSON but no readable model text. Check the API format, model output and endpoint documentation.`;
       return;
     }
     result.textContent = message;
     responseArea.hidden = false;
     status.textContent = "Explanation ready.";
-  } catch {
+  } catch (error) {
     status.textContent = controller.signal.aborted ?
-      controller.signal.reason === "timeout" ? "The request timed out." : "Request canceled." :
-      "Could not reach the endpoint. Check the URL, browser network permissions and whether the server allows requests from this site (CORS).";
+      controller.signal.reason === "timeout" ? `Request timed out after ${elapsed()}. The server, network or browser did not complete the request within the configured limit.` : "Request canceled." :
+      networkHint(error, url) + "\nElapsed: " + elapsed();
   } finally {
     clearTimeout(timeout);
     requests.delete(form);

@@ -1,0 +1,85 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-136716"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-02",
+      "epss": "0.055590000",
+      "percentile": "0.930360000"
+    },
+    {
+      "date": "2026-12-01",
+      "epss": "0.05559000",
+      "percentile": "0.93024000"
+    },
+    {
+      "date": "2026-11-30",
+      "epss": "0.05483000",
+      "percentile": "0.93556000"
+    },
+    {
+      "date": "2026-11-29",
+      "epss": "0.05461000",
+      "percentile": "0.93528000"
+    },
+    {
+      "date": "2026-11-28",
+      "epss": "0.05461000",
+      "percentile": "0.93526000"
+    },
+    {
+      "date": "2026-11-27",
+      "epss": "0.01212000",
+      "percentile": "0.68449000"
+    },
+    {
+      "date": "2026-11-26",
+      "epss": "0.01014000",
+      "percentile": "0.62273000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-11-27",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-136716",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-136716"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-03T02:23:33Z",
+  "hunts": [],
+  "id": "HF-INT-764B453DF8989E",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Core",
+  "published": "2026-11-27",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-5ABBA85A00D3C9",
+    "HF-INT-A939823268298B"
+  ],
+  "release_id": "hf-20261202-84cb7c98d08c",
+  "remediation_due": "2026-11-30",
+  "retrieved": "2026-12-03T02:55:03Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "82fabb4364b64f64be76f99a607fd716337d6b1005a581a38871da2c8350c6df",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-136716",
+  "status": "active",
+  "summary": "CISA added CVE-2026-136716 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-11-30.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+  "updated": "2026-12-03T02:23:33Z",
+  "vendor": "Drupal"
+}
