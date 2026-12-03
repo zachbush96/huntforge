@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '15 8,18 * * *'
+      timezone: 'America/New_York'
 
 concurrency:
   group: huntforge-publication
