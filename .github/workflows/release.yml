@@ -4,7 +4,9 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '15 8,18 * * *'
+    - cron: '17 8 * * *'
+      timezone: 'America/New_York'
+    - cron: '17 18 * * *'
       timezone: 'America/New_York'
 
 concurrency:
