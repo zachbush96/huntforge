@@ -1,0 +1,64 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-129243"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-03",
+      "epss": "0.711950000",
+      "percentile": "0.994190000"
+    },
+    {
+      "date": "2026-12-02",
+      "epss": "0.71195000",
+      "percentile": "0.99417000"
+    },
+    {
+      "date": "2026-12-01",
+      "epss": "0.71195000",
+      "percentile": "0.99417000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-11-27",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-129243",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-129243"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-03T02:23:33Z",
+  "hunts": [],
+  "id": "HF-INT-CD2D7379B572AA",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "GeoServer",
+  "published": "2026-11-27",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-A939823268298B"
+  ],
+  "release_id": "hf-20261203-08acdaf4af50",
+  "remediation_due": "2026-11-30",
+  "retrieved": "2026-12-04T02:22:21Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "8cfc8dd5d3268ccc1f12cb4754540a3d4096b26c958f83f7bdb2e6e12c09577e",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-129243",
+  "status": "active",
+  "summary": "CISA added CVE-2026-129243 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-11-30.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+  "updated": "2026-12-03T02:23:33Z",
+  "vendor": "OSGeo"
+}
