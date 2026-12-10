@@ -1,6 +1,6 @@
 {
   "accepted": 44,
-  "changes": 1,
+  "changes": 24,
   "engine": {
     "calls": 0,
     "cost_usd": 0,
@@ -10,7 +10,7 @@
     "tokens": 0,
     "type": "deterministic reviewed rules"
   },
-  "finished": "2026-12-09T07:44:13Z",
+  "finished": "2026-12-10T04:10:17Z",
   "quarantined": [],
   "schema_version": 1,
   "sources": [
@@ -20,30 +20,30 @@
       "first_available": "2021-11-03",
       "id": "cisa-kev",
       "name": "CISA KEV",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "snapshot": "2026-12-08T17:37:16.9325Z",
       "state": "live"
     },
     {
       "count": 46,
-      "coverage": "partial",
+      "coverage": "full",
       "coverage_note": "Scoped to 46 CVEs with available KEV-linked scores.",
       "first_available": "2026-11-09",
       "id": "first-epss",
       "name": "FIRST EPSS",
-      "retrieved": "2026-12-09T07:44:08Z",
-      "score_days": 30,
-      "snapshot": "2026-12-08",
+      "retrieved": "2026-12-10T04:10:06Z",
+      "score_days": 31,
+      "snapshot": "2026-12-09",
       "state": "live"
     },
     {
-      "count": 35,
+      "count": 36,
       "coverage": "full",
       "coverage_note": "Coverage reflects available publisher feed entries. Includes the paginated CISA advisory archive.",
       "first_available": "2026-11-06",
       "id": "cisa-advisories",
       "name": "CISA Advisories",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -53,27 +53,27 @@
       "first_available": "2026-11-05",
       "id": "microsoft",
       "name": "Microsoft Security",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
-      "count": 10,
+      "count": 11,
       "coverage": "full",
       "coverage_note": "Coverage reflects available publisher feed entries.",
-      "first_available": "2026-10-06",
+      "first_available": "2026-10-08",
       "id": "ncsc",
       "name": "UK NCSC",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
       "count": 40,
       "coverage": "partial",
       "coverage_note": "Coverage reflects available publisher feed entries.",
-      "first_available": "2026-12-01",
+      "first_available": "2026-12-04",
       "id": "cert-fr",
       "name": "CERT-FR",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -83,17 +83,17 @@
       "first_available": "2026-09-29",
       "id": "unit-42",
       "name": "Unit 42",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
       "count": 9,
-      "coverage": "full",
+      "coverage": "partial",
       "coverage_note": "Coverage reflects available publisher feed entries. Includes Threat Advisories, Threat Spotlights and security research from the main Talos feed.",
-      "first_available": "2025-08-20",
+      "first_available": "2025-12-17",
       "id": "cisco-talos",
       "name": "Cisco Talos",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -103,7 +103,7 @@
       "first_available": "2026-11-05",
       "id": "fbi-flash",
       "name": "FBI FLASH / IC3",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -113,7 +113,7 @@
       "first_available": "2026-07-16",
       "id": "google-threat-intelligence",
       "name": "Google Threat Intelligence",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -123,7 +123,7 @@
       "first_available": "2026-10-29",
       "id": "securelist",
       "name": "Securelist",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -134,7 +134,7 @@
       "historical_count": 10,
       "id": "dfir-report",
       "name": "The DFIR Report",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -144,7 +144,7 @@
       "first_available": "2025-11-13",
       "id": "shadowserver",
       "name": "Shadowserver",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -154,7 +154,7 @@
       "first_available": "2026-01-26",
       "id": "greynoise",
       "name": "GreyNoise",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "state": "live"
     },
     {
@@ -163,12 +163,12 @@
       "coverage_note": "Current Enterprise snapshot.",
       "id": "mitre",
       "name": "MITRE ATT&CK®",
-      "retrieved": "2026-12-09T07:44:08Z",
+      "retrieved": "2026-12-10T04:10:06Z",
       "snapshot": "2026-11-05T15:11:27.678Z",
       "state": "live"
     }
   ],
-  "started": "2026-12-09T07:44:08Z",
+  "started": "2026-12-10T04:10:06Z",
   "status": "passed",
   "window": {
     "from": "2026-11-09",
