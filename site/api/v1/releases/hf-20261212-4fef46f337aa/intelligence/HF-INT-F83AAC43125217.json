@@ -1,0 +1,94 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-80325"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-11",
+      "epss": "0.324360000",
+      "percentile": "0.984270000"
+    },
+    {
+      "date": "2026-12-10",
+      "epss": "0.32436000",
+      "percentile": "0.98394000"
+    },
+    {
+      "date": "2026-12-09",
+      "epss": "0.32436000",
+      "percentile": "0.98391000"
+    },
+    {
+      "date": "2026-12-08",
+      "epss": "0.32436000",
+      "percentile": "0.98380000"
+    },
+    {
+      "date": "2026-12-07",
+      "epss": "0.03063000",
+      "percentile": "0.88074000"
+    },
+    {
+      "date": "2026-12-06",
+      "epss": "0.03063000",
+      "percentile": "0.88063000"
+    },
+    {
+      "date": "2026-12-05",
+      "epss": "0.02859000",
+      "percentile": "0.87223000"
+    },
+    {
+      "date": "2026-12-04",
+      "epss": "0.00697000",
+      "percentile": "0.54434000"
+    },
+    {
+      "date": "2026-12-03",
+      "epss": "0.00697000",
+      "percentile": "0.54428000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-04",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-80325",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-80325"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-05T04:26:43Z",
+  "hunts": [],
+  "id": "HF-INT-F83AAC43125217",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "PingIDM",
+  "published": "2026-12-04",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-B9E90EDBBEED78"
+  ],
+  "release_id": "hf-20261212-4fef46f337aa",
+  "remediation_due": "2026-12-07",
+  "retrieved": "2026-12-12T06:33:58Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "7f3dd1457daeccafea615430ff23ec93d46b78907b489f18ffe1c5bf4286186a",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-80325",
+  "status": "active",
+  "summary": "CISA added CVE-2026-80325 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-07.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+  "updated": "2026-12-05T04:26:43Z",
+  "vendor": "Ping Identity"
+}
