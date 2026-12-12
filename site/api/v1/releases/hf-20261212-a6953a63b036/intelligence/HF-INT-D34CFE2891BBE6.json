@@ -1,0 +1,59 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-0342"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-11",
+      "epss": "0.016110000",
+      "percentile": "0.771640000"
+    },
+    {
+      "date": "2026-12-10",
+      "epss": "0.00426000",
+      "percentile": "0.38758000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-10",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-0342",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-0342"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-11T06:37:00Z",
+  "hunts": [],
+  "id": "HF-INT-D34CFE2891BBE6",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "PAN-OS",
+  "published": "2026-12-10",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-DC2B27CA8FADED"
+  ],
+  "release_id": "hf-20261212-a6953a63b036",
+  "remediation_due": "2026-12-24",
+  "retrieved": "2026-12-12T12:21:51Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "b8af58ed829b9dd2121875729735d0abc92b60f67b779b624d7400d10a47370e",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-0342",
+  "status": "active",
+  "summary": "CISA added CVE-2026-0342 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-24.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+  "updated": "2026-12-11T06:37:00Z",
+  "vendor": "Palo Alto Networks"
+}
