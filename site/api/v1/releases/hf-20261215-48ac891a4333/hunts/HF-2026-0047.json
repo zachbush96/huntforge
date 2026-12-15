@@ -1,0 +1,147 @@
+{
+  "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+  "considerations": [
+    "Requires Windows process creation events with command line and executable path.",
+    "Review known incident response reproductions or software testing before escalating a match.",
+    "Correlate installer lineage, publisher-described startup artifacts and process-attributed connections. Record the installer hash from the local device if available."
+  ],
+  "description": "Find launches of the reported bundled Python client on monitored Windows endpoints.",
+  "evidence": [
+    {
+      "claim": "Microsoft observed trojanized Q-Dir or DesktopOK deliveries linked to a bundled Python backdoor, startup artifacts, campaign connections, and identifiable native plugin workers. The same report documents software discovery from the staged interpreter.",
+      "location": "Microsoft Defender XDR detections, Advanced hunting queries, and ATT&CK mapping",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-03",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+    }
+  ],
+  "expected_output": "One row per matching launch with the originating process, endpoint and script command line.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "The expected client script and campaign-specific interpreter path together support triage for Python backdoor execution.",
+  "id": "HF-2026-0047",
+  "indicator_ids": [
+    "HF-IOC-65A845F32B8FC1",
+    "HF-IOC-AE3E6436577925",
+    "HF-IOC-4A3FE227F288B6",
+    "HF-IOC-422E4FF6F9CA99",
+    "HF-IOC-83D014492A8823"
+  ],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceProcessEvents",
+  "profiles": [
+    "sentinel-endpoint",
+    "defender-xdr"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261215-48ac891a4333",
+  "research": "softwareok-observed-endpoint-and-network",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "c9b9eb7be2bcfbbb669562f5e7668e811c6c0fa1055934e4f617ee3688c84225",
+  "source_ids": [
+    "HF-INT-8A69CF54BBB274"
+  ],
+  "source_published": "2026-12-03",
+  "status": "partially_validated",
+  "tactic": "Execution",
+  "tags": [
+    "Execution",
+    "Malware",
+    "Persistence",
+    "Supply Chain"
+  ],
+  "technique": "T1059.006",
+  "title": "SoftwareOK Campaign Bundled Python Execution",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 20
+  },
+  "variants": {
+    "defender-xdr": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "14": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "3": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(3d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(3d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "30": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "7": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        }
+      },
+      "table": "DeviceProcessEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    },
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(1d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(1d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(14d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(14d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(3d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(3d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(7d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(7d)\n| where FileName in~ (\"python.exe\", \"pythonw.exe\")\n| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"\n| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceProcessEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
