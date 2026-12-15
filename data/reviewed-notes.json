@@ -1,4 +1,25 @@
 {
+  "HF-INT-01960D9D113FA0": {
+    "fields": {
+      "cves": [
+        "CVE-2026-132613"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-05 covers Schneider Electric PowerLogic Engineering Suite. Exposure of configuration data could lead to unauthorized access or changes.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-05"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-05 covers Schneider Electric PowerLogic Engineering Suite. Exposure of configuration data could lead to unauthorized access or changes."
+    },
+    "intake": "d8dda6995394ae5c63038d0b3359ef7b24273f09cdf7389776ee3b28e309dee1"
+  },
   "HF-INT-0578992C795C5F": {
     "fields": {
       "cves": [
@@ -21,6 +42,27 @@
       "title": "Critical Vulnerabilities Impacting ASP.NET and .NET Framework Require Immediate Patching"
     },
     "intake": "5fd3d986627c883c2bfdb29d6c0dc09fef1bbf65333b89eb040ee95624e3a465"
+  },
+  "HF-INT-05F7BB79E195B8": {
+    "fields": {
+      "cves": [
+        "CVE-2026-121879"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-12 covers Siemens SICAM FCM Configurator. Path traversal could overwrite local files.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-12 covers Siemens SICAM FCM Configurator. Path traversal could overwrite local files."
+    },
+    "intake": "a5dd849c8eb9cfe174bd70d4f19a48817179b77f06dc19e0e00a04b6dca7313c"
   },
   "HF-INT-09677AAA1284F1": {
     "fields": {
@@ -315,6 +357,28 @@
     },
     "intake": "1de7dde97bd74064595b18b4c8f49596f4569b448acd87edc6f08f5e976f7d60"
   },
+  "HF-INT-0B0740AAEB421A": {
+    "fields": {
+      "evidence": [
+        {
+          "claim": "CISA reports incidents involving agentic offensive frameworks. Its December 15 update points defenders to a Sigma rule for investigating suspicious activity.",
+          "location": "December 15 update, Purpose and detection resources",
+          "modified": "2026-12-15",
+          "observation_date": null,
+          "published": "2026-11-30",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        }
+      ],
+      "summary": "CISA reports incidents involving agentic offensive frameworks. Its December 15 update points defenders to a Sigma rule for investigating suspicious activity.",
+      "tags": [
+        "Agentic AI",
+        "APT Activity"
+      ]
+    },
+    "intake": "97031526d44236d04c6e36f9f05dae76d6181271290211a748cda81f347f81f6"
+  },
   "HF-INT-0B8D3EA54FAD42": {
     "fields": {
       "evidence": [
@@ -356,10 +420,13 @@
   },
   "HF-INT-0E3642A4EC95BD": {
     "fields": {
+      "cves": [
+        "CVE-2026-145693"
+      ],
       "evidence": [
         {
-          "claim": "CISA Adds One Known Exploited Vulnerability to Catalog",
-          "location": "Publisher feed entry",
+          "claim": "CISA reports active exploitation and added CVE-2026-145693 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
           "modified": null,
           "observation_date": null,
           "published": "2026-12-07",
@@ -368,9 +435,59 @@
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"
         }
       ],
-      "summary": "CISA announced the addition of Microsoft Exchange Server CVE-2026-145693 to its Known Exploited Vulnerabilities Catalog on December 7, 2026. The official catalog lists a December 10 remediation deadline for federal civilian agencies."
+      "summary": "CISA reports active exploitation and added CVE-2026-145693 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation"
+      ]
     },
-    "intake": "d743702d405f345b4f6b6cd4c795fa500be6c7619bb3a57d9d0ce9bb1c53c8cf"
+    "intake": "f741481e891396bcf6445d0287d855984b23de5f5245fe234b1d9afd77072e2d"
+  },
+  "HF-INT-0E57901BC8FE5A": {
+    "fields": {
+      "cves": [
+        "CVE-2026-127148"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-04 covers Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System. Review the embedded CODESYS Control runtime against the affected versions and vendor guidance.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-04 covers Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System. Review the embedded CODESYS Control runtime against the affected versions and vendor guidance."
+    },
+    "intake": "874c4e3189a6ccf235ec73af52308f14ff9209c3a86d65556e78e01bfcb54eaf"
+  },
+  "HF-INT-165729C3CBFBB2": {
+    "fields": {
+      "cves": [
+        "CVE-2026-131914",
+        "CVE-2026-132165",
+        "CVE-2026-132224"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA reports active exploitation and added CVE-2026-131914, CVE-2026-132165, CVE-2026-132224 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-11-24",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA reports active exploitation and added CVE-2026-131914, CVE-2026-132165, CVE-2026-132224 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation"
+      ]
+    },
+    "intake": "02e0aea99fd7d787a5a27a9e37114381d2591ad3ccc32fc62390d75f45e02517"
   },
   "HF-INT-18015ED04B3DBB": {
     "fields": {
@@ -726,6 +843,49 @@
       "summary": "CERT-FR identifies affected versions and points to the relevant vendor updates or mitigation guidance."
     },
     "intake": "cb0f063b30000f42cabd1c8c8b0bfa8ca88c08cbbe3a803486c4c161ea272308"
+  },
+  "HF-INT-1A4A41CFD9DEA6": {
+    "fields": {
+      "cves": [
+        "CVE-2026-125160",
+        "CVE-2026-61500"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA reports active exploitation and added CVE-2026-125160, CVE-2026-61500 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-11-30",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA reports active exploitation and added CVE-2026-125160, CVE-2026-61500 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation"
+      ]
+    },
+    "intake": "a14be83fe0bafd4347b79927376ceb66d6ce593b94edcc6eae3a6da272e86f77"
+  },
+  "HF-INT-1F17959F2EC8F4": {
+    "fields": {
+      "evidence": [
+        {
+          "claim": "The second Countershift guide recommends preventive controls for internet-facing services. It covers exposure management, access restrictions and monitoring before an analyst can respond.",
+          "location": "Page 1, How to use this guide, and controls 01 to 03",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "fbi-flash",
+          "source_id": "fbi-flash:261215",
+          "url": "https://www.ic3.gov/CSA/2026/261215.pdf"
+        }
+      ],
+      "summary": "The second Countershift guide recommends preventive controls for internet-facing services. It covers exposure management, access restrictions and monitoring before an analyst can respond."
+    },
+    "intake": "798cf9d1558ea16cd5d9fd3a128a574f382ca4e8f9f881467b6dd61939e60bd8"
   },
   "HF-INT-1FD98B9AABCDBD": {
     "fields": {
@@ -3933,6 +4093,32 @@
     },
     "intake": "300f9accc9b98c304796eab015b822dd7f57fc31742626fb67df059523bff813"
   },
+  "HF-INT-4C54A2C7E8508B": {
+    "fields": {
+      "cves": [
+        "CVE-2026-123903",
+        "CVE-2026-142119"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA added Broadcom VMware vCenter Server (CVE-2026-123903) and ONLYOFFICE Workspace (CVE-2026-142119) to KEV based on active exploitation.",
+          "location": "Alert introduction and list of catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA added Broadcom VMware vCenter Server (CVE-2026-123903) and ONLYOFFICE Workspace (CVE-2026-142119) to KEV based on active exploitation.",
+      "tags": [
+        "Exploitation",
+        "Identity"
+      ]
+    },
+    "intake": "a031004806b67b1f1a5e7003290c8b1ccfed5e34b609650319604d762fde6b6e"
+  },
   "HF-INT-4D14906EE81590": {
     "fields": {
       "cves": [
@@ -4344,6 +4530,27 @@
     },
     "intake": "59e7cf89f41135ded0a203e469fdeb0c3c54b810c976fbac363766413e92ea06"
   },
+  "HF-INT-5FE26E5E9285C8": {
+    "fields": {
+      "cves": [
+        "CVE-2026-111497"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-03 covers Schneider Electric Google Brotli Decoder. Check affected Schneider Electric products for vulnerable Brotli components, including dependencies in Node.js and .NET.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-03"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-03 covers Schneider Electric Google Brotli Decoder. Check affected Schneider Electric products for vulnerable Brotli components, including dependencies in Node.js and .NET."
+    },
+    "intake": "3e61ece684b0a9bcdd52e34dd12512db29531607c5443aa969d6c685270b57af"
+  },
   "HF-INT-601AFEF2470B21": {
     "fields": {
       "evidence": [
@@ -4402,6 +4609,49 @@
       "summary": "CERT-FR identifies HPE Aruba Networking Central On-Premises versions before 2.5.8.13 and publishes the affected version range and remediation reference."
     },
     "intake": "8cc8253bb00b61a9daf3a93a1e08c813c5ee729fa177b26e3a0d103a736b98fc"
+  },
+  "HF-INT-65A4B832B6A1C9": {
+    "fields": {
+      "cves": [
+        "CVE-2026-137897"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-18 covers Siemens debsbom. The download component may accept modified content because of insufficient checksum verification.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-18 covers Siemens debsbom. The download component may accept modified content because of insufficient checksum verification."
+    },
+    "intake": "7a5fad2a05cf0d5b9ab2113e0e4fe772ffcb47e1aeac8475b1a300916b7ba7c8"
+  },
+  "HF-INT-6825FD9BF9C77A": {
+    "fields": {
+      "cves": [
+        "CVE-2026-64978",
+        "CVE-2026-64979"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-14 covers Siemens SIMATIC S7 PLCs Web Server. The integrated web server may desynchronize requests when an HTTP proxy sits in front of the device.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-14 covers Siemens SIMATIC S7 PLCs Web Server. The integrated web server may desynchronize requests when an HTTP proxy sits in front of the device."
+    },
+    "intake": "c389ac8be085526fceb48b3b9635bd4981d094e223f90eb398e0d3508726dbbe"
   },
   "HF-INT-6BCF689CB95E7E": {
     "fields": {
@@ -4752,6 +5002,31 @@
     },
     "intake": "c65fa2dd39bcadf252ec2c0ceb3414d3fc8515b76188ade51cdfe29f172436e1"
   },
+  "HF-INT-75EA09EA3E752E": {
+    "fields": {
+      "cves": [
+        "CVE-2026-133968",
+        "CVE-2026-134624"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA reports active exploitation and added CVE-2026-133968, CVE-2026-134624 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-11-23",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/11/23/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/23/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA reports active exploitation and added CVE-2026-133968, CVE-2026-134624 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation"
+      ]
+    },
+    "intake": "d965932a9424d560839f67ed55b6c3fc6ce1c37f2718d4d020e4b687c36b5237"
+  },
   "HF-INT-77BE2728403084": {
     "fields": {
       "cves": [
@@ -5079,6 +5354,27 @@
     },
     "intake": "9933e5200d59776fe4e9b5f9ae8b0bd151ccdbe2ffabd65def454342572dfc33"
   },
+  "HF-INT-786DB45C3F33C3": {
+    "fields": {
+      "cves": [
+        "CVE-2026-146700"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSMA-26-349-01 covers Advance Care IP Nurse Call System. Remote changes to device settings may be possible without authentication.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01",
+          "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-349-01"
+        }
+      ],
+      "summary": "CISA advisory ICSMA-26-349-01 covers Advance Care IP Nurse Call System. Remote changes to device settings may be possible without authentication."
+    },
+    "intake": "1bcfe5f8c429b68acd2b332a5e85b45fbd041ab66b820f09d10ba83343d32987"
+  },
   "HF-INT-7AD813BD0E4038": {
     "fields": {
       "cves": [
@@ -5211,6 +5507,31 @@
       "summary": "CERT-FR identifies affected Siemens products versions or components and provides vendor remediation references."
     },
     "intake": "af79a077dcc8b30877def79f3728a4b1fbae3714f2de682570fc160aa6b4e171"
+  },
+  "HF-INT-81575871D4695B": {
+    "fields": {
+      "cves": [
+        "CVE-2026-103861",
+        "CVE-2026-103862",
+        "CVE-2026-33859",
+        "CVE-2026-33860",
+        "CVE-2026-33861"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-08 covers Siemens Polarion. Versions before V2512 may expose data or disrupt availability.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-08"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-08 covers Siemens Polarion. Versions before V2512 may expose data or disrupt availability."
+    },
+    "intake": "4deaa9126912cfa5e96ebcb30d734937b858f9c70178c9f1658fdd973f34f220"
   },
   "HF-INT-823810FCDBE016": {
     "fields": {
@@ -6626,6 +6947,45 @@
     },
     "intake": "578976316066993d83b48aa8e3754e49516d14a5ad1d83b4e225f13a93dd86bc"
   },
+  "HF-INT-88270F0824C67F": {
+    "fields": {
+      "cves": [
+        "CVE-2026-98432"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-11 covers Siemens SENTRON 7KT PAC1261 Data Manager. Review the Linux kernel networking component for a memory safety issue.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-11 covers Siemens SENTRON 7KT PAC1261 Data Manager. Review the Linux kernel networking component for a memory safety issue."
+    },
+    "intake": "fa0d80f61e65df3472b79b0713c130fa0bcd27bf628a69c6e03732cce5a11c3a"
+  },
+  "HF-INT-888EDCF3A7F069": {
+    "fields": {
+      "evidence": [
+        {
+          "claim": "The first Countershift guide asks service owners to identify essential systems, agree on response authority in advance and verify that protections reach every affected system.",
+          "location": "Page 1, The Countershift, and service readiness actions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-08",
+          "source": "fbi-flash",
+          "source_id": "fbi-flash:261208",
+          "url": "https://www.ic3.gov/CSA/2026/261208.pdf"
+        }
+      ],
+      "summary": "The first Countershift guide asks service owners to identify essential systems, agree on response authority in advance and verify that protections reach every affected system."
+    },
+    "intake": "b8688ef97ea42a9bc63ea875ab2201ec4fe5a12d68db4b20a5fb032a7e467157"
+  },
   "HF-INT-89245634A6D62B": {
     "fields": {
       "cves": [
@@ -6675,6 +7035,29 @@
       "summary": "CERT-FR identifies affected versions and points to the relevant vendor updates or mitigation guidance."
     },
     "intake": "3e93c0da0c5a291c860d51e617fddca9c379aa5926c92f896529e7ff723b50ed"
+  },
+  "HF-INT-8C92EE27DDF085": {
+    "fields": {
+      "cves": [
+        "CVE-2026-133110",
+        "CVE-2026-135681",
+        "CVE-2026-136204"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-13 covers Siemens SIMATIC S7 PLCs Web Server. The web server may retain active sessions or accept unintended writes. Review session handling and cross-site request protections.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-13 covers Siemens SIMATIC S7 PLCs Web Server. The web server may retain active sessions or accept unintended writes. Review session handling and cross-site request protections."
+    },
+    "intake": "75c3cd5ab980e3fda61179e02755cc4a76a58606ef3d621cde7cbcc384f90dda"
   },
   "HF-INT-8E9C53B469FAA4": {
     "fields": {
@@ -6946,6 +7329,75 @@
     },
     "intake": "bace17a2aa995403358bac11631e19d5dbc8108e20581b156d330c13f49f1b0f"
   },
+  "HF-INT-98C33E08F77542": {
+    "fields": {
+      "cves": [
+        "CVE-2026-121004",
+        "CVE-2026-121005"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-16 covers Siemens Tecnomatix Plant Simulation. Two file parsing issues affect the simulation application.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-16 covers Siemens Tecnomatix Plant Simulation. Two file parsing issues affect the simulation application."
+    },
+    "intake": "40a99d6ca6cce1aa208a0a05bb20d3bc6a737fd9dbfcea2500ed7d9a1f5efaf8"
+  },
+  "HF-INT-9E63F7F03D483C": {
+    "fields": {
+      "cves": [
+        "CVE-2026-101194",
+        "CVE-2026-101199"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-06 covers Siemens Building X Access for Android/iOS. The mobile app may mishandle OAuth authorization.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-06",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-06"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-06 covers Siemens Building X Access for Android/iOS. The mobile app may mishandle OAuth authorization."
+    },
+    "intake": "31953b43e247aa45e2e3a9814aa9c7613b803c3a15191270c4eaa2f1dd1de4a5"
+  },
+  "HF-INT-A3776969EA757F": {
+    "fields": {
+      "cves": [
+        "CVE-2026-2648",
+        "CVE-2026-4455",
+        "CVE-2026-6305",
+        "CVE-2026-6306",
+        "CVE-2026-6361"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-07 covers Siemens COMOS. Review the bundled PDFium component for memory safety issues.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-07 covers Siemens COMOS. Review the bundled PDFium component for memory safety issues."
+    },
+    "intake": "c17c62b60acafcd8337b2a20daea8c5fb5e28bb38d2ddc4e1684c73c29febaa1"
+  },
   "HF-INT-A7B11CC482D5EE": {
     "fields": {
       "evidence": [
@@ -6963,6 +7415,27 @@
       "summary": "CISA identifies affected Siemens Mendix Runtime products and provides vendor remediation or mitigation guidance."
     },
     "intake": "87c5f7cec1143983cf22078ee26e19fa191ef3eaee56027ea38c0db5a5e0d4ba"
+  },
+  "HF-INT-A8971DC375BCD8": {
+    "fields": {
+      "cves": [
+        "CVE-2026-128787"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-02 covers Mitsubishi Electric GX Works3. The project block password feature may fail to enforce the intended access restrictions.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-02",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-02"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-02 covers Mitsubishi Electric GX Works3. The project block password feature may fail to enforce the intended access restrictions."
+    },
+    "intake": "ee1b2396109ed7bb4ec35d1151c469760127c5fcc061ba772bb0cda4ace3186e"
   },
   "HF-INT-A8E2BD434EACB1": {
     "fields": {
@@ -7054,6 +7527,58 @@
     },
     "intake": "a6c4617a9c18511bf2f84e29e6490e20f8cb6960edaa2b6ae0c21c86c344c539"
   },
+  "HF-INT-AA5E65D6468DAA": {
+    "fields": {
+      "cves": [
+        "CVE-2026-81572",
+        "CVE-2026-81573",
+        "CVE-2026-81574",
+        "CVE-2026-81575",
+        "CVE-2026-81576"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-17 covers Siemens WIBU CodeMeter Runtime. Check the installed CodeMeter Runtime against the fixed versions in the advisory.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-17 covers Siemens WIBU CodeMeter Runtime. Check the installed CodeMeter Runtime against the fixed versions in the advisory."
+    },
+    "intake": "33ac59e8a5823bd3b17c84e569ab9a98dc455de62cbe7a3d53b531bec60f9d7c"
+  },
+  "HF-INT-B22EEC5809CE5C": {
+    "fields": {
+      "cves": [
+        "CVE-2025-42884",
+        "CVE-2026-123890",
+        "CVE-2026-129448",
+        "CVE-2026-76466"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA reports active exploitation and added CVE-2025-42884, CVE-2026-123890, CVE-2026-129448, CVE-2026-76466 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-11-20",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA reports active exploitation and added CVE-2025-42884, CVE-2026-123890, CVE-2026-129448, CVE-2026-76466 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation"
+      ]
+    },
+    "intake": "326148022b7da8a97c9a5b2cebc177cb97d86a89d4f315f7ccfad9633cc22c44"
+  },
   "HF-INT-B3DF8E3287AFCC": {
     "fields": {
       "evidence": [
@@ -7119,6 +7644,54 @@
     },
     "intake": "190b4400998e3ee164577c6a891b9b30fa5079a488841f085acf4c3271ba9493"
   },
+  "HF-INT-B9E90EDBBEED78": {
+    "fields": {
+      "cves": [
+        "CVE-2026-139934",
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA reports active exploitation and added CVE-2026-139934, CVE-2026-80325, CVE-2026-80326 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-04",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA reports active exploitation and added CVE-2026-139934, CVE-2026-80325, CVE-2026-80326 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation",
+        "Identity"
+      ]
+    },
+    "intake": "c1bb9babe717bf4797cc179e7a1ce0af02f9b999deb2ac8d5184df5d6cd0275b"
+  },
+  "HF-INT-BBBD8E791A1881": {
+    "fields": {
+      "cves": [
+        "CVE-2026-114938"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-09 covers Siemens Private Mendix Platform. Review the included OpenJDK runtime for an issue in hardware-accelerated Base64 decoding.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-09",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-09"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-09 covers Siemens Private Mendix Platform. Review the included OpenJDK runtime for an issue in hardware-accelerated Base64 decoding."
+    },
+    "intake": "7f6d1783b9a541517abc2d798e1ae52e3356bf2f114d8b8b740dcc65b644efa9"
+  },
   "HF-INT-BD6002C81E5A70": {
     "fields": {
       "evidence": [
@@ -7171,6 +7744,28 @@
       ]
     },
     "intake": "1f4bda15b89ca49e384dfd0617ce93c346d224acc8d3cf5579377cf68ce8460d"
+  },
+  "HF-INT-C42B52EAAADD27": {
+    "fields": {
+      "cves": [
+        "CVE-2026-136161",
+        "CVE-2026-136162"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-15 covers Siemens SIMATIC S7-1500. Controller communication functions may disclose unintended information.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-15 covers Siemens SIMATIC S7-1500. Controller communication functions may disclose unintended information."
+    },
+    "intake": "72fe96e0c54e96133069e9444b5bbb8d53649ab59e6950cb9ca73e5d1b2bc21d"
   },
   "HF-INT-C648B97B25FD8B": {
     "fields": {
@@ -7377,10 +7972,18 @@
   },
   "HF-INT-C7DA010EAD1F8A": {
     "fields": {
+      "cves": [
+        "CVE-2026-131530",
+        "CVE-2026-142748",
+        "CVE-2026-144435",
+        "CVE-2026-145717",
+        "CVE-2026-23871",
+        "CVE-2026-52910"
+      ],
       "evidence": [
         {
-          "claim": "CISA Adds Six Known Exploited Vulnerabilities to Catalog",
-          "location": "Publisher feed entry",
+          "claim": "CISA reports active exploitation and added CVE-2026-131530, CVE-2026-142748, CVE-2026-144435, CVE-2026-145717, CVE-2026-23871, CVE-2026-52910 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
           "modified": null,
           "observation_date": null,
           "published": "2026-12-09",
@@ -7389,9 +7992,12 @@
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
         }
       ],
-      "summary": "CISA added six vulnerabilities to its Known Exploited Vulnerabilities Catalog on December 9. The catalog identifies Microsoft .NET Framework, Cisco Secure Email Gateway, two F5 products, WhatsApp and the Linux kernel. Federal remediation deadlines differ by CVE."
+      "summary": "CISA reports active exploitation and added CVE-2026-131530, CVE-2026-142748, CVE-2026-144435, CVE-2026-145717, CVE-2026-23871, CVE-2026-52910 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation"
+      ]
     },
-    "intake": "0da2f1d13f19b877541e79afc3eeedc803d608c9fd02de77f1e45cc92ffc6632"
+    "intake": "c71fd8ebbbd9bd628270d6152c925d789d6e2a7b4fb7ca312a74743f48257331"
   },
   "HF-INT-C8D85C2E848461": {
     "fields": {
@@ -7564,12 +8170,42 @@
     },
     "intake": "b9d25d7921ae9fd941cdbf704c67b717ad65616bcae4377e5ce1923517d342f2"
   },
-  "HF-INT-DC2B27CA8FADED": {
+  "HF-INT-D76A77E192DD09": {
     "fields": {
+      "cves": [
+        "CVE-2026-87887"
+      ],
       "evidence": [
         {
-          "claim": "CISA listed four known exploited CVEs affecting PAN-OS, Windows, TeamCity, and Fortinet FortiAnalyzer or FortiManager. The registered mirror had not yet included these entries when checked.",
-          "location": "CISA alert list and official KEV catalog",
+          "claim": "CISA reports active exploitation and added CVE-2026-87887 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-03",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+        }
+      ],
+      "summary": "CISA reports active exploitation and added CVE-2026-87887 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation"
+      ]
+    },
+    "intake": "a62e1859d3fc3db18268478d9ae4208e101cb1fa2a8dddac5381fdb9d115836e"
+  },
+  "HF-INT-DC2B27CA8FADED": {
+    "fields": {
+      "cves": [
+        "CVE-2026-0342",
+        "CVE-2026-105519",
+        "CVE-2026-136858",
+        "CVE-2026-147577"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA reports active exploitation and added CVE-2026-0342, CVE-2026-105519, CVE-2026-136858, CVE-2026-147577 to its Known Exploited Vulnerabilities Catalog.",
+          "location": "Alert introduction and list of catalog additions",
           "modified": null,
           "observation_date": null,
           "published": "2026-12-10",
@@ -7578,9 +8214,13 @@
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog"
         }
       ],
-      "summary": "CISA listed four known exploited CVEs affecting PAN-OS, Windows, TeamCity, and Fortinet FortiAnalyzer or FortiManager. The registered mirror had not yet included these entries when checked."
+      "summary": "CISA reports active exploitation and added CVE-2026-0342, CVE-2026-105519, CVE-2026-136858, CVE-2026-147577 to its Known Exploited Vulnerabilities Catalog.",
+      "tags": [
+        "Exploitation",
+        "Identity"
+      ]
     },
-    "intake": "6b71af03b710a6967ee4420ca452f94c78bd7e2c0f58f6edee65e5a96d8331cb"
+    "intake": "d64eb18a03c9ed0c80e3da30d167e265b50e7586a86c72047757819a411423e5"
   },
   "HF-INT-DF39484049DD74": {
     "fields": {
@@ -8856,6 +9496,36 @@
     },
     "intake": "3d576262a4f5fc2ea9576404307c1bb6efd11c95d371a4523f45711d213218f4"
   },
+  "HF-INT-ED1092DD511A2F": {
+    "fields": {
+      "cves": [
+        "CVE-2026-140285",
+        "CVE-2026-140286",
+        "CVE-2026-140287",
+        "CVE-2026-140288",
+        "CVE-2026-140296",
+        "CVE-2026-140305",
+        "CVE-2026-140308",
+        "CVE-2026-140309",
+        "CVE-2026-140310",
+        "CVE-2026-140311"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-01 covers CISA Malcolm. The affected versions may expose credentials or other data and disrupt service.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-01"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-01 covers CISA Malcolm. The affected versions may expose credentials or other data and disrupt service."
+    },
+    "intake": "a2847c6935814d9f1a719b568857a475aa8d4d46846d8ad84e074eebe7e39f35"
+  },
   "HF-INT-EDAD86D4F1BAA1": {
     "fields": {
       "cves": [
@@ -9518,6 +10188,28 @@
       "summary": "CERT-FR identifies affected versions and points to the relevant vendor updates or mitigation guidance."
     },
     "intake": "ee0ed4f7ba57223c9409133591a8d1ef596920a3bf99e847b683405a1a3df434"
+  },
+  "HF-INT-FBBEEDAAF4BB02": {
+    "fields": {
+      "cves": [
+        "CVE-2026-101197",
+        "CVE-2026-101198"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-349-10 covers Siemens SCALANCE LPE9403 and LPE9423. Firmware through V5.0 has memory corruption issues.",
+          "location": "Summary and affected versions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-15",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-10"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-349-10 covers Siemens SCALANCE LPE9403 and LPE9423. Firmware through V5.0 has memory corruption issues."
+    },
+    "intake": "7a60976feed5ed8e55846424217a033b873f0a4fdd87778f9ba8c88922e6982e"
   },
   "HF-INT-FE785BB6BE4443": {
     "fields": {
