@@ -1,484 +1,480 @@
 [
   {
-    "id": "HF-2025-0001",
-    "title": "Suspicious PowerShell Network Activity",
-    "research": "powershell-download",
-    "description": "Scope outbound PowerShell connections on monitored devices and correlate them with published behavior and local incident evidence.",
-    "hypothesis": "PowerShell used to retrieve a payload may leave a process-attributed network event.",
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-windows",
-      "sentinel-endpoint",
-      "defender-xdr"
-    ],
-    "technique": "T1059.001",
-    "tactic": "Execution",
     "considerations": [
       "Filter known administrative scripts and managed automation.",
       "Review the full command line and initiating process ancestry.",
       "Correlate destinations with internal DNS, proxy logs and approved intelligence.",
       "Review the surrounding device timeline before broadening the lookback."
     ],
-    "lookback": 7
-  },
-  {
-    "id": "HF-2026-0002",
-    "title": "GSocket Process Activity",
-    "research": "gsocket",
-    "description": "Find GSocket tooling in Linux endpoint process telemetry for review.",
-    "hypothesis": "Known GSocket executable names or command-line references may identify investigated relay tooling.",
-    "confidence": "Publisher-observed tooling",
+    "description": "Scope outbound PowerShell connections on monitored devices and correlate them with published behavior and local incident evidence.",
+    "hypothesis": "PowerShell used to retrieve a payload may leave a process-attributed network event.",
+    "id": "HF-2025-0001",
+    "lookback": 7,
     "profiles": [
+      "sentinel-windows",
       "sentinel-endpoint",
       "defender-xdr"
     ],
-    "technique": "T1090.002",
-    "tactic": "Command and Control",
+    "research": "powershell-download",
+    "tactic": "Execution",
+    "technique": "T1059.001",
+    "title": "Suspicious PowerShell Network Activity"
+  },
+  {
+    "confidence": "Publisher-observed tooling",
     "considerations": [
       "Review the parent process, account and working path.",
       "Confirm whether the activity was approved. GSocket is dual-use.",
       "Review network events separately. Process execution alone cannot establish a relay session."
     ],
-    "lookback": 7
+    "description": "Find GSocket tooling in Linux endpoint process telemetry for review.",
+    "hypothesis": "Known GSocket executable names or command-line references may identify investigated relay tooling.",
+    "id": "HF-2026-0002",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "research": "gsocket",
+    "tactic": "Command and Control",
+    "technique": "T1090.002",
+    "title": "GSocket Process Activity"
   },
   {
-    "id": "HF-2026-0003",
-    "title": "Microsoft 365 Outage Phishing Destinations",
-    "research": "outage-phishing",
-    "description": "Review network or proxy events for the exact downstream domains Microsoft reported.",
-    "hypothesis": "Exact destination host matches can identify traffic associated with the documented phishing campaign.",
     "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-cef",
-      "sentinel-endpoint",
-      "defender-xdr",
-      "custom-proxy"
-    ],
-    "technique": "T1566.002",
-    "tactic": "Initial Access",
     "considerations": [
       "Correlate matches with mail delivery and user click telemetry.",
       "Use the action field to distinguish blocks from permitted requests.",
       "Review URL paths and Entra sign-ins before inferring credential exposure.",
       "Security scanners and automated previews can generate matches."
     ],
-    "lookback": 7
+    "description": "Review network or proxy events for the exact downstream domains Microsoft reported.",
+    "hypothesis": "Exact destination host matches can identify traffic associated with the documented phishing campaign.",
+    "id": "HF-2026-0003",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-cef",
+      "sentinel-endpoint",
+      "defender-xdr",
+      "custom-proxy"
+    ],
+    "research": "outage-phishing",
+    "tactic": "Initial Access",
+    "technique": "T1566.002",
+    "title": "Microsoft 365 Outage Phishing Destinations"
   },
   {
-    "id": "HF-2026-0004",
-    "title": "Quick Assist Process Activity",
-    "research": "quick-assist",
-    "description": "Find Quick Assist executions for triage alongside help desk records.",
-    "hypothesis": "Fraudulent remote support sessions can start with Quick Assist process activity.",
     "confidence": "Contextual behavioral hypothesis",
-    "profiles": [
-      "sentinel-windows",
-      "sentinel-endpoint",
-      "defender-xdr"
-    ],
-    "technique": "T1219.002",
-    "tactic": "Command and Control",
     "considerations": [
       "Check for an authorized support ticket and verify who initiated the session.",
       "Review nearby process and network events for activity after the support session.",
       "A process match cannot establish that a session connected."
     ],
-    "lookback": 7
+    "description": "Find Quick Assist executions for triage alongside help desk records.",
+    "hypothesis": "Fraudulent remote support sessions can start with Quick Assist process activity.",
+    "id": "HF-2026-0004",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-windows",
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "research": "quick-assist",
+    "tactic": "Command and Control",
+    "technique": "T1219.002",
+    "title": "Quick Assist Process Activity"
   },
   {
-    "id": "HF-2026-0005",
-    "title": "ARTEX Service Principal Sign-ins From a Reported IP",
-    "research": "service-principal",
-    "description": "Review successful Entra service-principal sign-ins from a campaign-associated IP Microsoft reported.",
-    "hypothesis": "A successful sign-in from the published address warrants correlation with app ownership and expected egress.",
     "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-entra"
-    ],
-    "technique": "T1078.004",
-    "tactic": "Persistence",
     "considerations": [
       "Review the service principal, credential changes and resource access.",
       "Compare the source IP with known egress and require independent evidence before escalation.",
       "Check Azure activity and resource audit logs for follow-on actions."
     ],
-    "lookback": 7
+    "description": "Review successful Entra service-principal sign-ins from a campaign-associated IP Microsoft reported.",
+    "hypothesis": "A successful sign-in from the published address warrants correlation with app ownership and expected egress.",
+    "id": "HF-2026-0005",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-entra"
+    ],
+    "research": "service-principal",
+    "tactic": "Persistence",
+    "technique": "T1078.004",
+    "title": "ARTEX Service Principal Sign-ins From a Reported IP"
   },
   {
-    "id": "HF-2026-0006",
-    "research": "artex-finance",
-    "title": "ARTEX and WISP Infrastructure in CEF Logs",
-    "description": "Look for traffic involving IP addresses Microsoft reported around Storm-3358.",
-    "hypothesis": "Look for traffic involving IP addresses Microsoft reported around Storm-3358.",
-    "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-cef"
+    "actors": [
+      "Storm-3358"
     ],
-    "technique": "T1595",
-    "tactic": "Reconnaissance",
-    "lookback": 14,
+    "confidence": "Publisher-observed indicators",
     "considerations": [
       "SourceIP and DestinationIP indicate which side matched. Check traffic direction and policy action.",
       "Confirm independent evidence before attributing a match."
     ],
-    "actors": [
-      "Storm-3358"
+    "description": "Look for traffic involving IP addresses Microsoft reported around Storm-3358.",
+    "hypothesis": "Look for traffic involving IP addresses Microsoft reported around Storm-3358.",
+    "id": "HF-2026-0006",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-cef"
     ],
     "query": {
-      "table": "CommonSecurityLog",
       "statements": [
         "| where SourceIP in ({ipv4}) or DestinationIP in ({ipv4})",
         "| project {time}, SourceIP, DestinationIP, DestinationPort, DeviceAction, DeviceVendor, DeviceProduct",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "CommonSecurityLog"
+    },
+    "research": "artex-finance",
+    "tactic": "Reconnaissance",
+    "technique": "T1595",
+    "title": "ARTEX and WISP Infrastructure in CEF Logs"
   },
   {
-    "id": "HF-2026-0007",
-    "research": "artex-finance",
-    "title": "ARTEX-Associated Remote Connections on Endpoints",
-    "description": "Review process-attributed connections to reported Storm-3358 infrastructure.",
-    "hypothesis": "Review process-attributed connections to reported Storm-3358 infrastructure.",
-    "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-endpoint"
+    "actors": [
+      "Storm-3358"
     ],
-    "technique": "T1105",
-    "tactic": "Command and Control",
-    "lookback": 14,
+    "confidence": "Publisher-observed indicators",
     "considerations": [
       "Check process ancestry and file activity around permitted connections.",
       "An address match cannot establish tool transfer, execution or actor attribution."
     ],
-    "actors": [
-      "Storm-3358"
+    "description": "Review process-attributed connections to reported Storm-3358 infrastructure.",
+    "hypothesis": "Review process-attributed connections to reported Storm-3358 infrastructure.",
+    "id": "HF-2026-0007",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
     ],
     "query": {
-      "table": "DeviceNetworkEvents",
       "statements": [
         "| where RemoteIP in ({ipv4})",
         "| project {time}, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, RemoteIP, RemotePort, ActionType",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceNetworkEvents"
+    },
+    "research": "artex-finance",
+    "tactic": "Command and Control",
+    "technique": "T1105",
+    "title": "ARTEX-Associated Remote Connections on Endpoints"
   },
   {
-    "id": "HF-2026-0008",
-    "research": "artex-finance",
-    "title": "Rapid Network Probing Across Ports and Hosts",
-    "description": "Look for five-minute bursts touching many destination hosts and ports from one source.",
-    "hypothesis": "Look for five-minute bursts touching many destination hosts and ports from one source.",
-    "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-cef"
+    "actors": [
+      "Storm-3358"
     ],
-    "technique": "T1595",
-    "tactic": "Reconnaissance",
-    "lookback": 7,
+    "confidence": "Behavioral hypothesis",
     "considerations": [
       "Tune the thresholds against approved scanners, load testing and monitoring.",
       "Burst shape can support triage, but does not establish that activity came from AI."
     ],
-    "actors": [
-      "Storm-3358"
+    "description": "Look for five-minute bursts touching many destination hosts and ports from one source.",
+    "expected_output": "One row per matching source IP and five-minute window.",
+    "hypothesis": "Look for five-minute bursts touching many destination hosts and ports from one source.",
+    "id": "HF-2026-0008",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-cef"
     ],
     "query": {
-      "table": "CommonSecurityLog",
       "statements": [
         "| where isnotempty(SourceIP) and isnotempty(DestinationIP) and DestinationPort > 0",
         "| summarize Events = count(), Hosts = dcount(DestinationIP), Ports = dcount(DestinationPort), Actions = make_set(DeviceAction, 8) by SourceIP, Window = bin({time}, 5m)",
         "| where Events >= 80 and Hosts >= 5 and Ports >= 12",
         "| order by Events desc"
-      ]
+      ],
+      "table": "CommonSecurityLog"
     },
-    "expected_output": "One row per matching source IP and five-minute window."
+    "research": "artex-finance",
+    "tactic": "Reconnaissance",
+    "technique": "T1595",
+    "title": "Rapid Network Probing Across Ports and Hosts"
   },
   {
-    "id": "HF-2026-0009",
-    "research": "artex-finance",
-    "title": "Entra Password Spray Across Accounts",
-    "description": "Find invalid-password failures across many user accounts from one IP.",
-    "hypothesis": "Find invalid-password failures across many user accounts from one IP.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-entra"
-    ],
-    "technique": "T1110.003",
-    "tactic": "Credential Access",
-    "lookback": 7,
     "considerations": [
       "Exclude approved tests and shared egress.",
       "Check successful sign-ins and account changes near the same window."
     ],
-    "actors": [],
+    "description": "Find invalid-password failures across many user accounts from one IP.",
+    "expected_output": "One row per IP and fifteen-minute window passing the account and failure thresholds.",
+    "hypothesis": "Find invalid-password failures across many user accounts from one IP.",
+    "id": "HF-2026-0009",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-entra"
+    ],
     "query": {
-      "table": "SigninLogs",
       "statements": [
         "| where ResultType == \"50126\" and isnotempty(UserPrincipalName) and isnotempty(IPAddress)",
         "| summarize Failures = count(), Accounts = dcount(UserPrincipalName), SampleAccounts = make_set(UserPrincipalName, 12), Apps = make_set(AppDisplayName, 8) by IPAddress, Window = bin({time}, 15m)",
         "| where Failures >= 25 and Accounts >= 10",
         "| order by Accounts desc, Failures desc"
-      ]
+      ],
+      "table": "SigninLogs"
     },
-    "expected_output": "One row per IP and fifteen-minute window passing the account and failure thresholds."
+    "research": "artex-finance",
+    "tactic": "Credential Access",
+    "technique": "T1110.003",
+    "title": "Entra Password Spray Across Accounts"
   },
   {
-    "id": "HF-2026-0010",
-    "research": "service-principal",
-    "title": "One Address Signing In as Many Service Principals",
-    "description": "Review successful service principal sign-ins across multiple apps from one IP.",
-    "hypothesis": "Review successful service principal sign-ins across multiple apps from one IP.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-entra"
-    ],
-    "technique": "T1078.004",
-    "tactic": "Initial Access",
-    "lookback": 7,
     "considerations": [
       "Baseline managed automation and shared vendor egress.",
       "Pivot by service principal ID and check credential additions and Graph activity."
     ],
-    "actors": [],
+    "description": "Review successful service principal sign-ins across multiple apps from one IP.",
+    "expected_output": "One row per source IP and fifteen-minute window with four or more principals.",
+    "hypothesis": "Review successful service principal sign-ins across multiple apps from one IP.",
+    "id": "HF-2026-0010",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-entra"
+    ],
     "query": {
-      "table": "AADServicePrincipalSignInLogs",
       "statements": [
         "| where ResultType == \"0\" and isnotempty(IPAddress) and isnotempty(ServicePrincipalId)",
         "| summarize SignIns = count(), Principals = dcount(ServicePrincipalId), Names = make_set(ServicePrincipalName, 12), Resources = make_set(ResourceDisplayName, 12) by IPAddress, Window = bin({time}, 15m)",
         "| where Principals >= 4",
         "| order by Principals desc"
-      ]
+      ],
+      "table": "AADServicePrincipalSignInLogs"
     },
-    "expected_output": "One row per source IP and fifteen-minute window with four or more principals."
+    "research": "service-principal",
+    "tactic": "Initial Access",
+    "technique": "T1078.004",
+    "title": "One Address Signing In as Many Service Principals"
   },
   {
-    "id": "HF-2026-0011",
-    "research": "service-principal",
-    "title": "Key Vault Activity From the Reported ARTEX Address",
-    "description": "Review secret requests from the address Microsoft associated with exposed application credentials.",
-    "hypothesis": "Review secret requests from the address Microsoft associated with exposed application credentials.",
+    "actors": [],
     "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-azure"
-    ],
-    "technique": "T1555.006",
-    "tactic": "Credential Access",
-    "lookback": 14,
     "considerations": [
       "Compare operation outcomes and caller identity.",
       "Correlate addresses and timestamps with Entra service principal sign-ins."
     ],
-    "actors": [],
+    "description": "Review secret requests from the address Microsoft associated with exposed application credentials.",
+    "hypothesis": "Review secret requests from the address Microsoft associated with exposed application credentials.",
+    "id": "HF-2026-0011",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-azure"
+    ],
     "query": {
-      "table": "AZKVAuditLogs",
       "statements": [
         "| where CallerIpAddress in ({ipv4}) and OperationName startswith \"Secret\"",
         "| project {time}, CallerIpAddress, OperationName, ResultType, _ResourceId",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "AZKVAuditLogs"
+    },
+    "research": "service-principal",
+    "tactic": "Credential Access",
+    "technique": "T1555.006",
+    "title": "Key Vault Activity From the Reported ARTEX Address"
   },
   {
-    "id": "HF-2026-0012",
-    "research": "service-principal",
-    "title": "Rapid Secret Requests Across Key Vaults",
-    "description": "Look for a caller rapidly requesting secrets across several vaults.",
-    "hypothesis": "Look for a caller rapidly requesting secrets across several vaults.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-azure"
-    ],
-    "technique": "T1555.006",
-    "tactic": "Credential Access",
-    "lookback": 7,
     "considerations": [
       "Exclude documented workloads that make multi-vault accesses.",
       "Review operation outcomes and identities before inferring secret access."
     ],
-    "actors": [],
+    "description": "Look for a caller rapidly requesting secrets across several vaults.",
+    "expected_output": "One row per caller IP and five-minute window.",
+    "hypothesis": "Look for a caller rapidly requesting secrets across several vaults.",
+    "id": "HF-2026-0012",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-azure"
+    ],
     "query": {
-      "table": "AZKVAuditLogs",
       "statements": [
         "| where OperationName in~ (\"SecretGet\", \"SecretList\", \"SecretListVersions\") and isnotempty(CallerIpAddress)",
         "| summarize Requests = count(), Vaults = dcount(_ResourceId), Operations = make_set(OperationName, 8), Outcomes = make_set(ResultType, 8) by CallerIpAddress, Window = bin({time}, 5m)",
         "| where Requests >= 15 and Vaults >= 3",
         "| order by Vaults desc, Requests desc"
-      ]
+      ],
+      "table": "AZKVAuditLogs"
     },
-    "expected_output": "One row per caller IP and five-minute window."
+    "research": "service-principal",
+    "tactic": "Credential Access",
+    "technique": "T1555.006",
+    "title": "Rapid Secret Requests Across Key Vaults"
   },
   {
-    "id": "HF-2026-0013",
-    "research": "service-principal",
-    "title": "ARTEX-Associated Microsoft Graph Activity",
-    "description": "Pivot from the reported cloud credential abuse address to Graph activity.",
-    "hypothesis": "Pivot from the reported cloud credential abuse address to Graph activity.",
+    "actors": [],
     "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-azure"
-    ],
-    "technique": "T1078.004",
-    "tactic": "Initial Access",
-    "lookback": 14,
     "considerations": [
       "Compare application and principal IDs with observed sign-ins.",
       "Check response codes and positions in the tenant baseline."
     ],
-    "actors": [],
+    "description": "Pivot from the reported cloud credential abuse address to Graph activity.",
+    "hypothesis": "Pivot from the reported cloud credential abuse address to Graph activity.",
+    "id": "HF-2026-0013",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-azure"
+    ],
     "query": {
-      "table": "MicrosoftGraphActivityLogs",
       "statements": [
         "| where IPAddress in ({ipv4})",
         "| project {time}, IPAddress, AppId, ServicePrincipalId, RequestMethod, RequestUri, ResponseStatusCode",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "MicrosoftGraphActivityLogs"
+    },
+    "research": "service-principal",
+    "tactic": "Initial Access",
+    "technique": "T1078.004",
+    "title": "ARTEX-Associated Microsoft Graph Activity"
   },
   {
-    "id": "HF-2026-0014",
-    "research": "service-principal",
-    "title": "Burst of App-Only Directory Enumeration",
-    "description": "Look for a cloud principal querying many Graph user or group paths in quick succession.",
-    "hypothesis": "Look for a cloud principal querying many Graph user or group paths in quick succession.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-azure"
-    ],
-    "technique": "T1087.004",
-    "tactic": "Discovery",
-    "lookback": 7,
     "considerations": [
       "Known provisioning and inventory apps may produce this pattern.",
       "Inspect Graph permissions and the associated sign-in session."
     ],
-    "actors": [],
+    "description": "Look for a cloud principal querying many Graph user or group paths in quick succession.",
+    "expected_output": "One row per principal, app, source IP and five-minute window.",
+    "hypothesis": "Look for a cloud principal querying many Graph user or group paths in quick succession.",
+    "id": "HF-2026-0014",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-azure"
+    ],
     "query": {
-      "table": "MicrosoftGraphActivityLogs",
       "statements": [
         "| where RequestMethod == \"GET\" and isnotempty(ServicePrincipalId)",
         "| where tostring(parse_url(RequestUri).Path) has_any (\"users\", \"groups\", \"servicePrincipals\")",
         "| summarize Calls = count(), Paths = dcount(tostring(parse_url(RequestUri).Path)), Successes = countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window = bin({time}, 5m)",
         "| where Calls >= 30 and Paths >= 10",
         "| order by Calls desc"
-      ]
+      ],
+      "table": "MicrosoftGraphActivityLogs"
     },
-    "expected_output": "One row per principal, app, source IP and five-minute window."
+    "research": "service-principal",
+    "tactic": "Discovery",
+    "technique": "T1087.004",
+    "title": "Burst of App-Only Directory Enumeration"
   },
   {
-    "id": "HF-2026-0015",
-    "research": "artex-storm0940",
-    "title": "Storm-0940 ConnectWise Cloud App Sign-ins",
-    "description": "Review successful app sign-ins for the ConnectWise IDs in Microsoft's Sentinel sample.",
-    "hypothesis": "Review successful app sign-ins for the ConnectWise IDs in Microsoft's Sentinel sample.",
-    "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-entra"
-    ],
-    "technique": "T1199",
-    "tactic": "Initial Access",
-    "lookback": 30,
-    "considerations": [
-      "These app IDs can appear during legitimate backup operations.",
-      "Prioritize reported-source matches and review ownership and expected egress."
-    ],
     "actors": [
       "Storm-0940",
       "China"
     ],
+    "confidence": "Publisher-observed indicators",
+    "considerations": [
+      "These app IDs can appear during legitimate backup operations.",
+      "ReportedSource flags addresses from Microsoft's October 21, 2026 case report. The addresses reached their December 5 review date. For current triage, use the app and event context, whether or not this flag is set, and corroborate the source with approved egress and the device or service principal timeline."
+    ],
+    "description": "Review successful app sign-ins for the ConnectWise IDs in Microsoft's Sentinel sample.",
+    "hypothesis": "Review successful app sign-ins for the ConnectWise IDs in Microsoft's Sentinel sample.",
+    "id": "HF-2026-0015",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-entra"
+    ],
     "query": {
-      "table": "AADServicePrincipalSignInLogs",
       "statements": [
         "| where ResultType == \"0\" and AppId in (\"506e08f9-6e9a-4da4-942b-a099a03644ae\", \"24205314-2b89-4e07-a2a4-579e898a5640\", \"0de14c77-b9b0-4137-9360-34878a929827\")",
         "| extend ReportedSource = IPAddress in ({ipv4})",
         "| project {time}, ServicePrincipalName, ServicePrincipalId, AppId, IPAddress, ReportedSource, ResourceDisplayName",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "AADServicePrincipalSignInLogs"
+    },
+    "research": "artex-storm0940",
+    "tactic": "Initial Access",
+    "technique": "T1199",
+    "title": "Storm-0940 ConnectWise Cloud App Sign-ins"
   },
   {
-    "id": "HF-2026-0016",
-    "research": "artex-storm0940",
-    "title": "Cloud Application Credential Additions",
-    "description": "Review additions of service principal credentials or changes to application secrets and certificates.",
-    "hypothesis": "Review additions of service principal credentials or changes to application secrets and certificates.",
-    "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-entra"
-    ],
-    "technique": "T1098.001",
-    "tactic": "Persistence",
-    "lookback": 14,
-    "considerations": [
-      "Verify the actor and key dates against an approved rotation or change ticket.",
-      "Pivot to successful service principal sign-ins after an unexpected addition."
-    ],
     "actors": [
       "Storm-0940",
       "China"
     ],
+    "confidence": "Behavioral hypothesis",
+    "considerations": [
+      "Verify the actor and key dates against an approved rotation or change ticket.",
+      "Pivot to successful service principal sign-ins after an unexpected addition."
+    ],
+    "description": "Review additions of service principal credentials or changes to application secrets and certificates.",
+    "hypothesis": "Review additions of service principal credentials or changes to application secrets and certificates.",
+    "id": "HF-2026-0016",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-entra"
+    ],
     "query": {
-      "table": "AuditLogs",
       "statements": [
         "| where Category =~ \"ApplicationManagement\"",
         "| where OperationName =~ \"Add service principal credentials\" or OperationName has_all (\"certificates\", \"secrets\", \"application\")",
         "| project {time}, OperationName, Category, Result, InitiatedBy, TargetResources, CorrelationId",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "AuditLogs"
+    },
+    "research": "artex-storm0940",
+    "tactic": "Persistence",
+    "technique": "T1098.001",
+    "title": "Cloud Application Credential Additions"
   },
   {
-    "id": "HF-2026-0017",
-    "research": "artex-storm0940",
-    "title": "Cloud App Role Grants and Directory Role Changes",
-    "description": "Review audit events granting app roles or adding directory role members.",
-    "hypothesis": "Review audit events granting app roles or adding directory role members.",
-    "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-entra"
+    "actors": [
+      "Storm-0940",
+      "China"
     ],
-    "technique": "T1098.003",
-    "tactic": "Privilege Escalation",
-    "lookback": 14,
+    "confidence": "Behavioral hypothesis",
     "considerations": [
       "Identify the grantor, target and exact role in the audit data.",
       "Prioritize unexpected self-grants by service principals."
     ],
-    "actors": [
-      "Storm-0940",
-      "China"
+    "description": "Review audit events granting app roles or adding directory role members.",
+    "hypothesis": "Review audit events granting app roles or adding directory role members.",
+    "id": "HF-2026-0017",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-entra"
     ],
     "query": {
-      "table": "AuditLogs",
       "statements": [
         "| where OperationName in~ (\"Add app role assignment to service principal\", \"Add app role assignment to the service principal\", \"Add member to role\")",
         "| project {time}, OperationName, Category, Result, InitiatedBy, TargetResources, CorrelationId",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "AuditLogs"
+    },
+    "research": "artex-storm0940",
+    "tactic": "Privilege Escalation",
+    "technique": "T1098.003",
+    "title": "Cloud App Role Grants and Directory Role Changes"
   },
   {
-    "id": "HF-2026-0018",
-    "research": "artex-storm0940",
-    "title": "Storm-0940 Cloud App Mail Access",
-    "description": "Find successful Graph mailbox reads by the ConnectWise applications in the published Sentinel sample.",
-    "hypothesis": "Find successful Graph mailbox reads by the ConnectWise applications in the published Sentinel sample.",
-    "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-azure"
-    ],
-    "technique": "T1114.002",
-    "tactic": "Collection",
-    "lookback": 30,
-    "considerations": [
-      "Legitimate backup may read mailboxes. Compare source IP and environment history.",
-      "Correlate unexpected accesses with service principal sign-ins."
-    ],
     "actors": [
       "Storm-0940",
       "China"
     ],
+    "confidence": "Behavioral hypothesis",
+    "considerations": [
+      "Legitimate backup may read mailboxes. Compare source IP and environment history.",
+      "Correlate unexpected accesses with service principal sign-ins.",
+      "ReportedSource flags addresses from Microsoft's October 21, 2026 case report. The addresses reached their December 5 review date. For current triage, use the app and event context, whether or not this flag is set, and corroborate the source with approved egress and the device or service principal timeline."
+    ],
+    "description": "Find successful Graph mailbox reads by the ConnectWise applications in the published Sentinel sample.",
+    "hypothesis": "Find successful Graph mailbox reads by the ConnectWise applications in the published Sentinel sample.",
+    "id": "HF-2026-0018",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-azure"
+    ],
     "query": {
-      "table": "MicrosoftGraphActivityLogs",
       "statements": [
         "| where AppId in (\"506e08f9-6e9a-4da4-942b-a099a03644ae\", \"24205314-2b89-4e07-a2a4-579e898a5640\", \"0de14c77-b9b0-4137-9360-34878a929827\")",
         "| where RequestMethod == \"GET\" and ResponseStatusCode between (200 .. 299)",
@@ -486,537 +482,546 @@
         "| extend ReportedSource = IPAddress in ({ipv4})",
         "| project {time}, IPAddress, AppId, ServicePrincipalId, RequestMethod, RequestUri, ResponseStatusCode, ReportedSource, ResponseSizeBytes",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "MicrosoftGraphActivityLogs"
+    },
+    "research": "artex-storm0940",
+    "tactic": "Collection",
+    "technique": "T1114.002",
+    "title": "Storm-0940 Cloud App Mail Access"
   },
   {
-    "id": "HF-2026-0019",
-    "research": "dprk-ai",
-    "title": "North Korea · Jasper Sleet Sign-in Alerts",
-    "description": "Find ingested provider alerts for Jasper Sleet sign-in activity.",
-    "hypothesis": "Find ingested provider alerts for Jasper Sleet sign-in activity.",
-    "confidence": "Publisher-listed detection",
-    "profiles": [
-      "sentinel-alerts"
-    ],
-    "technique": "T1078.004",
-    "tactic": "Initial Access",
-    "lookback": 30,
-    "considerations": [
-      "This query depends on the provider emitting and forwarding the named detection.",
-      "Review affected identity and device evidence before accepting attribution."
-    ],
     "actors": [
       "Jasper Sleet",
       "North Korea"
     ],
+    "confidence": "Publisher-listed detection",
+    "considerations": [
+      "This query depends on the provider emitting and forwarding the named detection.",
+      "Review affected identity and device evidence before accepting attribution."
+    ],
+    "description": "Find ingested provider alerts for Jasper Sleet sign-in activity.",
+    "hypothesis": "Find ingested provider alerts for Jasper Sleet sign-in activity.",
+    "id": "HF-2026-0019",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-alerts"
+    ],
     "query": {
-      "table": "SecurityAlert",
       "statements": [
         "| where AlertName has_all (\"Jasper\", \"Sleet\") and (AlertName contains \"sign-in\" or AlertName has \"signin\")",
         "| project {time}, AlertName, AlertSeverity, ProductName, CompromisedEntity, SystemAlertId",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "SecurityAlert"
+    },
+    "research": "dprk-ai",
+    "tactic": "Initial Access",
+    "technique": "T1078.004",
+    "title": "North Korea · Jasper Sleet Sign-in Alerts"
   },
   {
-    "id": "HF-2026-0020",
-    "research": "dprk-ai",
-    "title": "North Korea · Sapphire Sleet ProcmacSteal Alerts",
-    "description": "Find ingested alerts for ProcmacSteal, a payload family reported in Sapphire Sleet's Rust software compromise.",
-    "hypothesis": "Find ingested alerts for ProcmacSteal, a payload family reported in Sapphire Sleet's Rust software compromise.",
-    "confidence": "Publisher-listed detection",
-    "profiles": [
-      "sentinel-alerts"
-    ],
-    "technique": "T1195.002",
-    "tactic": "Initial Access",
-    "lookback": 30,
-    "considerations": [
-      "Determine whether the alert was a prevention, detection or test.",
-      "Check dependency and build lineage. The payload label alone does not establish actor attribution."
-    ],
     "actors": [
       "Sapphire Sleet",
       "North Korea"
     ],
+    "confidence": "Publisher-listed detection",
+    "considerations": [
+      "Determine whether the alert was a prevention, detection or test.",
+      "Check dependency and build lineage. The payload label alone does not establish actor attribution."
+    ],
+    "description": "Find ingested alerts for ProcmacSteal, a payload family reported in Sapphire Sleet's Rust software compromise.",
+    "hypothesis": "Find ingested alerts for ProcmacSteal, a payload family reported in Sapphire Sleet's Rust software compromise.",
+    "id": "HF-2026-0020",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-alerts"
+    ],
     "query": {
-      "table": "SecurityAlert",
       "statements": [
         "| where AlertName contains \"ProcmacSteal\" or Description contains \"ProcmacSteal\" or ExtendedProperties contains \"ProcmacSteal\"",
         "| project {time}, AlertName, AlertSeverity, ProductName, CompromisedEntity, SystemAlertId",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "SecurityAlert"
+    },
+    "research": "dprk-ai",
+    "tactic": "Initial Access",
+    "technique": "T1195.002",
+    "title": "North Korea · Sapphire Sleet ProcmacSteal Alerts"
   },
   {
-    "id": "HF-2026-0021",
-    "research": "device-code",
-    "title": "Successful Entra Device-Code Sign-ins",
-    "description": "Review device-code sign-ins for unexpected users, apps and source addresses.",
-    "hypothesis": "Review device-code sign-ins for unexpected users, apps and source addresses.",
+    "actors": [],
     "confidence": "Lab-informed defensive lead",
-    "profiles": [
-      "sentinel-entra"
-    ],
-    "technique": "T1528",
-    "tactic": "Credential Access",
-    "lookback": 7,
     "considerations": [
       "Baseline approved device codes and confirm what prompted authorization.",
       "GitHub-only device grants are outside Entra sign-in telemetry."
     ],
-    "actors": [],
+    "description": "Review device-code sign-ins for unexpected users, apps and source addresses.",
+    "hypothesis": "Review device-code sign-ins for unexpected users, apps and source addresses.",
+    "id": "HF-2026-0021",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-entra"
+    ],
     "query": {
-      "table": "SigninLogs",
       "statements": [
         "| where AuthenticationProtocol =~ \"deviceCode\" and ResultType == \"0\"",
         "| project {time}, UserPrincipalName, AppDisplayName, IPAddress, Location, ResultType, ConditionalAccessStatus, AppId",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "SigninLogs"
+    },
+    "research": "device-code",
+    "tactic": "Credential Access",
+    "technique": "T1528",
+    "title": "Successful Entra Device-Code Sign-ins"
   },
   {
-    "id": "HF-2026-0022",
-    "research": "device-code",
-    "title": "Device-Code Attempts Blocked by Conditional Access",
-    "description": "Find device-code attempts failing Conditional Access.",
-    "hypothesis": "Find device-code attempts failing Conditional Access.",
+    "actors": [],
     "confidence": "Lab-informed defensive lead",
-    "profiles": [
-      "sentinel-entra"
-    ],
-    "technique": "T1528",
-    "tactic": "Credential Access",
-    "lookback": 7,
     "considerations": [
       "Identify the specific blocking policy in sign-in details.",
       "Look for later successful grants for the same app and user."
     ],
-    "actors": [],
+    "description": "Find device-code attempts failing Conditional Access.",
+    "hypothesis": "Find device-code attempts failing Conditional Access.",
+    "id": "HF-2026-0022",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-entra"
+    ],
     "query": {
-      "table": "SigninLogs",
       "statements": [
         "| where AuthenticationProtocol =~ \"deviceCode\" and ConditionalAccessStatus =~ \"failure\"",
         "| project {time}, UserPrincipalName, AppDisplayName, IPAddress, Location, ResultType, ConditionalAccessStatus",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "SigninLogs"
+    },
+    "research": "device-code",
+    "tactic": "Credential Access",
+    "technique": "T1528",
+    "title": "Device-Code Attempts Blocked by Conditional Access"
   },
   {
-    "id": "HF-2026-0023",
-    "research": "device-code",
-    "title": "Device-Code Grants From Multiple Network Origins",
-    "description": "Look for successful device-code sign-ins from multiple addresses for one user and app in fifteen minutes.",
-    "hypothesis": "Look for successful device-code sign-ins from multiple addresses for one user and app in fifteen minutes.",
+    "actors": [],
     "confidence": "Lab-informed defensive lead",
-    "profiles": [
-      "sentinel-entra"
-    ],
-    "technique": "T1528",
-    "tactic": "Credential Access",
-    "lookback": 7,
     "considerations": [
       "Check for shared VPNs, mobile roaming and normal tool use.",
       "Review sign-in and token activity before deciding whether it is suspicious."
     ],
-    "actors": [],
+    "description": "Look for successful device-code sign-ins from multiple addresses for one user and app in fifteen minutes.",
+    "expected_output": "One row per user, app and fifteen-minute window.",
+    "hypothesis": "Look for successful device-code sign-ins from multiple addresses for one user and app in fifteen minutes.",
+    "id": "HF-2026-0023",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-entra"
+    ],
     "query": {
-      "table": "SigninLogs",
       "statements": [
         "| where AuthenticationProtocol =~ \"deviceCode\" and ResultType == \"0\" and isnotempty(UserPrincipalName) and isnotempty(IPAddress)",
         "| summarize SignIns = count(), Origins = dcount(IPAddress), Locations = make_set(Location, 8), Addresses = make_set(IPAddress, 12) by UserPrincipalName, AppDisplayName, Window = bin({time}, 15m)",
         "| where Origins >= 3",
         "| order by Origins desc"
-      ]
+      ],
+      "table": "SigninLogs"
     },
-    "expected_output": "One row per user, app and fifteen-minute window."
+    "research": "device-code",
+    "tactic": "Credential Access",
+    "technique": "T1528",
+    "title": "Device-Code Grants From Multiple Network Origins"
   },
   {
-    "id": "HF-2026-0024",
-    "research": "sckit",
-    "title": "ScreenConnect Spawning a Command Shell",
-    "description": "Look for shell process launches parented by ScreenConnect.",
-    "hypothesis": "Look for shell process launches parented by ScreenConnect.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-endpoint"
-    ],
-    "technique": "T1219.002",
-    "tactic": "Command and Control",
-    "lookback": 7,
     "considerations": [
       "Confirm the technician, session and change ticket.",
       "Investigate unexpected commands on downstream managed endpoints."
     ],
-    "actors": [],
+    "description": "Look for shell process launches parented by ScreenConnect.",
+    "hypothesis": "Look for shell process launches parented by ScreenConnect.",
+    "id": "HF-2026-0024",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceProcessEvents",
       "statements": [
         "| where InitiatingProcessFileName startswith \"ScreenConnect\"",
         "| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\")",
         "| project {time}, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "sckit",
+    "tactic": "Command and Control",
+    "technique": "T1219.002",
+    "title": "ScreenConnect Spawning a Command Shell"
   },
   {
-    "id": "HF-2026-0025",
-    "research": "sckit",
-    "title": "RelayTrap Scheduled Task Activity",
-    "description": "Find scheduled task events containing two markers Microsoft identified in SCKit activity.",
-    "hypothesis": "Find scheduled task events containing two markers Microsoft identified in SCKit activity.",
+    "actors": [],
     "confidence": "Publisher-observed artifacts",
-    "profiles": [
-      "sentinel-endpoint"
-    ],
-    "technique": "T1053.005",
-    "tactic": "Persistence",
-    "lookback": 14,
     "considerations": [
       "Review registration context, trigger and referenced file.",
       "Correlate with ScreenConnect sessions and nearby registry changes."
     ],
-    "actors": [],
+    "description": "Find scheduled task events containing two markers Microsoft identified in SCKit activity.",
+    "hypothesis": "Find scheduled task events containing two markers Microsoft identified in SCKit activity.",
+    "id": "HF-2026-0025",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceEvents",
       "statements": [
         "| where ActionType contains \"ScheduledTask\" and (tostring(AdditionalFields) contains \"RelayTrap\" or tostring(AdditionalFields) contains \"TrapWatch\")",
         "| project {time}, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceEvents"
+    },
+    "research": "sckit",
+    "tactic": "Persistence",
+    "technique": "T1053.005",
+    "title": "RelayTrap Scheduled Task Activity"
   },
   {
-    "id": "HF-2026-0026",
-    "research": "sckit",
-    "title": "SCKit Run Key Persistence",
-    "description": "Review Run and RunOnce changes carrying a RelayTrap marker.",
-    "hypothesis": "Review Run and RunOnce changes carrying a RelayTrap marker.",
+    "actors": [],
     "confidence": "Publisher-observed artifacts",
-    "profiles": [
-      "sentinel-endpoint"
-    ],
-    "technique": "T1547.001",
-    "tactic": "Persistence",
-    "lookback": 14,
     "considerations": [
       "Compare the configured path with files on the host.",
       "Review the initiating process and unexpected support activity."
     ],
-    "actors": [],
+    "description": "Review Run and RunOnce changes carrying a RelayTrap marker.",
+    "hypothesis": "Review Run and RunOnce changes carrying a RelayTrap marker.",
+    "id": "HF-2026-0026",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceRegistryEvents",
       "statements": [
         "| where ActionType == \"RegistryValueSet\"",
         "| where RegistryKey endswith @\"\\CurrentVersion\\Run\" or RegistryKey endswith @\"\\CurrentVersion\\RunOnce\"",
         "| where RegistryValueName contains \"RelayTrap\" or RegistryValueData contains \"RelayTrap\"",
         "| project {time}, DeviceName, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceRegistryEvents"
+    },
+    "research": "sckit",
+    "tactic": "Persistence",
+    "technique": "T1547.001",
+    "title": "SCKit Run Key Persistence"
   },
   {
-    "id": "HF-2026-0027",
-    "research": "sckit",
-    "title": "Defender Path Exclusions Near SCKit Activity",
-    "description": "Review Defender exclusions that reference remote-support staging or RelayTrap.",
-    "hypothesis": "Review Defender exclusions that reference remote-support staging or RelayTrap.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-endpoint"
-    ],
-    "technique": "T1685",
-    "tactic": "Defense Impairment",
-    "lookback": 7,
     "considerations": [
       "Confirm whether an administrator or endpoint policy created the exclusion.",
       "Review files written into newly excluded folders."
     ],
-    "actors": [],
+    "description": "Review Defender exclusions that reference remote-support staging or RelayTrap.",
+    "hypothesis": "Review Defender exclusions that reference remote-support staging or RelayTrap.",
+    "id": "HF-2026-0027",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceRegistryEvents",
       "statements": [
         "| where ActionType == \"RegistryValueSet\"",
         "| where RegistryKey contains @\"\\Windows Defender\\Exclusions\\Paths\"",
         "| where RegistryValueName contains \"ConnectWiseControl\" or RegistryValueName contains \"CWInstall\" or RegistryValueName contains \"RelayTrap\" or RegistryValueData contains \"RelayTrap\"",
         "| project {time}, DeviceName, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceRegistryEvents"
+    },
+    "research": "sckit",
+    "tactic": "Defense Impairment",
+    "technique": "T1685",
+    "title": "Defender Path Exclusions Near SCKit Activity"
   },
   {
-    "id": "HF-2026-0028",
-    "research": "gsocket",
-    "title": "GSocket Distribution Endpoint Connections",
-    "description": "Review process-attributed connections to published GSocket distribution domains.",
-    "hypothesis": "Review process-attributed connections to published GSocket distribution domains.",
+    "actors": [],
     "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-endpoint"
-    ],
-    "technique": "T1105",
-    "tactic": "Command and Control",
-    "lookback": 14,
     "considerations": [
       "The distribution domains are dual-use. Verify whether the download was approved.",
       "Review process, file and persistence events following the network activity."
     ],
-    "actors": [],
+    "description": "Review process-attributed connections to published GSocket distribution domains.",
+    "hypothesis": "Review process-attributed connections to published GSocket distribution domains.",
+    "id": "HF-2026-0028",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceNetworkEvents",
       "statements": [
         "| extend DestinationHost = tolower(iff(RemoteUrl contains \"://\", tostring(parse_url(RemoteUrl).Host), RemoteUrl))",
         "| where DestinationHost in ({domain})",
         "| project {time}, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, DestinationHost, RemoteIP, ActionType",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceNetworkEvents"
+    },
+    "research": "gsocket",
+    "tactic": "Command and Control",
+    "technique": "T1105",
+    "title": "GSocket Distribution Endpoint Connections"
   },
   {
-    "id": "HF-2026-0029",
-    "research": "gsocket",
-    "title": "GSocket Launch From Cron",
-    "description": "Look for cron starting a GSocket-related process on Linux.",
-    "hypothesis": "Look for cron starting a GSocket-related process on Linux.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-endpoint"
-    ],
-    "technique": "T1053.003",
-    "tactic": "Persistence",
-    "lookback": 7,
     "considerations": [
       "Correlate the process and account with host-level cron entries.",
       "Renamed binaries may evade this specific name-based pivot."
     ],
-    "actors": [],
+    "description": "Look for cron starting a GSocket-related process on Linux.",
+    "hypothesis": "Look for cron starting a GSocket-related process on Linux.",
+    "id": "HF-2026-0029",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceProcessEvents",
       "statements": [
         "| where InitiatingProcessFileName in~ (\"cron\", \"crond\")",
         "| where FileName in~ (\"gs-netcat\", \"gsocket\", \"gsnetcat\") or ProcessCommandLine contains \"gs-netcat\" or ProcessCommandLine contains \"gsocket\"",
         "| project {time}, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "gsocket",
+    "tactic": "Persistence",
+    "technique": "T1053.003",
+    "title": "GSocket Launch From Cron"
   },
   {
-    "id": "HF-2026-0030",
-    "research": "gsocket",
-    "title": "GSocket-Related Files in Linux Shared Memory",
-    "description": "Review GSocket artifacts written to the shared-memory staging area described by Microsoft.",
-    "hypothesis": "Review GSocket artifacts written to the shared-memory staging area described by Microsoft.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-endpoint"
-    ],
-    "technique": "T1105",
-    "tactic": "Command and Control",
-    "lookback": 7,
     "considerations": [
       "Check package provenance and approved administrative work.",
       "Correlate file creation with transfer and process execution events."
     ],
-    "actors": [],
+    "description": "Review GSocket artifacts written to the shared-memory staging area described by Microsoft.",
+    "hypothesis": "Review GSocket artifacts written to the shared-memory staging area described by Microsoft.",
+    "id": "HF-2026-0030",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceFileEvents",
       "statements": [
         "| where FolderPath startswith \"/dev/shm/\" and FileName contains \"gs-netcat\"",
         "| project {time}, DeviceName, FolderPath, FileName, SHA256, ActionType, InitiatingProcessFileName",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceFileEvents"
+    },
+    "research": "gsocket",
+    "tactic": "Command and Control",
+    "technique": "T1105",
+    "title": "GSocket-Related Files in Linux Shared Memory"
   },
   {
-    "id": "HF-2026-0031",
-    "research": "outage-phishing",
-    "title": "Microsoft 365 Outage Phishing Messages",
-    "description": "Look for mail matching the reported randomized outage subject format.",
-    "hypothesis": "Look for mail matching the reported randomized outage subject format.",
+    "actors": [],
     "confidence": "Publisher-observed artifacts",
-    "profiles": [
-      "sentinel-email"
-    ],
-    "technique": "T1566.002",
-    "tactic": "Initial Access",
-    "lookback": 14,
     "considerations": [
       "Check whether the message was blocked or delivered.",
       "Corroborate with the sender, embedded URL and campaign reporting."
     ],
-    "actors": [],
+    "description": "Look for mail matching the reported randomized outage subject format.",
+    "hypothesis": "Look for mail matching the reported randomized outage subject format.",
+    "id": "HF-2026-0031",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-email"
+    ],
     "query": {
-      "table": "EmailEvents",
       "statements": [
         "| where Subject matches regex @\"(?i)^(?:\\[external\\]\\s*|\\*external\\*\\s*)?outage\\s*[-–]\\s*[a-z0-9]{6}$\"",
         "| project {time}, Subject, SenderFromDomain, SenderFromAddress, RecipientEmailAddress, DeliveryAction, NetworkMessageId",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "EmailEvents"
+    },
+    "research": "outage-phishing",
+    "tactic": "Initial Access",
+    "technique": "T1566.002",
+    "title": "Microsoft 365 Outage Phishing Messages"
   },
   {
-    "id": "HF-2026-0032",
-    "research": "outage-phishing",
-    "title": "Microsoft 365 Outage Phishing URLs in Mail",
-    "description": "Find reported phishing domains in mail URL extraction.",
-    "hypothesis": "Find reported phishing domains in mail URL extraction.",
+    "actors": [],
     "confidence": "Publisher-observed indicators",
-    "profiles": [
-      "sentinel-email"
-    ],
-    "technique": "T1566.002",
-    "tactic": "Initial Access",
-    "lookback": 14,
     "considerations": [
       "Use NetworkMessageId to look up delivery status.",
       "Corroborate clicks and subsequent sign-ins separately."
     ],
-    "actors": [],
+    "description": "Find reported phishing domains in mail URL extraction.",
+    "hypothesis": "Find reported phishing domains in mail URL extraction.",
+    "id": "HF-2026-0032",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-email"
+    ],
     "query": {
-      "table": "EmailUrlInfo",
       "statements": [
         "| where UrlDomain in~ ({domain})",
         "| project {time}, NetworkMessageId, UrlDomain, Url, UrlLocation",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "EmailUrlInfo"
+    },
+    "research": "outage-phishing",
+    "tactic": "Initial Access",
+    "technique": "T1566.002",
+    "title": "Microsoft 365 Outage Phishing URLs in Mail"
   },
   {
-    "id": "HF-2026-0033",
-    "research": "quick-assist",
-    "title": "Certificate Issuance After a Suspected Help Desk Intrusion",
-    "description": "Review AD CS certificate issuance near a suspicious support session.",
-    "hypothesis": "Review AD CS certificate issuance near a suspicious support session.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-windows"
-    ],
-    "technique": "T1649",
-    "tactic": "Credential Access",
-    "lookback": 3,
     "considerations": [
       "Forward Certification Services auditing from the CA into WindowsEvent.",
       "Compare template, requester and time against routine issuance and incident evidence."
     ],
-    "actors": [],
+    "description": "Review AD CS certificate issuance near a suspicious support session.",
+    "hypothesis": "Review AD CS certificate issuance near a suspicious support session.",
+    "id": "HF-2026-0033",
+    "lookback": 3,
+    "profiles": [
+      "sentinel-windows"
+    ],
     "query": {
-      "table": "WindowsEvent",
       "statements": [
         "| where Channel == \"Security\" and EventID == 4887",
         "| project {time}, Computer, Requester = tostring(EventData.Requester), RequestId = tostring(EventData.RequestId), Attributes = tostring(EventData.Attributes)",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "WindowsEvent"
+    },
+    "research": "quick-assist",
+    "tactic": "Credential Access",
+    "technique": "T1649",
+    "title": "Certificate Issuance After a Suspected Help Desk Intrusion"
   },
   {
-    "id": "HF-2026-0034",
-    "research": "quick-assist",
-    "title": "PowerShell Launched by a Remote Support Process",
-    "description": "Review observed direct PowerShell child processes of Quick Assist.",
-    "hypothesis": "Review observed direct PowerShell child processes of Quick Assist.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-endpoint"
-    ],
-    "technique": "T1059.001",
-    "tactic": "Execution",
-    "lookback": 7,
     "considerations": [
       "This is a narrow process-chain lead. Remote sessions may spawn processes through another parent.",
       "Check the host timeline and support records for context."
     ],
-    "actors": [],
+    "description": "Review observed direct PowerShell child processes of Quick Assist.",
+    "hypothesis": "Review observed direct PowerShell child processes of Quick Assist.",
+    "id": "HF-2026-0034",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceProcessEvents",
       "statements": [
         "| where InitiatingProcessFileName =~ \"QuickAssist.exe\" and FileName in~ (\"powershell.exe\", \"pwsh.exe\")",
         "| project {time}, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine",
         "| order by {time} desc"
-      ]
-    }
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "quick-assist",
+    "tactic": "Execution",
+    "technique": "T1059.001",
+    "title": "PowerShell Launched by a Remote Support Process"
   },
   {
-    "id": "HF-2026-0035",
-    "research": "artex-finance",
-    "title": "Rapid Denied Probes Against a Single Network Edge",
-    "description": "Find bursts of firewall denies across many ports on one destination.",
-    "hypothesis": "Find bursts of firewall denies across many ports on one destination.",
+    "actors": [],
     "confidence": "Behavioral hypothesis",
-    "profiles": [
-      "sentinel-cef"
-    ],
-    "technique": "T1595",
-    "tactic": "Reconnaissance",
-    "lookback": 7,
     "considerations": [
       "Map vendor-specific action values before using the threshold.",
       "Exclude approved scanners and confirm that targets are part of your intended perimeter."
     ],
-    "actors": [],
+    "description": "Find bursts of firewall denies across many ports on one destination.",
+    "expected_output": "One row per source, destination and five-minute window.",
+    "hypothesis": "Find bursts of firewall denies across many ports on one destination.",
+    "id": "HF-2026-0035",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-cef"
+    ],
     "query": {
-      "table": "CommonSecurityLog",
       "statements": [
         "| where DeviceAction in~ (\"deny\", \"denied\", \"drop\", \"dropped\", \"block\", \"blocked\")",
         "| where isnotempty(SourceIP) and isnotempty(DestinationIP) and DestinationPort > 0",
         "| summarize Denies = count(), Ports = dcount(DestinationPort), SamplePorts = make_set(DestinationPort, 20) by SourceIP, DestinationIP, Window = bin({time}, 5m)",
         "| where Denies >= 40 and Ports >= 12",
         "| order by Ports desc, Denies desc"
-      ]
+      ],
+      "table": "CommonSecurityLog"
     },
-    "expected_output": "One row per source, destination and five-minute window."
+    "research": "artex-finance",
+    "tactic": "Reconnaissance",
+    "technique": "T1595",
+    "title": "Rapid Denied Probes Against a Single Network Edge"
   },
   {
-    "id": "HF-2026-0036",
-    "research": "drupal-core-cve-2026-132165",
-    "cves": ["CVE-2026-132165"],
-    "title": "Drupal Web Workers Writing Site Settings",
-    "description": "Find a web or PHP worker writing Drupal's per-site settings file, a lead for the installer abuse described in CVE-2026-132165.",
-    "hypothesis": "A web worker unexpectedly writing an existing site's settings.php may indicate attempted reinstallation or configuration tampering.",
+    "actors": [],
     "confidence": "Source-backed behavioral hypothesis",
-    "profiles": ["sentinel-endpoint"],
-    "technique": "T1190",
-    "tactic": "Initial Access",
-    "lookback": 30,
     "considerations": [
       "Scope results to known Drupal hosts and established sites. New installations, deployments and configuration management can write this file legitimately.",
       "Compare its change time and content to the deployment record. Corroborate unexpected database-setting or administrator changes with web and application audit logs.",
       "This covers a subset of CVE-2026-132165 behavior. The publisher does not report settings.php modifications in the live cases cited by the advisory."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-132165"
+    ],
+    "description": "Find a web or PHP worker writing Drupal's per-site settings file, a lead for the installer abuse described in CVE-2026-132165.",
+    "expected_output": "One row per matching file operation, with the host, path, process and file hash when collected.",
+    "hypothesis": "A web worker unexpectedly writing an existing site's settings.php may indicate attempted reinstallation or configuration tampering.",
+    "id": "HF-2026-0036",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceFileEvents",
       "statements": [
         "| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\") and FileName =~ \"settings.php\"",
         "| where FolderPath matches regex @\"(?i)(?:^|[/\\\\])sites[/\\\\][^/\\\\]+(?:[/\\\\]settings[.]php)?[/\\\\]?$\"",
         "| where InitiatingProcessFileName in~ (\"w3wp.exe\", \"php.exe\", \"php-cgi.exe\", \"php-cgi\", \"httpd.exe\", \"httpd\", \"apache2\") or InitiatingProcessFileName startswith \"php-fpm\"",
         "| project {time}, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName, SHA256",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "DeviceFileEvents"
     },
-    "expected_output": "One row per matching file operation, with the host, path, process and file hash when collected."
+    "research": "drupal-core-cve-2026-132165",
+    "tactic": "Initial Access",
+    "technique": "T1190",
+    "title": "Drupal Web Workers Writing Site Settings"
   },
   {
-    "id": "HF-2026-0037",
-    "research": "outlook-cve-2026-124194",
-    "cves": ["CVE-2026-124194"],
-    "title": "External SMB From Outlook and Nearby System Connections",
-    "description": "Find attempts from classic Outlook to reach public SMB destinations and check for kernel-attributed attempts on devices with nearby Outlook network activity.",
-    "hypothesis": "Unexpected public SMB from Outlook, or SMB recorded under System close to Outlook activity, can help triage forced authentication associated with CVE-2026-124194.",
+    "actors": [],
     "confidence": "Source-backed behavioral hypothesis",
-    "profiles": ["sentinel-endpoint"],
-    "technique": "T1187",
-    "tactic": "Credential Access",
-    "lookback": 30,
     "considerations": [
       "Review the attribution column first. A shared five-minute window with Outlook is a weaker lead because normal Outlook and SMB traffic can overlap.",
       "Exclude approved external file services and validate endpoint, firewall and outbound NTLM records for direction, authentication and whether any connection was blocked.",
       "Correlate the user and device timeline with recent message opens and check the installed Office build. A network event alone cannot establish authentication data exposure.",
       "The query pivots on TCP ports 139 and 445 for publicly classified destinations. It does not measure HTTP or WebDAV behavior and returns up to 256 SMB events per device per five-minute window."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-124194"
+    ],
+    "description": "Find attempts from classic Outlook to reach public SMB destinations and check for kernel-attributed attempts on devices with nearby Outlook network activity.",
+    "expected_output": "One row per public SMB candidate, with attribution strength, device, destination, action and Outlook network activity count.",
+    "hypothesis": "Unexpected public SMB from Outlook, or SMB recorded under System close to Outlook activity, can help triage forced authentication associated with CVE-2026-124194.",
+    "id": "HF-2026-0037",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceNetworkEvents",
       "statements": [
         "| where isnotempty(DeviceName)",
         "| extend IsOutlook = InitiatingProcessFileName =~ \"outlook.exe\", IsPublicSmb = Protocol =~ \"TCP\" and RemoteIPType =~ \"Public\" and RemotePort in (139, 445) and isnotempty(RemoteIP)",
@@ -1028,90 +1033,102 @@
         "| extend Attribution = iff(Process =~ \"outlook.exe\", \"Outlook process\", \"System or unknown process with nearby Outlook activity\")",
         "| project {time} = todatetime(Connection.EventTime), DeviceName, Attribution, Process, RemoteIP = tostring(Connection.IP), RemotePort = toint(Connection.Port), RemoteUrl = tostring(Connection.URL), ActionType = tostring(Connection.Action), OutlookNetworkEvents",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "DeviceNetworkEvents"
     },
-    "expected_output": "One row per public SMB candidate, with attribution strength, device, destination, action and Outlook network activity count."
+    "research": "outlook-cve-2026-124194",
+    "tactic": "Credential Access",
+    "technique": "T1187",
+    "title": "External SMB From Outlook and Nearby System Connections"
   },
   {
-    "id": "HF-2026-0038",
-    "research": "gitlab-ce-ee-cve-2026-97229",
-    "cves": ["CVE-2026-97229"],
-    "title": "GitLab CVE-2026-97229 Vendor Detection Alerts",
-    "description": "Find Sentinel alerts named after the six exploitation-attempt detections that GitLab publishes for CVE-2026-97229.",
-    "hypothesis": "A GitLab-published exploitation-attempt detection can surface requests rejected by safeguards, crash evidence or a related error burst on self-managed GitLab.",
+    "actors": [],
     "confidence": "Vendor detection names",
-    "profiles": ["sentinel-alerts"],
-    "technique": "T1190",
-    "tactic": "Initial Access",
-    "lookback": 30,
     "considerations": [
       "This requires the GitLab detections or an equivalent alert integration to write to SecurityAlert. Match the published titles or preserve them as part of the alert title.",
       "The generic Onigmo native crash signal also covers other GitLab/Ruby vulnerabilities. Corroborate with the CI regex compilation stack, related GitLab detections, and the GitLab and Ruby builds.",
       "A rejection or worker crash can be consistent with an attempt. Review host process, file and network timelines independently for evidence of code execution."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-97229"
+    ],
+    "description": "Find Sentinel alerts named after the six exploitation-attempt detections that GitLab publishes for CVE-2026-97229.",
+    "expected_output": "One row per matching alert with the named detection, affected entity, alert ID and reporting product.",
+    "hypothesis": "A GitLab-published exploitation-attempt detection can surface requests rejected by safeguards, crash evidence or a related error burst on self-managed GitLab.",
+    "id": "HF-2026-0038",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-alerts"
+    ],
     "query": {
-      "table": "SecurityAlert",
       "statements": [
         "| extend DetectionName = replace_regex(tolower(AlertName), @\"[^a-z0-9]+\", \"_\")",
         "| extend MatchedDetection = extract(@\"(?:^|_)(onigmo_native_worker_crash|graphql_ci_?lint_hostile_regexp|ci_regexp_oversized_non_ascii_path|ci_regexp_guard_rejection|ci_lint_workhorse_worker_crash|ci_lint_scripted_client_error_burst)(?:_|$)\", 1, DetectionName)",
         "| where isnotempty(MatchedDetection)",
         "| project {time}, MatchedDetection, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "SecurityAlert"
     },
-    "expected_output": "One row per matching alert with the named detection, affected entity, alert ID and reporting product."
+    "research": "gitlab-ce-ee-cve-2026-97229",
+    "tactic": "Initial Access",
+    "technique": "T1190",
+    "title": "GitLab CVE-2026-97229 Vendor Detection Alerts"
   },
   {
-    "id": "HF-2026-0039",
-    "research": "gitlab-ce-ee-cve-2026-97229",
-    "cves": ["CVE-2026-97229"],
-    "title": "GitLab CI Regex Native Worker Crashes",
-    "description": "Look for GitLab Puma crash records containing both the CI regex matcher and native Onigmo compilation frames.",
-    "hypothesis": "A native worker crash in GitLab's CI regex compilation path can support investigation of CVE-2026-97229 even when alerts have not been integrated.",
+    "actors": [],
     "confidence": "Vendor-documented crash signature",
-    "profiles": ["sentinel-cef"],
-    "technique": "T1190",
-    "tactic": "Initial Access",
-    "lookback": 30,
     "considerations": [
       "Forward self-managed GitLab Puma worker errors as multiline CEF records. Preserve the crash header and stack in Message and use GitLab as the mapped vendor or product.",
       "This is a corroborating signal for the CI path. It can also occur with related Onigmo flaws. Check Ruby package provenance and GitLab build because custom images may use a separately updated Ruby package.",
       "Compare timestamps to GitLab Workhorse and application logs, then independently check for execution evidence. A crash never proves successful exploitation."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-97229"
+    ],
+    "description": "Look for GitLab Puma crash records containing both the CI regex matcher and native Onigmo compilation frames.",
+    "expected_output": "One row per forwarded Puma crash with its host mapping and original crash message for corroboration.",
+    "hypothesis": "A native worker crash in GitLab's CI regex compilation path can support investigation of CVE-2026-97229 even when alerts have not been integrated.",
+    "id": "HF-2026-0039",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-cef"
+    ],
     "query": {
-      "table": "CommonSecurityLog",
       "statements": [
         "| where DeviceVendor =~ \"GitLab\" or DeviceProduct contains \"GitLab\"",
         "| where Message contains_cs \"[BUG]\" and Message contains_cs \"regexp_matcher.rb\"",
         "| where Message contains_cs \"onig_compile\" or Message contains_cs \"compile_tree\" or Message contains_cs \"compile_length_tree\"",
         "| project {time}, DeviceVendor, DeviceProduct, DestinationHostName, DestinationIP, SourceIP, Activity, Message",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "CommonSecurityLog"
     },
-    "expected_output": "One row per forwarded Puma crash with its host mapping and original crash message for corroboration."
+    "research": "gitlab-ce-ee-cve-2026-97229",
+    "tactic": "Initial Access",
+    "technique": "T1190",
+    "title": "GitLab CI Regex Native Worker Crashes"
   },
   {
-    "id": "HF-2026-0040",
-    "research": "ivanti-ics-cve-2026-111357",
-    "cves": ["CVE-2026-111357"],
-    "title": "Ivanti Connect Secure Post-Compromise Capture Artifacts",
-    "description": "Find forwarded Ivanti events that mention the hidden-directory sniffer or companion credential parser recovered by Volexity after compromise.",
-    "hypothesis": "The combination of the appliance's hidden capture directory and a rare executable or script name can identify artifacts seen after an exploit chain involving CVE-2026-111357.",
+    "actors": [],
     "confidence": "Observed post-exploitation artifacts",
-    "profiles": ["sentinel-cef"],
-    "technique": "T1040",
-    "tactic": "Credential Access",
-    "lookback": 30,
     "considerations": [
       "This requires Ivanti appliance process, file or forensic events mapped to CEF with paths preserved in Message or Activity. Standard VPN connection events usually lack those fields.",
       "This is a campaign-specific post-compromise hunt. Matches support investigation of the reported incident pattern and cannot identify which vulnerability was used at a given appliance.",
       "Verify any matching path against approved diagnostics, preserve available appliance and downstream identity evidence, and check Ivanti's guidance on forensic collection. The investigators reported log tampering."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-111357"
+    ],
+    "description": "Find forwarded Ivanti events that mention the hidden-directory sniffer or companion credential parser recovered by Volexity after compromise.",
+    "expected_output": "One row per matching forwarded event, with the artifact, available device and network fields, and source log message.",
+    "hypothesis": "The combination of the appliance's hidden capture directory and a rare executable or script name can identify artifacts seen after an exploit chain involving CVE-2026-111357.",
+    "id": "HF-2026-0040",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-cef"
+    ],
     "query": {
-      "table": "CommonSecurityLog",
       "statements": [
         "| where DeviceVendor in~ (\"Ivanti\", \"Pulse Secure\") or DeviceProduct contains \"Connect Secure\"",
         "| extend EventText = strcat(Activity, \" \", Message)",
@@ -1119,30 +1136,35 @@
         "| where isnotempty(MatchedArtifact)",
         "| project {time}, MatchedArtifact, Activity, DeviceVendor, DeviceProduct, DestinationHostName, SourceIP, DestinationIP, DeviceAction, Message",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "CommonSecurityLog"
     },
-    "expected_output": "One row per matching forwarded event, with the artifact, available device and network fields, and source log message."
+    "research": "ivanti-ics-cve-2026-111357",
+    "tactic": "Credential Access",
+    "technique": "T1040",
+    "title": "Ivanti Connect Secure Post-Compromise Capture Artifacts"
   },
   {
-    "id": "HF-2026-0041",
-    "research": "aws-waf-php2shell",
-    "cves": ["CVE-2026-109618", "CVE-2026-109619"],
-    "title": "AWS WAF PHP2Shell Managed Rule Matches",
-    "description": "Find AWS WAF's exact managed rule IDs or structured managed-rule labels associated with the PHP2Shell vulnerabilities.",
-    "hypothesis": "A PHP2Shell WAF rule match identifies a request worth reviewing for potential attempted exploitation against a PHP runtime.",
+    "actors": [],
     "confidence": "Vendor-managed request detection",
-    "profiles": ["sentinel-cef"],
-    "technique": "T1190",
-    "tactic": "Initial Access",
-    "lookback": 30,
     "considerations": [
       "Forward AWS WAF events to CEF using AWS as the vendor or AWS WAF as the product. Preserve the matched rule ID in Activity or the AWS WAF JSON log object in Message.",
       "Use the managed rule group's current version. Coverage of CVE-2026-109618 and CVE-2026-109619 overlaps, so a matched rule cannot reliably attribute the request to either CVE alone.",
       "Check the final WAF action and corresponding origin logs. A match in count mode may pass to the application, while a block can stop the request at the edge. Neither outcome establishes code execution."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-109618",
+      "CVE-2026-109619"
+    ],
+    "description": "Find AWS WAF's exact managed rule IDs or structured managed-rule labels associated with the PHP2Shell vulnerabilities.",
+    "expected_output": "One row per matching WAF detection, with the final WAF action, client, request, and web ACL when available.",
+    "hypothesis": "A PHP2Shell WAF rule match identifies a request worth reviewing for potential attempted exploitation against a PHP runtime.",
+    "id": "HF-2026-0041",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-cef"
+    ],
     "query": {
-      "table": "CommonSecurityLog",
       "statements": [
         "| where DeviceVendor in~ (\"AWS\", \"Amazon\", \"Amazon Web Services\") or DeviceProduct =~ \"AWS WAF\"",
         "| extend WafEvent = parse_json(Message), MappedRule = iff(Activity in~ (\"PHP2Shell_BODY_Extended\", \"PHP2Shell_BODY\"), Activity, \"\")",
@@ -1153,59 +1175,67 @@
         "| where isnotempty(MatchedRule)",
         "| project {time}, MatchedRule, WafAction = coalesce(tostring(WafEvent.action), DeviceAction), ClientIP = coalesce(tostring(WafEvent.httpRequest.clientIp), SourceIP), RequestId = tostring(WafEvent.httpRequest.requestId), RequestUri = coalesce(tostring(WafEvent.httpRequest.uri), RequestURL), WebAcl = tostring(WafEvent.webaclId), DestinationHostName",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "CommonSecurityLog"
     },
-    "expected_output": "One row per matching WAF detection, with the final WAF action, client, request, and web ACL when available."
+    "research": "aws-waf-php2shell",
+    "tactic": "Initial Access",
+    "technique": "T1190",
+    "title": "AWS WAF PHP2Shell Managed Rule Matches"
   },
   {
-    "id": "HF-2026-0042",
-    "research": "monai-cairn-cve-2026-133968",
-    "cves": ["CVE-2026-133968"],
-    "title": "MONAI Label Process Writing a Python Startup Hook",
-    "description": "Find writes to sitecustomize.py by the MONAI Label service or launcher, based on an artifact Amazon Threat Intelligence observed in a Cairn incident.",
-    "hypothesis": "An unexpected Python startup hook written by a MONAI Label process is a post-compromise lead for CVE-2026-133968.",
+    "actors": [],
     "confidence": "Observed post-exploitation artifact",
-    "profiles": ["sentinel-endpoint"],
-    "technique": "T1546.018",
-    "tactic": "Persistence",
-    "lookback": 30,
     "considerations": [
       "Scope results to systems hosting MONAI Label. Review the process command line to verify the writer was the app service. Package installation, approved deployments and administrative tooling can account for some writes.",
       "Confirm the container or host mounted path, file owner and hash. Review Python process starts and any unusual egress after the file event.",
       "This targets one observed artifact. CVE-2026-133968 can produce other file writes. Launchers that hide the MONAI process name and command line require a locally tuned process filter."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-133968"
+    ],
+    "description": "Find writes to sitecustomize.py by the MONAI Label service or launcher, based on an artifact Amazon Threat Intelligence observed in a Cairn incident.",
+    "expected_output": "One row per matching endpoint file event with the path, initiating process and file hash when collected.",
+    "hypothesis": "An unexpected Python startup hook written by a MONAI Label process is a post-compromise lead for CVE-2026-133968.",
+    "id": "HF-2026-0042",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
     "query": {
-      "table": "DeviceFileEvents",
       "statements": [
         "| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\") and FileName =~ \"sitecustomize.py\"",
         "| where InitiatingProcessFileName in~ (\"monailabel\", \"monailabel.exe\") or InitiatingProcessCommandLine matches regex @\"(?i)(?:^|[^a-z0-9_-])monailabel(?:$|[^a-z0-9_-])\"",
         "| project {time}, DeviceName, ActionType, FileName, FolderPath, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "DeviceFileEvents"
     },
-    "expected_output": "One row per matching endpoint file event with the path, initiating process and file hash when collected."
+    "research": "monai-cairn-cve-2026-133968",
+    "tactic": "Persistence",
+    "technique": "T1546.018",
+    "title": "MONAI Label Process Writing a Python Startup Hook"
   },
   {
-    "id": "HF-2026-0043",
-    "research": "optimizely-cve-2026-132224",
-    "cves": ["CVE-2026-132224"],
-    "title": "Optimizely Web Experimentation Skimmer Connections",
-    "description": "Match proxy or firewall destinations against the exact domains confirmed in Optimizely's incident report and identify the reported role of each destination.",
-    "hypothesis": "Contact with Optimizely's confirmed skimmer infrastructure around November 16 is a lead for downstream browser exposure associated with CVE-2026-132224.",
+    "actors": [],
     "confidence": "Vendor-confirmed campaign indicators",
-    "profiles": ["sentinel-cef"],
-    "technique": "T1195.002",
-    "tactic": "Initial Access",
-    "lookback": 30,
     "considerations": [
       "Review November 16, 2026 UTC first and verify the user had a page or project in scope at that time. Some infrastructure is reused, so outside-window matches can be unrelated.",
       "Compare endpoint browsing, CSP reports and application access logs. Distinguish blocked attempts, successful browser access, and any validated exposure using proxy action and corroborating records.",
       "A connection to the reported collection endpoint is a higher-priority lead. Destination contact alone does not establish which site initiated it or whether information was transmitted."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-132224"
+    ],
+    "description": "Match proxy or firewall destinations against the exact domains confirmed in Optimizely's incident report and identify the reported role of each destination.",
+    "expected_output": "One row per matching proxied or logged connection, with the exact domain, campaign role, client, and connector action.",
+    "hypothesis": "Contact with Optimizely's confirmed skimmer infrastructure around November 16 is a lead for downstream browser exposure associated with CVE-2026-132224.",
+    "id": "HF-2026-0043",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-cef"
+    ],
     "query": {
-      "table": "CommonSecurityLog",
       "statements": [
         "| extend RequestHost = tolower(trim_end(@\"[.]+\", coalesce(tostring(parse_url(RequestURL).Host), RequestURL)))",
         "| extend ConnectionHost = tolower(trim_end(@\"[.]+\", coalesce(tostring(parse_url(DestinationHostName).Host), DestinationHostName)))",
@@ -1214,30 +1244,34 @@
         "| extend IndicatorRole = iff(MatchedDomain == \"pay-relay.wordpressadmin001.workers.dev\", \"Reported collection endpoint\", \"Reported skimmer infrastructure\")",
         "| project {time}, MatchedDomain, IndicatorRole, SourceIP, DestinationIP, DeviceAction, DeviceProduct, RequestURL",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "CommonSecurityLog"
     },
-    "expected_output": "One row per matching proxied or logged connection, with the exact domain, campaign role, client, and connector action."
+    "research": "optimizely-cve-2026-132224",
+    "tactic": "Initial Access",
+    "technique": "T1195.002",
+    "title": "Optimizely Web Experimentation Skimmer Connections"
   },
   {
-    "id": "HF-2026-0044",
-    "research": "expressway-cve-2026-76466",
-    "cves": ["CVE-2026-76466"],
-    "title": "Cisco Expressway Post-Compromise Python Staging",
-    "description": "Find the shared-memory package path and numbered working-directory pattern that F6 observed on compromised Cisco Expressway appliances.",
-    "hypothesis": "Python package staging on an Expressway appliance together with numbered working directories can identify a post-compromise pattern in one CVE-2026-76466 case.",
+    "actors": [],
     "confidence": "Observed post-exploitation artifacts",
-    "profiles": ["sentinel-cef"],
-    "technique": "T1105",
-    "tactic": "Command and Control",
-    "lookback": 30,
     "considerations": [
       "Requires forwarded Cisco Expressway process, file or forensic logs that retain paths in Activity or Message. Ordinary call and session logs are unlikely to contain them.",
       "Review both artifact types on the same appliance and contrast them with approved maintenance. F6 reports the numbered directories as a possible ARTEX link. Directory naming alone does not attribute activity to ARTEX.",
       "These are post-compromise artifacts from one incident. Corroborate with appliance evidence, the cluster inventory, and the Cisco PSIRT advisory."
     ],
-    "actors": [],
+    "cves": [
+      "CVE-2026-76466"
+    ],
+    "description": "Find the shared-memory package path and numbered working-directory pattern that F6 observed on compromised Cisco Expressway appliances.",
+    "expected_output": "One row per CEF event with the matched path and the accompanying device or network context.",
+    "hypothesis": "Python package staging on an Expressway appliance together with numbered working directories can identify a post-compromise pattern in one CVE-2026-76466 case.",
+    "id": "HF-2026-0044",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-cef"
+    ],
     "query": {
-      "table": "CommonSecurityLog",
       "statements": [
         "| where DeviceProduct contains \"Expressway\" or (DeviceVendor =~ \"Cisco\" and Activity contains \"Expressway\")",
         "| extend EventText = strcat(Activity, \" \", Message)",
@@ -1246,8 +1280,517 @@
         "| extend ArtifactType = iff(MatchedArtifact == \"/dev/shm/pylibs\", \"Shared-memory package staging\", \"Numbered working directory\")",
         "| project {time}, MatchedArtifact, ArtifactType, DeviceProduct, DestinationHostName, DestinationIP, SourceIP, Activity, Message",
         "| order by {time} desc"
-      ]
+      ],
+      "table": "CommonSecurityLog"
     },
-    "expected_output": "One row per CEF event with the matched path and the accompanying device or network context."
+    "research": "expressway-cve-2026-76466",
+    "tactic": "Command and Control",
+    "technique": "T1105",
+    "title": "Cisco Expressway Post-Compromise Python Staging"
+  },
+  {
+    "confidence": "Publisher-observed marker, contextual triage lead",
+    "considerations": [
+      "Requires HTTP-aware proxy, WAF or gateway logs with the original user agent mapped to RequestClientApplication. Confirm both the direction and which client IP the connector records.",
+      "Check authorized assessments, lab traffic and sample replays. This marker can be spoofed or omitted and does not establish a compromise or identify an actor.",
+      "Correlate the client and timestamp with other requests, the gateway action, application responses and related endpoint activity before escalating."
+    ],
+    "description": "Find the ARTEX web asset enrichment user-agent prefix in incoming HTTP telemetry.",
+    "expected_output": "One row per CEF request with the matched user agent, observed client, destination and connector action. A match supports triage.",
+    "hypothesis": "A request with the publisher-observed user agent can support triage for web reconnaissance.",
+    "id": "HF-2026-0045",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-cef"
+    ],
+    "query": {
+      "statements": [
+        "| where RequestClientApplication startswith \"artex-enrich/\"",
+        "| project {time}, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication",
+        "| order by {time} desc"
+      ],
+      "table": "CommonSecurityLog"
+    },
+    "research": "artex-web-enrichment-user-agent",
+    "tactic": "Reconnaissance",
+    "technique": "T1595",
+    "title": "ARTEX Web Enrichment User-Agent in CEF Logs"
+  },
+  {
+    "confidence": "Publisher-reported behavior. Use local context to triage matches.",
+    "considerations": [
+      "Requires Linux endpoint process creation telemetry with both child and initiating executable names populated in DeviceProcessEvents. Use your asset inventory to verify the host OS and PHP role.",
+      "Review expected application jobs, maintenance hooks and container entrypoints. Check whether the parent-child pair, service account and timing fit normal behavior.",
+      "Correlate unexpected matches with nearby web requests, application and authentication logs, and follow-on child processes. A match alone cannot attribute the activity to CyberStrikeAI or establish a compromise.",
+      "The query covers direct PHP workers with common unversioned or numeric-suffixed names. Indirect descendants and differently named workers require separate local pivots."
+    ],
+    "description": "Find Unix shell processes started directly by PHP-FPM or PHP-CGI on monitored Linux systems.",
+    "expected_output": "One row per matching process creation with event time, device, account, PHP worker and shell path for triage.",
+    "hypothesis": "A PHP worker launching a Unix shell can indicate application-origin command execution when the service normally has no shell-based workloads.",
+    "id": "HF-2026-0046",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where FileName in~ (\"sh\", \"bash\", \"dash\", \"zsh\", \"ksh\", \"ash\")",
+        "| where tolower(InitiatingProcessFileName) matches regex @\"^php-(?:fpm|cgi)(?:[0-9]+(?:[.][0-9]+)*)?$\"",
+        "| project {time}, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "linux-php-origin-shell",
+    "tactic": "Execution",
+    "technique": "T1059.004",
+    "title": "Linux Shell Started by a PHP Worker"
+  },
+  {
+    "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+    "considerations": [
+      "Requires Windows process creation events with command line and executable path.",
+      "Review known incident response reproductions or software testing before escalating a match.",
+      "Correlate installer lineage, publisher-described startup artifacts and process-attributed connections. Record the installer hash from the local device if available."
+    ],
+    "description": "Find launches of the reported bundled Python client on monitored Windows endpoints.",
+    "expected_output": "One row per matching launch with the originating process, endpoint and script command line.",
+    "hypothesis": "The expected client script and campaign-specific interpreter path together support triage for Python backdoor execution.",
+    "id": "HF-2026-0047",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where FileName in~ (\"python.exe\", \"pythonw.exe\")",
+        "| where FolderPath contains @\"\\DeviceSync\\b2\\py39\"",
+        "| where ProcessCommandLine contains \"py_client_b2_dll.py\" or ProcessCommandLine contains \"py_client_dsv2.py\"",
+        "| project {time}, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "softwareok-observed-endpoint-and-network",
+    "tactic": "Execution",
+    "technique": "T1059.006",
+    "title": "SoftwareOK Campaign Bundled Python Execution"
+  },
+  {
+    "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+    "considerations": [
+      "Requires Windows registry value-set telemetry in the supported Sentinel endpoint profile.",
+      "Confirm the location and written command. Legitimate lab runs or independently reused names can appear.",
+      "Correlate logon and endpoint process events to determine whether the startup value led to execution."
+    ],
+    "description": "Find the reported Windows Run value created or set in monitored registry telemetry.",
+    "expected_output": "One row per matching Run-value write, including the value and writing process.",
+    "hypothesis": "A newly written Run value with the observed name can indicate registration of the campaign's startup mechanism.",
+    "id": "HF-2026-0048",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
+    "query": {
+      "statements": [
+        "| where RegistryValueName =~ \"DeviceSyncUpdate_b2\"",
+        "| where RegistryKey endswith @\"\\Microsoft\\Windows\\CurrentVersion\\Run\"",
+        "| where ActionType == \"RegistryValueSet\"",
+        "| project {time}, DeviceName, InitiatingProcessFileName, RegistryKey, RegistryValueName, RegistryValueData",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceRegistryEvents"
+    },
+    "research": "softwareok-observed-endpoint-and-network",
+    "tactic": "Persistence",
+    "technique": "T1547.001",
+    "title": "SoftwareOK Campaign Run-Key Persistence"
+  },
+  {
+    "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+    "considerations": [
+      "Requires endpoint events for task creation or update with the task name in AdditionalFields.",
+      "Confirm the exact task name and configured action. Matching text can occur in test events or task metadata.",
+      "Compare the creating process and account with change records, and look for execution in process telemetry."
+    ],
+    "description": "Find the reported task name in Windows task registration or update telemetry.",
+    "expected_output": "One row per matching task change. Inspect the task action to determine relevance.",
+    "hypothesis": "An event bearing the documented task name can support triage for campaign-related scheduled execution.",
+    "id": "HF-2026-0049",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
+    "query": {
+      "statements": [
+        "| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")",
+        "| where AdditionalFields contains \"MicrosoftEdge_dcntel\"",
+        "| project {time}, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceEvents"
+    },
+    "research": "softwareok-observed-endpoint-and-network",
+    "tactic": "Persistence",
+    "technique": "T1053.005",
+    "title": "SoftwareOK Campaign Scheduled Task Registration"
+  },
+  {
+    "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+    "considerations": [
+      "Requires process-attributed endpoint network telemetry and populated destination address and port.",
+      "Cloud IP addresses can be reassigned. Compare the report date and aging review, and check for unrelated traffic through proxies and shared hosting.",
+      "Correlate installer or Python process lineage. A successful connection alone does not identify the application protocol, task or transferred content."
+    ],
+    "description": "Check successful Windows endpoint connections against the reported address and port pairs.",
+    "expected_output": "One row per successful connection with the matching address and port and its initiating process.",
+    "hypothesis": "The reported destination pair can support campaign triage when timing and initiating-process evidence agree.",
+    "id": "HF-2026-0050",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where ActionType == \"ConnectionSuccess\"",
+        "| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")",
+        "| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))",
+        "| project {time}, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceNetworkEvents"
+    },
+    "research": "softwareok-observed-endpoint-and-network",
+    "tactic": "Command and Control",
+    "technique": "T1071.001",
+    "title": "SoftwareOK Campaign Command-Channel Destinations"
+  },
+  {
+    "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+    "considerations": [
+      "Requires Windows process creation telemetry with the child filename and command line.",
+      "Check for independently reused names or controlled testing. The arguments are common on their own.",
+      "Review the parent process, worker hash and associated network events. A match does not identify the plugin purpose or prove that a pipe connection succeeded."
+    ],
+    "description": "Find launches with the observed worker filename prefix and matching plugin arguments.",
+    "expected_output": "One row per matching worker launch with the parent and command line.",
+    "hypothesis": "The worker name and both argument markers together support triage for the native component described by Microsoft.",
+    "id": "HF-2026-0051",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where FileName startswith \"KKKD.PluginHost.\"",
+        "| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"",
+        "| project {time}, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "softwareok-observed-endpoint-and-network",
+    "tactic": "Execution",
+    "technique": "T1559",
+    "title": "SoftwareOK Campaign Native Plugin Worker"
+  },
+  {
+    "confidence": "Publisher-reported SHA-256 matches. Review file-event context.",
+    "considerations": [
+      "Requires endpoint file events with SHA256 populated. Files observed only in downloads, quarantine or analyst collections may never have run.",
+      "Keep the exact reported hashes and campaign context together. Different file versions and repackaging will not match.",
+      "Correlate the installer with process launches, network events, and the reported persistence or bundled Python indicators."
+    ],
+    "description": "Find Windows endpoint file events for the Q-Dir and DesktopOK installer hashes listed by Microsoft.",
+    "expected_output": "One row per endpoint file event with a documented installer SHA-256 and file-event context.",
+    "hypothesis": "An exact match to a reported installer hash can identify exposure to one of the samples in the publisher's incident investigation.",
+    "id": "HF-2026-0052",
+    "lookback": 30,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
+    "query": {
+      "statements": [
+        "| where SHA256 in~ (\"434b67dd403c74752b336fbb4fc94ee3a6fb615168e3fd31baea71d1a356ecd8\", \"8ac6901a941788ab9675a9ec9bebdbc00074cb76f19a7d84c2e1b0ddbcee4f48\", \"cf9e2433540d0b8ae8c9f4c9d5f11770343d413c1cfb201c5edae7155f88585a\", \"d1a2cf8882c254156848f4a12b6c6837a3cf0e460f876c6f8b00d32a1560640a\", \"7afa1e77c115eaa7798237039fde67c8a69686e7d9a4034a8df54aff2d1a126d\", \"1b7b7947527a05f0fae268b16894440549c2dd512d421a06960e27b5fb1d5fa0\", \"c41bd9eefd7a63fa329b24144a3483abac012ebc11bd5606b6c8295251d46422\", \"551e5744b24019f016f9ee8dd3a2c00429da587b20321abaef55c18c0a655a5d\", \"7524fcf3ffc44fc2e9a53af761c2a308edac31d02df3dfb1a4b57504243aec48\", \"b45ba4a1d9a25116b94e95ef48d63fffda7d77bd358d17d74c7575ce39986b84\", \"ee782d990bdeb1d8dd12ad36f1202f8810c63be92a56ad382ba8f117a5c05be3\", \"c12651f2988bb5e05afd1f4b1e6bce618111a4703f1aadc006bfacc6ac7e1d90\", \"f96cab94d9f0e0000dfef8b9fce16bcefd23679443cc8ba8f7811a55ea5799ec\", \"8c172c421129bda890b504e89d1bb72af477be9896b22a576920c050442b4a04\", \"5b43284e48edee4acbab49bc5a68eb21d3a369a058d859689b6a5dd2042a5e2a\", \"bdbbe28cde3dee061536e524bc2a14316015db0c958cad83023790d32a4f8d99\", \"393d2f9f05affa88aaa19f29f041d28fe5c3e1fc2fd84c76d1e2f1aa6da74a83\", \"ff4ec1cca4746e33d1205ed434e1e2ac9cee71fec477b032f56d3bde577626d2\")",
+        "| project {time}, DeviceName, ActionType, FileName, FolderPath, SHA256, InitiatingProcessFileName",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceFileEvents"
+    },
+    "research": "softwareok-observed-endpoint-and-network",
+    "tactic": "Initial Access",
+    "technique": "T1195.002",
+    "title": "SoftwareOK Campaign Installer Hashes"
+  },
+  {
+    "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+    "considerations": [
+      "Requires endpoint process command lines. This detects a reference and cannot confirm download or success.",
+      "Approved malware analysis or defensive exercises can produce a match. Pivot to process ancestry and subsequent file or network telemetry."
+    ],
+    "description": "Identify PowerShell process records referencing the installer path on Microsoft's reported campaign host.",
+    "expected_output": "One row per matching PowerShell process with its command line, parent name and user.",
+    "hypothesis": "A PowerShell command line containing the exact campaign host and installer path is a lead for possible ClickFix execution.",
+    "id": "HF-2026-0053",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where FileName in~ (\"powershell.exe\", \"pwsh.exe\")",
+        "| where ProcessCommandLine matches regex @\"(?i)(?:^|[/\\s])wln[.]ink/i(?:[?#\\s\\x22\\x27]|$)\"",
+        "| project {time}, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "clickfix-pdfviewer-opencode",
+    "tactic": "Execution",
+    "technique": "T1059.001",
+    "title": "ClickFix Campaign PowerShell Installer Reference"
+  },
+  {
+    "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+    "considerations": [
+      "Requires endpoint process command lines. A process reference alone cannot establish task creation or successful execution.",
+      "An analyst or administrator may reference the name during investigation. Confirm task registration and triggering with Task Scheduler telemetry and related process ancestry."
+    ],
+    "description": "Find process events referring to the reported maintenance task or its specific script paths.",
+    "expected_output": "One row per process whose command line includes a reported task or script marker.",
+    "hypothesis": "A process referencing the documented task or a campaign-specific script path warrants review of the device's persistence timeline.",
+    "id": "HF-2026-0054",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where ProcessCommandLine has \"PDFViewerMaintenance\" or ProcessCommandLine contains @\"\\PDFViewer\\run-ai.ps1\" or ProcessCommandLine contains @\"\\PDFViewer\\maintenance\\maintenance.ps1\"",
+        "| project {time}, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "clickfix-pdfviewer-opencode",
+    "tactic": "Persistence",
+    "technique": "T1053.005",
+    "title": "ClickFix PDFViewer Maintenance or Runner Activity"
+  },
+  {
+    "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+    "considerations": [
+      "Legitimate OpenCode usage is common. A sandbox or authorized analysis using the campaign path can match.",
+      "Confirm the executable path and parent process and correlate with runner and scheduled-task evidence. A match does not establish the actions the runtime performed."
+    ],
+    "description": "Find OpenCode launched by a PowerShell process from the campaign-specific installation path.",
+    "expected_output": "One row per OpenCode process matching the published path, process ancestry and invocation marker.",
+    "hypothesis": "Run-time name, path and PowerShell ancestry together identify a scoped lead for campaign tooling on Windows.",
+    "id": "HF-2026-0055",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")",
+        "| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"",
+        "| project {time}, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "clickfix-pdfviewer-opencode",
+    "tactic": "Execution",
+    "technique": "T1059.001",
+    "title": "ClickFix Campaign OpenCode from PDFViewer Path"
+  },
+  {
+    "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+    "considerations": [
+      "Requires a hostname or full URL in RemoteUrl. The report date and indicator review date govern use of these destinations.",
+      "Proxies, scanners and approved analysis can produce hits. Confirm connection outcome and process context. A destination match alone cannot establish transfer or impact."
+    ],
+    "description": "Find endpoint connection events for the three current campaign hostnames reported by Microsoft.",
+    "expected_output": "One row per endpoint event with an exact reported campaign hostname and initiator context.",
+    "hypothesis": "A normalized destination hostname matching the campaign set can scope devices that may have contacted its infrastructure.",
+    "id": "HF-2026-0056",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where isnotempty(RemoteUrl)",
+        "| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))",
+        "| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))",
+        "| where CampaignHost in ({domain})",
+        "| project {time}, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceNetworkEvents"
+    },
+    "research": "clickfix-pdfviewer-opencode",
+    "tactic": "Command and Control",
+    "technique": "T1071.001",
+    "title": "ClickFix Campaign Infrastructure Contact"
+  },
+  {
+    "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+    "considerations": [
+      "Requires endpoint file events with paths and action types. Prompt content describes possible actions and does not establish collection.",
+      "Authorized analysis and cleanup can create these file events. Verify the event type and link it to the initiating process and network evidence."
+    ],
+    "description": "Locate scoped file events for reported staging paths or runner artifacts.",
+    "expected_output": "One row per file event grouped as a staging path or runner artifact.",
+    "hypothesis": "File activity in the reported staging directory or with the campaign runner path and artifact name can corroborate related endpoint activity.",
+    "id": "HF-2026-0057",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
+    "query": {
+      "statements": [
+        "| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))",
+        "| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")",
+        "| project {time}, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceFileEvents"
+    },
+    "research": "clickfix-pdfviewer-opencode",
+    "tactic": "Collection",
+    "technique": "T1074.001",
+    "title": "ClickFix Campaign Local Staging and Runner Artifacts"
+  },
+  {
+    "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+    "considerations": [
+      "Requires SHA256-populated file events. Updated samples have different hashes.",
+      "Quarantine, download and research collection events can match. Review the per-user browser profile and extension registration to determine whether it loaded."
+    ],
+    "description": "Match endpoint file events against the exact browser-extension sample hashes listed by Microsoft.",
+    "expected_output": "One row per matching file event with path, hash, action type and initiating process.",
+    "hypothesis": "A reported SHA-256 can identify a captured extension component present on a device.",
+    "id": "HF-2026-0058",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
+    "query": {
+      "statements": [
+        "| where SHA256 in~ (\"4066A01D6BD9119BC2F99812E2C9D4824D1679103686F5DC25F5BEE66DEDA2EE\", \"BA8CA9E5DD7A27BAEEF6EB94A08DD0BA8D8F8A01D945C987F656B53F522ACD57\", \"0D0EC67EE49D35E22089EC55ABFFB62ED4A86EF2D2941A87AF5A315E2A581DE7\")",
+        "| project {time}, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceFileEvents"
+    },
+    "research": "clickfix-pdfviewer-opencode",
+    "tactic": "Persistence",
+    "technique": "T1176.001",
+    "title": "ClickFix PDFViewer Browser Extension Sample Hashes"
+  },
+  {
+    "confidence": "Microsoft documents the process lineage in its investigation. A matching event is a host triage lead that needs independent context.",
+    "considerations": [
+      "Requires process creation telemetry with the initiating image name. Scope matches to IIS assets and verify deployed ASP.NET versions and patch status.",
+      "Custom application functions, approved administration, synthetic tests and incident-response tooling may launch a shell.",
+      "Confirm the process tree and whether the worker account or application should launch an interpreter. Correlate the same host and time with IIS and WAF logs, endpoint detections and approved changes.",
+      "This process lineage provides execution context. Establish an exploitation link using the related application and endpoint evidence."
+    ],
+    "cves": [
+      "CVE-2026-142748"
+    ],
+    "description": "Find command prompt or PowerShell process starts with the IIS worker as the direct parent.",
+    "expected_output": "One row per direct child process with event time, device, account, process, parent and path.",
+    "hypothesis": "On an affected Windows IIS host, a command interpreter launched directly by an IIS worker can indicate abnormal application-side execution and merits endpoint and application-log triage.",
+    "id": "HF-2026-0059",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where InitiatingProcessFileName =~ \"w3wp.exe\"",
+        "| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\")",
+        "| project {time}, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "microsoft-iis-worker-interpreters-dec2026",
+    "tactic": "Execution",
+    "technique": "T1059",
+    "title": "IIS Worker Process Launches a Windows Command Interpreter"
+  },
+  {
+    "confidence": "Microsoft confirmed the updater-related file placement in its case analysis. Correlate a matching event with package provenance and endpoint activity.",
+    "considerations": [
+      "Requires Windows endpoint file creation or modification telemetry with the initiating image and destination path.",
+      "Approved installer actions or an authorized investigation may produce a match. Verify the updater signature, inventory and change records.",
+      "Pivot on the same device and time to Startup execution, package installation history and endpoint detections."
+    ],
+    "description": "Check for script file creation or modification in a Windows Startup folder by the publisher-identified updater.",
+    "expected_output": "One row per matching file event with device, timestamp, action, name, path and initiating image.",
+    "hypothesis": "A DEUTZ updater writing a script into Windows Startup can corroborate the persistence behavior Microsoft reported.",
+    "id": "HF-2026-0060",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
+    "query": {
+      "statements": [
+        "| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"",
+        "| where ActionType in~ (\"FileCreated\", \"FileModified\")",
+        "| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"",
+        "| where FileName endswith \".vbs\" or FileName endswith \".ps1\"",
+        "| project {time}, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceFileEvents"
+    },
+    "research": "deutz-updater-startup-observables-dec2026",
+    "tactic": "Persistence",
+    "technique": "T1547.001",
+    "title": "DEUTZ Updater Writes a Script to Windows Startup"
+  },
+  {
+    "confidence": "Microsoft reported this launcher relationship and script artifact. Confirm the full process tree and endpoint activity before attribution.",
+    "considerations": [
+      "Requires process creation telemetry with the initiating image and process command line populated.",
+      "An analyst or approved test may replay the filename as a detection fixture. Review the file hash, path, signed package history and change context.",
+      "Correlate with trusted-updater writes to Windows Startup and endpoint detections. The query projects process metadata for initial triage."
+    ],
+    "description": "Check for Windows Script Host starting PowerShell with the case-specific script name in process telemetry.",
+    "expected_output": "One row per matching process start with device, account, time, process, parent and image path.",
+    "hypothesis": "The documented interpreter lineage and reported script basename provide a high-context execution lead for the affected update campaign.",
+    "id": "HF-2026-0061",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint",
+      "defender-xdr"
+    ],
+    "query": {
+      "statements": [
+        "| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"",
+        "| where ProcessCommandLine contains \"zz9911.ps1\"",
+        "| project {time}, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceProcessEvents"
+    },
+    "research": "deutz-updater-startup-observables-dec2026",
+    "tactic": "Execution",
+    "technique": "T1059.001",
+    "title": "Windows Script Host Starts the Reported DEUTZ Campaign Script"
   }
 ]

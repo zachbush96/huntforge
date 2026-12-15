@@ -14,6 +14,20 @@ from pipeline.sources import (
 
 
 class CollectorTests(unittest.TestCase):
+    def test_notes_only_match_exact_intake(self):
+        from pipeline.collect import apply_notes, material_signature
+        row = {"id": "example", "source": "publisher", "source_id": "1", "summary": "feed"}
+        fields = {"summary": "reviewed", "evidence": [{"source": "publisher", "source_id": "1"}]}
+        notes = {"example": {"intake": material_signature(row), "fields": fields}}
+        with patch("pipeline.collect.read_json", return_value=notes):
+            for summary, expected in [("feed", "reviewed"), ("revision", "revision")]:
+                rows = {"example": dict(row, summary=summary, revision=2)}
+                apply_notes(rows, {}, set(), [])
+                self.assertEqual(rows["example"]["summary"], expected)
+            fields["id"] = "replacement"
+            with self.assertRaises(ValueError):
+                apply_notes({"example": row}, {}, set(), [])
+
     def test_source_markup_stays_inert(self):
         self.assertEqual(plain('<img src=x onerror=alert(1)>Hello<script>bad()</script> world'), 'Hello world')
         self.assertEqual(plain('&#x202e; safe <b>title</b>'), 'safe title')

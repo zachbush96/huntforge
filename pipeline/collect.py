@@ -18,7 +18,42 @@ SOURCE_NAMES = {"cisa-kev": "CISA KEV", "first-epss": "FIRST EPSS", "cisa-adviso
                 "cisco-talos": "Cisco Talos", "fbi-flash": "FBI FLASH / IC3",
                 "google-threat-intelligence": "Google Threat Intelligence", "securelist": "Securelist",
                 "dfir-report": "The DFIR Report", "shadowserver": "Shadowserver", "greynoise": "GreyNoise",
-                "mitre": "MITRE ATT&CK®"}
+                "mitre": "MITRE ATT&CKÃ‚Â®"}
+
+
+VOLATILE = {"in_window", "revision", "signature", "updated", "retrieved", "first_retrieved"}
+
+
+def material_signature(row):
+    return digest(canonical({k: v for k, v in row.items() if k not in VOLATILE}))
+
+
+def apply_notes(records, old, retrieved_ids, changes):
+    # Exact intake matches only. Never overlay a new publisher revision or create evidence for a hunt.
+    notes = read_json(ROOT / "data/reviewed-notes.json")
+    for identifier, note in notes.items():
+        row = records.get(identifier)
+        if row and material_signature(row) == note["intake"]:
+            fields = note["fields"]
+            if fields.keys() - {"title", "summary", "evidence", "tags", "cves", "actors", "software"}:
+                raise ValueError("Reviewed notes cannot change record identity or validation")
+            for ref in fields["evidence"]:
+                if (ref["source"], ref["source_id"]) != (row["source"], row["source_id"]):
+                    raise ValueError("Reviewed note source mismatch")
+            records[identifier] = {**row, **fields}
+
+    # CISA renamed the Dec 10 alert (301). Preserve its original ID and retire the duplicate once.
+    original, alias = "HF-INT-0578992C795C5F", "HF-INT-507423F05A0CBF"
+    if original in records and alias in records:
+        row, duplicate = records[original], records[alias]
+        if (row["evidence"][0]["url"] == duplicate["source_id"]
+                and material_signature(duplicate) == "8ab751cc3dc0b7efef7aef89fc8a7a3523feddd7190647c38ee42d77a442129c"):
+            del records[alias]
+            if alias in retrieved_ids:
+                retrieved_ids.add(original)
+            if alias in old:
+                changes.append({"id": alias, "type": "intelligence", "action": "retired",
+                                "revision": old[alias]["revision"], "title": duplicate["title"]})
 
 
 def collection(start, end, previous, stamp, seed=None):
@@ -76,11 +111,11 @@ def collection(start, end, previous, stamp, seed=None):
             retrieved_ids.add(row["id"])
     released = []
     changes = []
-    volatile = {"in_window", "revision", "signature", "updated", "retrieved", "first_retrieved"}
+    apply_notes(records, old, retrieved_ids, changes)
     for identifier, row in sorted(records.items()):
         prior = old.get(identifier, {})
         provenance = prior or seeded.get(identifier, {})
-        signature = digest(canonical({k: v for k, v in row.items() if k not in volatile}))
+        signature = material_signature(row)
         changed = prior.get("signature") != signature
         retrieved = stamp if identifier in retrieved_ids else provenance.get("retrieved")
         row = {**row, "signature": signature, "revision": prior.get("revision", 0) + changed,

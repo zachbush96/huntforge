@@ -1,114 +1,127 @@
 [
   {
-    "key": "ic3-gootloader-flash",
-    "source": "fbi-flash",
-    "url": "https://www.ic3.gov/CSA/2026/261116.pdf",
-    "date": "2026-11-16",
-    "title": "Gootloader Malware Using SEO Poisoning and Compromised Websites to Gain Initial Access",
     "claim": "The FBI linked Gootloader infections from compromised websites and poisoned search results to downstream ransomware. As of October 2026, the FBI had identified more than 1,000 infected WordPress sites and 216 domains controlled by the operator.",
+    "date": "2026-11-16",
+    "key": "ic3-gootloader-flash",
     "location": "FLASH CC-111626-MW, Summary",
-    "tags": ["Malware", "Ransomware"],
+    "software": [
+      "Gootloader"
+    ],
+    "source": "fbi-flash",
+    "tags": [
+      "Malware",
+      "Ransomware"
+    ],
     "techniques": [],
-    "software": ["Gootloader"]
+    "title": "Gootloader Malware Using SEO Poisoning and Compromised Websites to Gain Initial Access",
+    "url": "https://www.ic3.gov/CSA/2026/261116.pdf"
   },
   {
-    "key": "gti-xcpe-disruption",
-    "source": "google-threat-intelligence",
-    "url": "https://cloud.google.com/blog/topics/threat-intelligence/shutting-the-door-on-the-xcpe-botnet/",
-    "date": "2026-11-02",
-    "title": "Shutting the Door on the XCPE Botnet",
     "claim": "Google Threat Intelligence Group reported that Google and its partners disrupted a backdoor that had enrolled more than 1.3 million set-top boxes in the XCPE botnet.",
+    "date": "2026-11-02",
+    "key": "gti-xcpe-disruption",
     "location": "Introduction",
-    "tags": ["Malware"],
+    "software": [
+      "XCPE"
+    ],
+    "source": "google-threat-intelligence",
+    "tags": [
+      "Malware"
+    ],
     "techniques": [],
-    "software": ["XCPE"]
+    "title": "Shutting the Door on the XCPE Botnet",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/shutting-the-door-on-the-xcpe-botnet/"
   },
   {
-    "key": "securelist-virtualization-hardening",
-    "source": "securelist",
-    "url": "https://securelist.com/virtualization-security-esxi-and-proxmox-ransomware-cases/121819/",
-    "date": "2026-11-06",
-    "title": "Virtualization security: attack layers and misconfiguration impact",
     "claim": "Kaspersky investigated ransomware incidents in ESXi and Proxmox environments where excessive privilege, exposed management access and poor credential handling increased the impact. Its guidance calls for dedicated monitoring identities, restricted management networks and protected logs and backups.",
+    "date": "2026-11-06",
+    "key": "securelist-virtualization-hardening",
     "location": "Introduction and remediation guidance",
-    "tags": ["Ransomware", "Identity"],
-    "techniques": []
+    "source": "securelist",
+    "tags": [
+      "Ransomware",
+      "Identity"
+    ],
+    "techniques": [],
+    "title": "Virtualization security: attack layers and misconfiguration impact",
+    "url": "https://securelist.com/virtualization-security-esxi-and-proxmox-ransomware-cases/121819/"
   },
   {
-    "key": "dfir-bengalseo",
-    "source": "dfir-report",
-    "url": "https://thedfirreport.com/2026/08/24/bengalseo-part-1-anatomy-of-the-operation/",
-    "date": "2026-08-24",
-    "title": "BengalSEO Part 1: Anatomy of the Operation",
+    "actors": [
+      "BengalSEO"
+    ],
     "claim": "The DFIR Report identified an SEO poisoning campaign in March 2026 that steered users toward tech support scams and malware. The researchers track the operation as BengalSEO and named its custom malware MayaBot.",
+    "date": "2026-08-24",
+    "key": "dfir-bengalseo",
     "location": "Key Takeaways and Case Summary",
-    "tags": ["Malware", "Phishing"],
+    "software": [
+      "MayaBot"
+    ],
+    "source": "dfir-report",
+    "tags": [
+      "Malware",
+      "Phishing"
+    ],
     "techniques": [],
-    "actors": ["BengalSEO"],
-    "software": ["MayaBot"]
+    "title": "BengalSEO Part 1: Anatomy of the Operation",
+    "url": "https://thedfirreport.com/2026/08/24/bengalseo-part-1-anatomy-of-the-operation/"
   },
   {
-    "key": "shadowserver-castlerat",
-    "source": "shadowserver",
-    "url": "https://www.shadowserver.org/news/castlerat-historical-bot-infection-special-report-stolen-credentials/",
-    "date": "2026-11-13",
-    "title": "CastleRAT Historical Bot Infection Special Report (Stolen Credentials)",
     "claim": "After the November Operation Endgame disruption, Shadowserver issued a CastleRAT notification report for network owners and national response teams. The public analysis reports about 2.5 million distinct affected website and account combinations.",
+    "date": "2026-11-13",
+    "key": "shadowserver-castlerat",
     "location": "Special Report and Data Analysis sections of the public announcement",
-    "tags": ["Malware", "Identity"],
+    "software": [
+      "CastleRAT"
+    ],
+    "source": "shadowserver",
+    "tags": [
+      "Malware",
+      "Identity"
+    ],
     "techniques": [],
-    "software": ["CastleRAT"]
+    "title": "CastleRAT Historical Bot Infection Special Report (Stolen Credentials)",
+    "url": "https://www.shadowserver.org/news/castlerat-historical-bot-infection-special-report-stolen-credentials/"
   },
   {
-    "key": "greynoise-check-point-gt13",
-    "source": "greynoise",
-    "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
-    "date": "2026-11-23",
-    "title": "An Active Intrusion Campaign Against Check Point Security Management Servers",
+    "actors": [
+      "GT13"
+    ],
     "claim": "GreyNoise attributed activity against at least 22 organizations to the cluster it tracks as GT13. Its confirmed Check Point Security Management Server campaign activity spanned October 17 to November 2, 2026, and the report cites Check Point CVE-2026-16232.",
-    "observation_date": "2026-10-17",
+    "cves": [
+      "CVE-2026-16232"
+    ],
+    "date": "2026-11-23",
+    "key": "greynoise-check-point-gt13",
     "location": "Campaign Summary",
-    "tags": ["Exploitation"],
+    "observation_date": "2026-10-17",
+    "source": "greynoise",
+    "tags": [
+      "Exploitation"
+    ],
     "techniques": [],
-    "actors": ["GT13"],
-    "cves": ["CVE-2026-16232"]
+    "title": "An Active Intrusion Campaign Against Check Point Security Management Servers",
+    "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign"
   },
   {
-    "key": "powershell-download",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/09/02/impersonating-it-support-threat-actors-turn-remote-session-into-enterprise-wide-access/",
+    "claim": "Microsoft observed PowerShell downloading an MSI after fraudulent remote support access.",
     "date": "2026-09-02",
-    "title": "Impersonating IT support: how threat actors turn a remote session into enterprise-wide access",
+    "key": "powershell-download",
+    "location": "Execution and MITRE ATT&CK sections",
     "tags": [
       "LOLBins",
       "Phishing"
     ],
-    "claim": "Microsoft observed PowerShell downloading an MSI after fraudulent remote support access.",
-    "location": "Execution and MITRE ATT&CK sections",
     "techniques": [
       "T1059.001",
       "T1105"
-    ]
+    ],
+    "title": "Impersonating IT support: how threat actors turn a remote session into enterprise-wide access",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/09/02/impersonating-it-support-threat-actors-turn-remote-session-into-enterprise-wide-access/"
   },
   {
-    "key": "gsocket",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/",
-    "date": "2026-11-11",
-    "title": "The global socket: how threat actors are weaponizing GSocket for stealthy C2",
-    "tags": [
-      "APT Activity",
-      "Exploitation"
-    ],
     "claim": "Microsoft observed GSocket tooling on compromised Linux servers, including renamed relay binaries, cron persistence and connections to GSocket distribution infrastructure.",
-    "location": "Advanced hunting queries and indicators sections",
-    "techniques": [
-      "T1090.002",
-      "T1053.003",
-      "T1105",
-      "T1036"
-    ],
-    "software": [
-      "GSocket"
-    ],
+    "date": "2026-11-11",
     "indicators": [
       [
         "domain",
@@ -120,24 +133,28 @@
         "gsgg[.]b-cdn[.]net",
         "Public GSocket distribution host. The service is dual-use."
       ]
-    ]
-  },
-  {
-    "key": "outage-phishing",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/16/high-volume-phishing-campaign-uses-microsoft-365-outage-lures-target-multiple-industry-sectors-2/",
-    "date": "2026-11-16",
-    "title": "High volume phishing campaign uses Microsoft 365 outage lures to target multiple industry sectors",
-    "tags": [
-      "Phishing",
-      "Identity"
     ],
-    "claim": "Microsoft reported downstream destinations and a redirect path in deceptive Microsoft 365 service-health messages. The report did not confirm credential submission.",
-    "location": "Lure and redirect flow, MITRE ATT&CK, and indicators sections",
+    "key": "gsocket",
+    "location": "Advanced hunting queries and indicators sections",
+    "software": [
+      "GSocket"
+    ],
+    "tags": [
+      "APT Activity",
+      "Exploitation"
+    ],
     "techniques": [
-      "T1566.002",
-      "T1204.001",
+      "T1090.002",
+      "T1053.003",
+      "T1105",
       "T1036"
     ],
+    "title": "The global socket: how threat actors are weaponizing GSocket for stealthy C2",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/11/global-socket-how-threat-actors-weaponizing-gsocket-stealthy-c2/"
+  },
+  {
+    "claim": "Microsoft reported downstream destinations and a redirect path in deceptive Microsoft 365 service-health messages. The report did not confirm credential submission.",
+    "date": "2026-11-16",
     "indicators": [
       [
         "domain",
@@ -159,38 +176,56 @@
         "hxxps://reallifeaccounting[.]com/themelist0[.]html",
         "Reported downstream destination path."
       ]
-    ]
-  },
-  {
-    "key": "quick-assist",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/30/help-desk-impersonation-ad-cs-abuse-investigating-esc1-esc8-intrusion-paths/",
-    "date": "2026-10-30",
-    "title": "From help desk impersonation to AD CS abuse: Investigating ESC1 and ESC8 intrusion paths",
+    ],
+    "key": "outage-phishing",
+    "location": "Lure and redirect flow, MITRE ATT&CK, and indicators sections",
     "tags": [
       "Phishing",
       "Identity"
     ],
+    "techniques": [
+      "T1566.002",
+      "T1204.001",
+      "T1036"
+    ],
+    "title": "High volume phishing campaign uses Microsoft 365 outage lures to target multiple industry sectors",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/16/high-volume-phishing-campaign-uses-microsoft-365-outage-lures-target-multiple-industry-sectors-2/"
+  },
+  {
     "claim": "Microsoft observed fraudulent Quick Assist support sessions followed by scripting and certificate-services abuse during the investigated intrusions.",
+    "date": "2026-10-30",
+    "key": "quick-assist",
     "location": "Intrusion case studies and initial access sections",
+    "tags": [
+      "Phishing",
+      "Identity"
+    ],
     "techniques": [
       "T1219.002",
       "T1649",
       "T1059.001"
-    ]
+    ],
+    "title": "From help desk impersonation to AD CS abuse: Investigating ESC1 and ESC8 intrusion paths",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/30/help-desk-impersonation-ad-cs-abuse-investigating-esc1-esc8-intrusion-paths/"
   },
   {
-    "key": "service-principal",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/",
+    "claim": "Microsoft observed ARTEX-associated use of exposed cloud credentials, service-principal sign-ins from a reported IP, rapid cloud discovery and attempted access to Azure Key Vault and other resources.",
     "date": "2026-11-05",
-    "title": "Threat actors use agentic AI tooling to find and abuse exposed secrets",
+    "indicators": [
+      [
+        "ipv4",
+        "199.19.77[.]84",
+        "IP observed in successful service principal sign-ins across multiple applications."
+      ]
+    ],
+    "key": "service-principal",
+    "location": "Credential abuse via Entra ID and indicators sections",
+    "observation_date": "2026-10-28",
     "tags": [
       "Agentic AI",
       "Identity",
       "Supply Chain"
     ],
-    "claim": "Microsoft observed ARTEX-associated use of exposed cloud credentials, service-principal sign-ins from a reported IP, rapid cloud discovery and attempted access to Azure Key Vault and other resources.",
-    "observation_date": "2026-10-28",
-    "location": "Credential abuse via Entra ID and indicators sections",
     "techniques": [
       "T1078.004",
       "T1555.006",
@@ -199,35 +234,15 @@
       "T1110.003",
       "T1528"
     ],
-    "indicators": [
-      [
-        "ipv4",
-        "199.19.77[.]84",
-        "IP observed in successful service principal sign-ins across multiple applications."
-      ]
-    ]
+    "title": "Threat actors use agentic AI tooling to find and abuse exposed secrets",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/"
   },
   {
-    "key": "artex-finance",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/",
-    "date": "2026-11-06",
-    "title": "ARTEX abuse expands as cybercriminals target financial sector",
-    "tags": [
-      "Agentic AI",
-      "Initial Access",
-      "Network"
-    ],
-    "claim": "Microsoft reported Storm-3358 using ARTEX around financial-sector intrusions, including fast network probing, password abuse and infrastructure associated with remote access tooling.",
-    "location": "Behavioral signals and indicators sections",
-    "techniques": [
-      "T1595",
-      "T1110.003",
-      "T1078.004",
-      "T1105"
-    ],
     "actors": [
       "Storm-3358"
     ],
+    "claim": "Microsoft reported Storm-3358 using ARTEX around financial-sector intrusions, including fast network probing, password abuse and infrastructure associated with remote access tooling.",
+    "date": "2026-11-06",
     "indicators": [
       [
         "ipv4",
@@ -259,25 +274,24 @@
         "199.19.95[.]68",
         "Listed by Microsoft as a WISP command-and-control node."
       ]
-    ]
-  },
-  {
-    "key": "dprk-ai",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/",
-    "date": "2026-10-29",
-    "title": "Tracking AI adoption in North Korean threat actor tradecraft",
+    ],
+    "key": "artex-finance",
+    "location": "Behavioral signals and indicators sections",
     "tags": [
       "Agentic AI",
-      "Nation-State",
-      "Supply Chain",
-      "Identity"
+      "Initial Access",
+      "Network"
     ],
-    "claim": "Microsoft documented North Korean actors adopting AI, identified Onyx Sleet and Pearl Sleet using ARTEX, and listed Defender detections for Jasper Sleet sign-ins and Sapphire Sleet-related ProcmacSteal payloads.",
-    "location": "AI-assisted development, operational scaling and Microsoft Defender detections",
     "techniques": [
+      "T1595",
+      "T1110.003",
       "T1078.004",
-      "T1195.002"
+      "T1105"
     ],
+    "title": "ARTEX abuse expands as cybercriminals target financial sector",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+  },
+  {
     "actors": [
       "Onyx Sleet",
       "Pearl Sleet",
@@ -285,36 +299,34 @@
       "Sapphire Sleet",
       "North Korea"
     ],
+    "claim": "Microsoft documented North Korean actors adopting AI, identified Onyx Sleet and Pearl Sleet using ARTEX, and listed Defender detections for Jasper Sleet sign-ins and Sapphire Sleet-related ProcmacSteal payloads.",
+    "date": "2026-10-29",
+    "key": "dprk-ai",
+    "location": "AI-assisted development, operational scaling and Microsoft Defender detections",
     "software": [
       "ARTEX",
       "ProcmacSteal"
-    ]
-  },
-  {
-    "key": "artex-storm0940",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
-    "date": "2026-10-21",
-    "title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+    ],
     "tags": [
       "Agentic AI",
       "Nation-State",
       "Supply Chain",
       "Identity"
     ],
-    "claim": "Microsoft attributed application abuse, password spraying and cloud role or credential changes to Storm-0940, a China-state-aligned actor, in activity that included the ConnectWise Cloud Backup compromise.",
-    "location": "Observed attack patterns, Sentinel queries and ATT&CK mapping",
     "techniques": [
       "T1078.004",
-      "T1098.001",
-      "T1098.003",
-      "T1114.002",
-      "T1195.002",
-      "T1199"
+      "T1195.002"
     ],
+    "title": "Tracking AI adoption in North Korean threat actor tradecraft",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/"
+  },
+  {
     "actors": [
       "Storm-0940",
       "China"
     ],
+    "claim": "Microsoft attributed application abuse, password spraying and cloud role or credential changes to Storm-0940, a China-state-aligned actor, in activity that included the ConnectWise Cloud Backup compromise.",
+    "date": "2026-10-21",
     "indicators": [
       [
         "ipv4",
@@ -331,20 +343,41 @@
         "144.172.64[.]128",
         "Included in the publisher's Sentinel pivots."
       ]
-    ]
+    ],
+    "key": "artex-storm0940",
+    "location": "Observed attack patterns, Sentinel queries and ATT&CK mapping",
+    "tags": [
+      "Agentic AI",
+      "Nation-State",
+      "Supply Chain",
+      "Identity"
+    ],
+    "techniques": [
+      "T1078.004",
+      "T1098.001",
+      "T1098.003",
+      "T1114.002",
+      "T1195.002",
+      "T1199"
+    ],
+    "title": "AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
   },
   {
-    "key": "sckit",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/",
+    "claim": "Microsoft documented unauthorized ScreenConnect sessions, scripting, scheduled tasks, Run keys and changes to Defender exclusions while investigating SCKit.",
     "date": "2026-11-13",
-    "title": "SCKit abuses ScreenConnect to deploy remote access and target technician sessions",
+    "key": "sckit",
+    "location": "Investigation guidance and advanced hunting examples",
+    "software": [
+      "SCKit",
+      "ScreenConnect",
+      "RelayTrap"
+    ],
     "tags": [
       "Supply Chain",
       "Remote Access",
       "LOLBins"
     ],
-    "claim": "Microsoft documented unauthorized ScreenConnect sessions, scripting, scheduled tasks, Run keys and changes to Defender exclusions while investigating SCKit.",
-    "location": "Investigation guidance and advanced hunting examples",
     "techniques": [
       "T1219.002",
       "T1059.001",
@@ -352,141 +385,428 @@
       "T1547.001",
       "T1685"
     ],
-    "software": [
-      "SCKit",
-      "ScreenConnect",
-      "RelayTrap"
-    ]
+    "title": "SCKit abuses ScreenConnect to deploy remote access and target technician sessions",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/13/sckit-abuses-screenconnect-deploy-remote-access-target-technician-sessions/"
   },
   {
-    "key": "device-code",
-    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/the-risks-of-device-code-authentication-for-ai-coding-agents/",
+    "claim": "Microsoft demonstrated in a lab that device code phishing can expose sessions used by coding agents, and noted earlier device-code phishing campaigns. The demonstration is distinct from observed incidents.",
     "date": "2026-11-17",
-    "title": "The risks of device code authentication for AI coding agents",
+    "key": "device-code",
+    "location": "Research scope and mitigation guidance",
     "tags": [
       "Agentic AI",
       "Phishing",
       "Identity"
     ],
-    "claim": "Microsoft demonstrated in a lab that device code phishing can expose sessions used by coding agents, and noted earlier device-code phishing campaigns. The demonstration is distinct from observed incidents.",
-    "location": "Research scope and mitigation guidance",
     "techniques": [
       "T1528",
       "T1566.002"
-    ]
+    ],
+    "title": "The risks of device code authentication for AI coding agents",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/17/the-risks-of-device-code-authentication-for-ai-coding-agents/"
   },
   {
-    "key": "drupal-core-cve-2026-132165",
-    "source": "drupal",
-    "url": "https://www.drupal.org/sa-core-2026-017",
-    "date": "2026-11-18",
-    "observation_date": "2026-11-19",
-    "title": "Drupal core installer remote code execution advisory SA-CORE-2026-017",
-    "tags": ["Exploitation", "Web Applications"],
     "claim": "The Drupal Security Team received a report of live exploitation starting November 19. The team identifies settings.php writability by the web server as a condition for some exploitation paths. The hunt infers a file-write signal from this condition.",
+    "cves": [
+      "CVE-2026-132165"
+    ],
+    "date": "2026-11-18",
+    "key": "drupal-core-cve-2026-132165",
     "location": "Description and exploitation update",
-    "techniques": ["T1190"],
-    "cves": ["CVE-2026-132165"],
-    "software": ["Drupal Core"]
+    "observation_date": "2026-11-19",
+    "software": [
+      "Drupal Core"
+    ],
+    "source": "drupal",
+    "tags": [
+      "Exploitation",
+      "Web Applications"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "Drupal core installer remote code execution advisory SA-CORE-2026-017",
+    "url": "https://www.drupal.org/sa-core-2026-017"
   },
   {
-    "key": "outlook-cve-2026-124194",
-    "source": "ctir",
-    "url": "https://www.gov.br/gsi/pt-br/assuntos/ctir/recomendacoes/2026/recomendacao-23-2026",
-    "date": "2026-10-22",
-    "updated_date": "2026-11-16",
-    "title": "CTIR Gov technical recommendation 23/2026 for the Microsoft Outlook vulnerability",
-    "tags": ["Exploitation", "Credential Access", "Email"],
     "claim": "Brazil's government incident response center documents unintended external authentication from affected Outlook clients and recommends monitoring unexpected outbound SMB and other authentication-related connections.",
+    "cves": [
+      "CVE-2026-124194"
+    ],
+    "date": "2026-10-22",
+    "key": "outlook-cve-2026-124194",
     "location": "Sections 2 and 5(b–d), as updated November 16",
-    "techniques": ["T1187"],
-    "cves": ["CVE-2026-124194"],
-    "software": ["Microsoft Outlook"]
+    "software": [
+      "Microsoft Outlook"
+    ],
+    "source": "ctir",
+    "tags": [
+      "Exploitation",
+      "Credential Access",
+      "Email"
+    ],
+    "techniques": [
+      "T1187"
+    ],
+    "title": "CTIR Gov technical recommendation 23/2026 for the Microsoft Outlook vulnerability",
+    "updated_date": "2026-11-16",
+    "url": "https://www.gov.br/gsi/pt-br/assuntos/ctir/recomendacoes/2026/recomendacao-23-2026"
   },
   {
-    "key": "gitlab-ce-ee-cve-2026-97229",
-    "source": "gitlab",
-    "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-4-2-released/",
-    "date": "2026-10-12",
-    "title": "GitLab critical patch release 19.4.2, 19.3.5 and 19.2.8",
-    "tags": ["Exploitation", "CI/CD"],
     "claim": "GitLab Security publishes exploitation-attempt detections for vulnerable self-managed GitLab CE/EE. Its linked Onigmo guidance identifies compile-time crash frames together with regexp_matcher.rb as corroborating traces of the CI path.",
+    "cves": [
+      "CVE-2026-97229"
+    ],
+    "date": "2026-10-12",
+    "key": "gitlab-ce-ee-cve-2026-97229",
     "location": "Detecting CVE-2026-97229 Exploitation Attempts and linked Onigmo native worker crash detection",
-    "techniques": ["T1190"],
-    "cves": ["CVE-2026-97229"],
-    "software": ["GitLab CE", "GitLab EE"]
+    "software": [
+      "GitLab CE",
+      "GitLab EE"
+    ],
+    "source": "gitlab",
+    "tags": [
+      "Exploitation",
+      "CI/CD"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "GitLab critical patch release 19.4.2, 19.3.5 and 19.2.8",
+    "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-4-2-released/"
   },
   {
-    "key": "ivanti-ics-cve-2026-111357",
-    "source": "volexity",
-    "url": "https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/",
-    "date": "2026-10-13",
-    "updated_date": "2026-10-29",
-    "title": "Volexity investigation of chained Ivanti Connect Secure exploitation",
-    "tags": ["Exploitation", "Credential Access", "Network Edge"],
     "claim": "Volexity recovered a masquerading packet sniffer and its credential-parsing companion script after compromise of an Ivanti Connect Secure appliance. Its October 29 update identifies CVE-2026-111357 as the privilege-escalation stage.",
+    "cves": [
+      "CVE-2026-111357"
+    ],
+    "date": "2026-10-13",
+    "key": "ivanti-ics-cve-2026-111357",
     "location": "October 29 update, LDAP Packet Capture, and Ivanti Memory Analysis with Volexity Volcano",
-    "techniques": ["T1040", "T1068"],
-    "cves": ["CVE-2026-111357"],
-    "software": ["Ivanti Connect Secure"]
-  },
-  {
-    "key": "aws-waf-php2shell",
-    "source": "aws-security",
-    "url": "https://aws.amazon.com/blogs/security/using-aws-waf-to-apply-mitigations-for-php2shell-rce-vulnerabilities-cve-2026-109618-and-cve-2026-109619/",
-    "date": "2026-10-21",
+    "software": [
+      "Ivanti Connect Secure"
+    ],
+    "source": "volexity",
+    "tags": [
+      "Exploitation",
+      "Credential Access",
+      "Network Edge"
+    ],
+    "techniques": [
+      "T1040",
+      "T1068"
+    ],
+    "title": "Volexity investigation of chained Ivanti Connect Secure exploitation",
     "updated_date": "2026-10-29",
-    "title": "AWS WAF mitigations and managed rules for PHP2Shell",
-    "tags": ["Exploitation", "Web Applications"],
+    "url": "https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/"
+  },
+  {
     "claim": "AWS publishes PHP2Shell_BODY and PHP2Shell_BODY_Extended as managed WAF rules for request behavior associated with the PHP2Shell vulnerabilities. The rules have overlapping coverage.",
+    "cves": [
+      "CVE-2026-109618",
+      "CVE-2026-109619"
+    ],
+    "date": "2026-10-21",
+    "key": "aws-waf-php2shell",
     "location": "Updates of October 22 and 23 and AWS WAF coverage table",
-    "techniques": ["T1190"],
-    "cves": ["CVE-2026-109618", "CVE-2026-109619"],
-    "software": ["PHP"]
-  },
-  {
-    "key": "monai-cairn-cve-2026-133968",
+    "software": [
+      "PHP"
+    ],
     "source": "aws-security",
-    "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/",
-    "date": "2026-11-20",
-    "title": "Amazon Threat Intelligence investigation of a Cairn AI agent campaign",
-    "tags": ["Exploitation", "Agentic AI"],
+    "tags": [
+      "Exploitation",
+      "Web Applications"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "AWS WAF mitigations and managed rules for PHP2Shell",
+    "updated_date": "2026-10-29",
+    "url": "https://aws.amazon.com/blogs/security/using-aws-waf-to-apply-mitigations-for-php2shell-rce-vulnerabilities-cve-2026-109618-and-cve-2026-109619/"
+  },
+  {
     "claim": "Amazon Threat Intelligence observed a write to Python's sitecustomize.py on a compromised medical-imaging AI server and links to the Project MONAI advisory for the underlying file-write issue.",
+    "cves": [
+      "CVE-2026-133968"
+    ],
+    "date": "2026-11-20",
+    "key": "monai-cairn-cve-2026-133968",
     "location": "Zero-day discovery and the linked Project MONAI advisory in Actions taken by AWS",
-    "techniques": ["T1546.018", "T1190"],
-    "cves": ["CVE-2026-133968"],
-    "software": ["MONAI Label", "Cairn"]
+    "software": [
+      "MONAI Label",
+      "Cairn"
+    ],
+    "source": "aws-security",
+    "tags": [
+      "Exploitation",
+      "Agentic AI"
+    ],
+    "techniques": [
+      "T1546.018",
+      "T1190"
+    ],
+    "title": "Amazon Threat Intelligence investigation of a Cairn AI agent campaign",
+    "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/"
   },
   {
-    "key": "optimizely-cve-2026-132224",
-    "source": "optimizely",
-    "url": "https://pages.optimizely.com/rs/947-RKE-048/images/Security%20Incident%20Report%20-%20Optimizely%20Web%20Experimentation%20-%20Nov%2017%202026.pdf",
-    "date": "2026-11-17",
-    "observation_date": "2026-11-16",
-    "title": "Optimizely Web Experimentation initial security incident report",
-    "tags": ["Exploitation", "Supply Chain", "Web Applications"],
     "claim": "Optimizely reports edits to customer Project JavaScript following exploitation of a signup flaw. Its forensic investigation identified separate skimmer hosting and collection domains.",
-    "location": "How the attack worked and section 10, Indicators of compromise",
-    "techniques": ["T1195.002"],
-    "cves": ["CVE-2026-132224"],
-    "software": ["Optimizely Web Experimentation"],
+    "cves": [
+      "CVE-2026-132224"
+    ],
+    "date": "2026-11-17",
     "indicators": [
-      ["domain", "pay-cloud[.]online", "Skimmer campaign infrastructure named in Optimizely's investigation and shared with other activity."],
-      ["domain", "pay.pay-cloud[.]online", "Skimmer hosting identified in the Optimizely incident investigation."],
-      ["domain", "pay-relay.wordpressadmin001.workers[.]dev", "Collection endpoint identified in the Optimizely incident investigation."]
-    ]
+      [
+        "domain",
+        "pay-cloud[.]online",
+        "Skimmer campaign infrastructure named in Optimizely's investigation and shared with other activity."
+      ],
+      [
+        "domain",
+        "pay.pay-cloud[.]online",
+        "Skimmer hosting identified in the Optimizely incident investigation."
+      ],
+      [
+        "domain",
+        "pay-relay.wordpressadmin001.workers[.]dev",
+        "Collection endpoint identified in the Optimizely incident investigation."
+      ]
+    ],
+    "key": "optimizely-cve-2026-132224",
+    "location": "How the attack worked and section 10, Indicators of compromise",
+    "observation_date": "2026-11-16",
+    "software": [
+      "Optimizely Web Experimentation"
+    ],
+    "source": "optimizely",
+    "tags": [
+      "Exploitation",
+      "Supply Chain",
+      "Web Applications"
+    ],
+    "techniques": [
+      "T1195.002"
+    ],
+    "title": "Optimizely Web Experimentation initial security incident report",
+    "url": "https://pages.optimizely.com/rs/947-RKE-048/images/Security%20Incident%20Report%20-%20Optimizely%20Web%20Experimentation%20-%20Nov%2017%202026.pdf"
   },
   {
-    "key": "expressway-cve-2026-76466",
-    "source": "f6",
-    "url": "https://www.f6.ru/blog/CVE-2026-76466/",
-    "date": "2026-11-23",
-    "title": "F6 investigation of Cisco Expressway CVE-2026-76466 exploitation",
-    "tags": ["Exploitation", "Network Edge", "Agentic AI"],
     "claim": "F6 found Python packages staged in shared memory and numbered working directories under /mnt/harddisk/ on compromised Cisco Expressway appliances. The investigators report the naming pattern as a possible ARTEX link.",
+    "cves": [
+      "CVE-2026-76466"
+    ],
+    "date": "2026-11-23",
+    "key": "expressway-cve-2026-76466",
     "location": "Post-compromise Python tooling and working-directory findings",
-    "techniques": ["T1105", "T1059.006"],
-    "cves": ["CVE-2026-76466"],
-    "software": ["Cisco Expressway"]
+    "software": [
+      "Cisco Expressway"
+    ],
+    "source": "f6",
+    "tags": [
+      "Exploitation",
+      "Network Edge",
+      "Agentic AI"
+    ],
+    "techniques": [
+      "T1105",
+      "T1059.006"
+    ],
+    "title": "F6 investigation of Cisco Expressway CVE-2026-76466 exploitation",
+    "url": "https://www.f6.ru/blog/CVE-2026-76466/"
+  },
+  {
+    "claim": "Microsoft associates the default artex-enrich user-agent prefix with ARTEX requests for newly discovered web assets. Microsoft notes that operators can change these values.",
+    "date": "2026-11-25",
+    "key": "artex-web-enrichment-user-agent",
+    "location": "Identifying ARTEX network activity, table of user-agent strings",
+    "software": [
+      "ARTEX"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "Agentic AI",
+      "Exploitation",
+      "Identity",
+      "Reconnaissance"
+    ],
+    "techniques": [
+      "T1595"
+    ],
+    "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+  },
+  {
+    "claim": "Microsoft reported Linux intrusion activity in which PHP worker processes and other application services launched shells. The report identifies an instance of CyberStrikeAI in one investigation and leaves framework attribution open for the other cases.",
+    "date": "2026-12-01",
+    "key": "linux-php-origin-shell",
+    "location": "Microsoft Defender for Endpoint, Table 3, Initial access and execution row",
+    "software": [
+      "PHP-FPM",
+      "PHP-CGI"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "APT Activity",
+      "Agentic AI",
+      "Execution",
+      "Linux"
+    ],
+    "techniques": [
+      "T1059.004"
+    ],
+    "title": "Threat actors use AI-assisted framework to target Linux systems",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+  },
+  {
+    "claim": "Microsoft observed trojanized Q-Dir or DesktopOK deliveries linked to a bundled Python backdoor, startup artifacts, campaign connections, and identifiable native plugin workers. The same report documents software discovery from the staged interpreter.",
+    "date": "2026-12-03",
+    "indicators": [
+      [
+        "ipv4",
+        "8[.]210[.]69[.]51",
+        "Microsoft-listed campaign destination on TCP ports 9876 and 9092."
+      ],
+      [
+        "ipv4",
+        "47[.]238[.]130[.]37",
+        "Microsoft-listed campaign destination on TCP port 443."
+      ],
+      [
+        "ipv4",
+        "8[.]210[.]203[.]136",
+        "Microsoft-listed campaign destination on TCP port 443."
+      ],
+      [
+        "ipv4",
+        "47[.]239[.]64[.]37",
+        "Microsoft-listed campaign destination on TCP ports 7006 and 7007."
+      ],
+      [
+        "ipv4",
+        "8[.]210[.]20[.]147",
+        "Microsoft-listed campaign destination on TCP port 443."
+      ]
+    ],
+    "key": "softwareok-observed-endpoint-and-network",
+    "location": "Microsoft Defender XDR detections, Advanced hunting queries, and ATT&CK mapping",
+    "software": [
+      "Q-Dir",
+      "DesktopOK",
+      "Python",
+      "KKKD"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "Execution",
+      "Malware",
+      "Persistence",
+      "Supply Chain"
+    ],
+    "techniques": [
+      "T1195.002",
+      "T1059.006",
+      "T1547.001",
+      "T1053.005",
+      "T1071.001",
+      "T1559",
+      "T1518",
+      "T1057"
+    ],
+    "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+  },
+  {
+    "actors": [],
+    "claim": "Microsoft Threat Intelligence documented a Windows ClickFix campaign that installed a misleading PDF Viewer browser extension and ran OpenCode from campaign-specific paths. Its analysis supports process, file and network pivots. Captured task instructions describe possible browser data collection and archive staging. Confirm actual collection and transfer in telemetry.",
+    "cves": [],
+    "date": "2026-12-08",
+    "indicators": [
+      [
+        "domain",
+        "wln[.]ink",
+        "Microsoft identifies this hostname as primary campaign infrastructure across multiple component roles."
+      ],
+      [
+        "domain",
+        "pt[.]macbookboost[.]pro",
+        "Microsoft identifies a campaign browser extension fallback destination."
+      ],
+      [
+        "domain",
+        "pt[.]macosboost[.]pro",
+        "Microsoft identifies a secondary campaign browser extension fallback destination."
+      ]
+    ],
+    "key": "clickfix-pdfviewer-opencode",
+    "location": "Attack chain overview, Indicators of compromise, Advanced hunting queries, and MITRE ATT&CK techniques observed",
+    "observation_date": null,
+    "software": [
+      "OpenCode"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "Agentic AI",
+      "Social engineering",
+      "Browser security"
+    ],
+    "techniques": [
+      "T1204.004",
+      "T1059.001",
+      "T1053.005",
+      "T1176.001",
+      "T1071.001",
+      "T1074.001",
+      "T1560.001"
+    ],
+    "title": "ClickFix campaign targets crypto users with AI coding agent",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+  },
+  {
+    "claim": "Microsoft documented IIS worker process activity during CVE-2026-142748 investigations. It provides a separate endpoint lineage pivot for discovery. CVE-2026-105519 has different web-log and crash signals.",
+    "cves": [
+      "CVE-2026-105519",
+      "CVE-2026-142748"
+    ],
+    "date": "2026-12-11",
+    "key": "microsoft-iis-worker-interpreters-dec2026",
+    "location": "Observed activity, Phase 3, and Advanced hunting queries: Discovery commands started by the IIS worker process",
+    "observation_date": null,
+    "software": [
+      "Microsoft IIS",
+      "ASP.NET on .NET Framework"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "Exploitation"
+    ],
+    "techniques": [
+      "T1059"
+    ],
+    "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+    "updated_date": "2026-12-12",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+  },
+  {
+    "claim": "Microsoft documented a software distribution compromise in which the DEUTZ updater wrote script artifacts into Windows Startup. It also observed the Startup launcher running PowerShell. These behaviors support separate file and process triage on affected endpoints.",
+    "cves": [],
+    "date": "2026-12-14",
+    "key": "deutz-updater-startup-observables-dec2026",
+    "location": "Initial access: Payloads written by a trusted updater, Persistence and execution through the Startup folder, and Advanced hunting queries",
+    "observation_date": null,
+    "software": [
+      "DEUTZ Update Tool",
+      "ARTEX"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "Supply Chain",
+      "Persistence"
+    ],
+    "techniques": [
+      "T1547.001",
+      "T1059.001"
+    ],
+    "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+    "updated_date": "2026-12-14",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
   }
 ]
