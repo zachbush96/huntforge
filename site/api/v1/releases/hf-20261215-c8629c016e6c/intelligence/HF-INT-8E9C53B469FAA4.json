@@ -1,0 +1,50 @@
+{
+  "actors": [
+    "PLUME CASTLE"
+  ],
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-56164"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Google Threat Intelligence Group and Mandiant investigated PLUME CASTLE intrusions affecting NetScaler and Windows web infrastructure from July 2025 through July 2026. The report documents confirmed SharePoint exploitation, appliance integrity findings and retrospective changes to IIS logs.",
+      "location": "Introduction, Initial Access via SharePoint, Log Tampering, and Remediation and Hardening",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-10",
+      "publisher_timestamp": "2026-12-10T22:31:58-0500",
+      "source": "google-threat-intelligence",
+      "source_id": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-11T06:37:00Z",
+  "hunts": [],
+  "id": "HF-INT-8E9C53B469FAA4",
+  "in_window": true,
+  "kind": "Research",
+  "published": "2026-12-10",
+  "related": [],
+  "release_id": "hf-20261215-c8629c016e6c",
+  "retrieved": "2026-12-15T16:51:58Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "5fd88240b0073913573c695e2509f06ca3aac117ca3f3d2885452e5ebad921d4",
+  "software": [
+    "FLASHHILL",
+    "COLDSTART"
+  ],
+  "source": "google-threat-intelligence",
+  "source_id": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/",
+  "status": "active",
+  "summary": "Google Threat Intelligence Group and Mandiant investigated PLUME CASTLE intrusions affecting NetScaler and Windows web infrastructure from July 2025 through July 2026. The report documents confirmed SharePoint exploitation, appliance integrity findings and retrospective changes to IIS logs.",
+  "tags": [
+    "APT Activity"
+  ],
+  "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+  "updated": "2026-12-15T15:34:02Z"
+}
