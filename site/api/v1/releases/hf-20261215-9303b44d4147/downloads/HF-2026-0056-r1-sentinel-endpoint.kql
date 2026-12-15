@@ -1,0 +1,8 @@
+DeviceNetworkEvents
+| where TimeGenerated > ago(14d)
+| where isnotempty(RemoteUrl)
+| extend ParsedUrl = parse_url(iff(RemoteUrl contains "://", RemoteUrl, strcat("https://",RemoteUrl)))
+| extend CampaignHost = tolower(trim_end(@"\.+",tostring(ParsedUrl.Host)))
+| where CampaignHost in ("wln.ink", "pt.macbookboost.pro", "pt.macosboost.pro")
+| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName
+| order by TimeGenerated desc
