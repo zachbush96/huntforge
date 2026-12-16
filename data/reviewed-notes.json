@@ -64,6 +64,31 @@
     },
     "intake": "a5dd849c8eb9cfe174bd70d4f19a48817179b77f06dc19e0e00a04b6dca7313c"
   },
+  "HF-INT-08B27DF28E652F": {
+    "fields": {
+      "evidence": [
+        {
+          "claim": "CERT-FR reports unauthorized workflow changes in Redis development repositories on December 14. Review the provenance of Redis and Redis Stack updates installed since then and retain deployment logs. Repository compromise alone does not establish that distributed packages were altered.",
+          "location": "Systèmes affectés, Résumé and Solutions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-16",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1740",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1740/"
+        }
+      ],
+      "software": [
+        "Redis",
+        "Redis Stack"
+      ],
+      "summary": "CERT-FR reports unauthorized workflow changes in Redis development repositories on December 14. Review the provenance of Redis and Redis Stack updates installed since then and retain deployment logs. Repository compromise alone does not establish that distributed packages were altered.",
+      "tags": [
+        "Supply Chain"
+      ]
+    },
+    "intake": "d5e71def8530ed8a76211488eaa0f1167b91029fcdd0f127664845ab66738f28"
+  },
   "HF-INT-09677AAA1284F1": {
     "fields": {
       "cves": [
@@ -4746,6 +4771,51 @@
     },
     "intake": "9b0ccc562d66731f893893a85bf33a9aa7da5c865cd98d15b8ef4274707445b5"
   },
+  "HF-INT-5D490B5B072607": {
+    "fields": {
+      "cves": [
+        "CVE-2022-0342",
+        "CVE-2022-26771",
+        "CVE-2022-32793",
+        "CVE-2023-45648",
+        "CVE-2024-25608",
+        "CVE-2024-3157",
+        "CVE-2024-37152",
+        "CVE-2024-38474",
+        "CVE-2025-29927",
+        "CVE-2025-4123",
+        "CVE-2025-4388",
+        "CVE-2025-4576",
+        "CVE-2025-46337",
+        "CVE-2025-54249",
+        "CVE-2026-120017",
+        "CVE-2026-131524",
+        "CVE-2026-142383",
+        "CVE-2026-145705",
+        "CVE-2026-41225",
+        "CVE-2026-58072",
+        "CVE-2026-58073",
+        "CVE-2026-86934"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA added 22 vulnerabilities to its Known Exploited Vulnerabilities Catalog on December 16. Match the listed CVEs to deployed products and review remediation priorities. The catalog establishes exploitation in the wild, not compromise of any particular deployment.",
+          "location": "Alert introduction and list of 22 catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-16",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA added 22 vulnerabilities to its Known Exploited Vulnerabilities Catalog on December 16. Match the listed CVEs to deployed products and review remediation priorities. The catalog establishes exploitation in the wild, not compromise of any particular deployment.",
+      "tags": [
+        "Exploitation"
+      ]
+    },
+    "intake": "e441404ade97657127f2deb0aacfc574b0325dd8af64a7e2cf7cbcd22ad71d33"
+  },
   "HF-INT-5EA1C4D2F6BBE9": {
     "fields": {
       "cves": [
@@ -7354,6 +7424,24 @@
       "summary": "CERT-FR identifies affected packages or versions and points to vendor mitigation or update guidance."
     },
     "intake": "20d858cd2e284e2ef1f3e9a8b4431001e470704bcb44a9188011029dc102e904"
+  },
+  "HF-INT-89B936B119B218": {
+    "fields": {
+      "evidence": [
+        {
+          "claim": "The UK NCSC outlines support for migration to post-quantum cryptography. This is planning guidance for organizations reviewing their use of cryptography.",
+          "location": "Introduction and guidance on migration to post-quantum cryptography",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-16",
+          "source": "ncsc",
+          "source_id": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
+          "url": "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography"
+        }
+      ],
+      "summary": "The UK NCSC outlines support for migration to post-quantum cryptography. This is planning guidance for organizations reviewing their use of cryptography."
+    },
+    "intake": "b8b310d315d7f05a7952d5457062bf786402107deecd270f50f194e3e31bf153"
   },
   "HF-INT-8AD58F65743DBE": {
     "fields": {
@@ -10076,6 +10164,30 @@
       "summary": "CERT-FR identifies affected Microsoft Windows releases and links to the primary vendor remediation guidance."
     },
     "intake": "9356fd02da94c827b9bf90f10e2100f8d819f05db48bb9ad0a07cee7fecf27de"
+  },
+  "HF-INT-F0268371FC8E5C": {
+    "fields": {
+      "cves": [
+        "CVE-2026-127507"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR identifies CVE-2026-127507 (Oracle24Shell) in Oracle Database Server releases 19.3 through 19.32, 21.3 through 21.24 and 23.4.0 through 23.26.3. Check the installed release against the Oracle security update. The advisory describes potential remote code execution.",
+          "location": "Systèmes affectés, Résumé, Identifiants and Documentation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-16",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1739",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1739/"
+        }
+      ],
+      "software": [
+        "Oracle Database Server"
+      ],
+      "summary": "CERT-FR identifies CVE-2026-127507 (Oracle24Shell) in Oracle Database Server releases 19.3 through 19.32, 21.3 through 21.24 and 23.4.0 through 23.26.3. Check the installed release against the Oracle security update. The advisory describes potential remote code execution."
+    },
+    "intake": "5d54ed674b93e0efebf76fd378fd81773ea96c86c4faf082fcffe6bdde5f81e3"
   },
   "HF-INT-F09518EA35ADE4": {
     "fields": {
