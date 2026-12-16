@@ -1,0 +1,52 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft associates the default artex-enrich user-agent prefix with ARTEX requests for newly discovered web assets. Microsoft notes that operators can change these values.",
+      "location": "Identifying ARTEX network activity, table of user-agent strings",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-11-25",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-11-25T19:59:36Z",
+  "hunts": [
+    "HF-2026-0045"
+  ],
+  "id": "HF-INT-318243FD3323F2",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-11-25",
+  "related": [],
+  "release_id": "hf-20261216-77263ff2e724",
+  "retrieved": "2026-12-16T13:05:42Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "8e73302491ca16b9938326de40519e0a5a699918bcc97add7d6fa8e0e70c8cee",
+  "software": [
+    "ARTEX"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+  "status": "active",
+  "summary": "Microsoft associates the default artex-enrich user-agent prefix with ARTEX requests for newly discovered web assets. Microsoft notes that operators can change these values.",
+  "tags": [
+    "Agentic AI",
+    "Exploitation",
+    "Identity",
+    "Reconnaissance"
+  ],
+  "techniques": [
+    "T1595"
+  ],
+  "title": "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse",
+  "updated": "2026-12-15T15:34:02Z"
+}
