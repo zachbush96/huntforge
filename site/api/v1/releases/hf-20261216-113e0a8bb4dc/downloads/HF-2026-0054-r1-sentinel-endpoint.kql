@@ -1,0 +1,5 @@
+DeviceProcessEvents
+| where TimeGenerated > ago(14d)
+| where ProcessCommandLine has "PDFViewerMaintenance" or ProcessCommandLine contains @"\PDFViewer\run-ai.ps1" or ProcessCommandLine contains @"\PDFViewer\maintenance\maintenance.ps1"
+| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine
+| order by TimeGenerated desc

@@ -1,0 +1,143 @@
+{
+  "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+  "considerations": [
+    "Legitimate OpenCode usage is common. A sandbox or authorized analysis using the campaign path can match.",
+    "Confirm the executable path and parent process and correlate with runner and scheduled-task evidence. A match does not establish the actions the runtime performed."
+  ],
+  "description": "Find OpenCode launched by a PowerShell process from the campaign-specific installation path.",
+  "evidence": [
+    {
+      "claim": "Microsoft Threat Intelligence documented a Windows ClickFix campaign that installed a misleading PDF Viewer browser extension and ran OpenCode from campaign-specific paths. Its analysis supports process, file and network pivots. Captured task instructions describe possible browser data collection and archive staging. Confirm actual collection and transfer in telemetry.",
+      "location": "Attack chain overview, Indicators of compromise, Advanced hunting queries, and MITRE ATT&CK techniques observed",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-08",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+    }
+  ],
+  "expected_output": "One row per OpenCode process matching the published path, process ancestry and invocation marker.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "Run-time name, path and PowerShell ancestry together identify a scoped lead for campaign tooling on Windows.",
+  "id": "HF-2026-0055",
+  "indicator_ids": [
+    "HF-IOC-890896D06A4C8C",
+    "HF-IOC-B095664590038F",
+    "HF-IOC-CC150301281C2E"
+  ],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceProcessEvents",
+  "profiles": [
+    "sentinel-endpoint",
+    "defender-xdr"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261216-113e0a8bb4dc",
+  "research": "clickfix-pdfviewer-opencode",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "805985acc9bea2fbfcbae219e87ec462f310dd29da28ddcbe8e3ceefb5030a07",
+  "source_ids": [
+    "HF-INT-CC4AC10108B54C"
+  ],
+  "source_published": "2026-12-08",
+  "status": "partially_validated",
+  "tactic": "Execution",
+  "tags": [
+    "Agentic AI",
+    "Social engineering",
+    "Browser security"
+  ],
+  "technique": "T1059.001",
+  "title": "ClickFix Campaign OpenCode from PDFViewer Path",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 20
+  },
+  "variants": {
+    "defender-xdr": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "14": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "3": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(3d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(3d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "30": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "7": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc\n"
+        }
+      },
+      "table": "DeviceProcessEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    },
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(1d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(1d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(14d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(14d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(3d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(3d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(7d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(7d)\n| where FileName =~ \"opencode.exe\" and InitiatingProcessFileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where FolderPath contains @\"\\PDFViewer\\opencode\" and ProcessCommandLine contains \"--auto\"\n| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceProcessEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
