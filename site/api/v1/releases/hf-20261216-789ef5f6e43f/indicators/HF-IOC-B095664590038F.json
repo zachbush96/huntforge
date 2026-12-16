@@ -1,0 +1,29 @@
+{
+  "aging_review": "2027-01-22",
+  "context": "Microsoft identifies a campaign browser extension fallback destination.",
+  "display": "pt[.]macbookboost[.]pro",
+  "evidence": [
+    {
+      "claim": "Microsoft Threat Intelligence documented a Windows ClickFix campaign that installed a misleading PDF Viewer browser extension and ran OpenCode from campaign-specific paths. Its analysis supports process, file and network pivots. Captured task instructions describe possible browser data collection and archive staging. Confirm actual collection and transfer in telemetry.",
+      "location": "Attack chain overview, Indicators of compromise, Advanced hunting queries, and MITRE ATT&CK techniques observed",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-08",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+    }
+  ],
+  "first_observed": null,
+  "id": "HF-IOC-B095664590038F",
+  "last_observed": null,
+  "original": "pt[.]macbookboost[.]pro",
+  "record_id": "HF-INT-CC4AC10108B54C",
+  "release_id": "hf-20261216-789ef5f6e43f",
+  "reported": "2026-12-08",
+  "revision": 1,
+  "schema_version": 1,
+  "source_expires": null,
+  "type": "domain",
+  "value": "pt.macbookboost.pro"
+}

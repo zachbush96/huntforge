@@ -1,0 +1,5 @@
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where ProcessCommandLine has "PDFViewerMaintenance" or ProcessCommandLine contains @"\PDFViewer\run-ai.ps1" or ProcessCommandLine contains @"\PDFViewer\maintenance\maintenance.ps1"
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine
+| order by Timestamp desc

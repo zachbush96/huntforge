@@ -1,0 +1,104 @@
+{
+  "confidence": "Publisher-observed marker, contextual triage lead",
+  "considerations": [
+    "Requires HTTP-aware proxy, WAF or gateway logs with the original user agent mapped to RequestClientApplication. Confirm both the direction and which client IP the connector records.",
+    "Check authorized assessments, lab traffic and sample replays. This marker can be spoofed or omitted and does not establish a compromise or identify an actor.",
+    "Correlate the client and timestamp with other requests, the gateway action, application responses and related endpoint activity before escalating."
+  ],
+  "description": "Find the ARTEX web asset enrichment user-agent prefix in incoming HTTP telemetry.",
+  "evidence": [
+    {
+      "claim": "Microsoft associates the default artex-enrich user-agent prefix with ARTEX requests for newly discovered web assets. Microsoft notes that operators can change these values.",
+      "location": "Identifying ARTEX network activity, table of user-agent strings",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-11-25",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+    }
+  ],
+  "expected_output": "One row per CEF request with the matched user agent, observed client, destination and connector action. A match supports triage.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "A request with the publisher-observed user agent can support triage for web reconnaissance.",
+  "id": "HF-2026-0045",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "CommonSecurityLog",
+  "profiles": [
+    "sentinel-cef"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261216-789ef5f6e43f",
+  "research": "artex-web-enrichment-user-agent",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "7fb9210ebc47f33bae70cc4beaf9f34c20bae90660f33cd7a533bef288a0ddc9",
+  "source_ids": [
+    "HF-INT-318243FD3323F2"
+  ],
+  "source_published": "2026-11-25",
+  "status": "partially_validated",
+  "tactic": "Reconnaissance",
+  "tags": [
+    "Agentic AI",
+    "Exploitation",
+    "Identity",
+    "Reconnaissance"
+  ],
+  "technique": "T1595",
+  "title": "ARTEX Web Enrichment User-Agent in CEF Logs",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-cef": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(1d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(1d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(14d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(14d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(3d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(3d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(30d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(30d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(7d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(7d)\n| where RequestClientApplication startswith \"artex-enrich/\"\n| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "CommonSecurityLog",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

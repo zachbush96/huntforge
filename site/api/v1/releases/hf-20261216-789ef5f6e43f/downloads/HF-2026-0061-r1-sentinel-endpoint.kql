@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where TimeGenerated > ago(14d)
+| where InitiatingProcessFileName =~ "wscript.exe" and FileName =~ "powershell.exe"
+| where ProcessCommandLine contains "zz9911.ps1"
+| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath
+| order by TimeGenerated desc
