@@ -1,0 +1,73 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft observed trojanized Q-Dir or DesktopOK deliveries linked to a bundled Python backdoor, startup artifacts, campaign connections, and identifiable native plugin workers. The same report documents software discovery from the staged interpreter.",
+      "location": "Microsoft Defender XDR detections, Advanced hunting queries, and ATT&CK mapping",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-03",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-04T02:22:21Z",
+  "hunts": [
+    "HF-2026-0047",
+    "HF-2026-0048",
+    "HF-2026-0049",
+    "HF-2026-0050",
+    "HF-2026-0051",
+    "HF-2026-0052"
+  ],
+  "id": "HF-INT-8A69CF54BBB274",
+  "in_window": true,
+  "indicators": [
+    "HF-IOC-65A845F32B8FC1",
+    "HF-IOC-AE3E6436577925",
+    "HF-IOC-4A3FE227F288B6",
+    "HF-IOC-422E4FF6F9CA99",
+    "HF-IOC-83D014492A8823"
+  ],
+  "kind": "Research",
+  "published": "2026-12-03",
+  "related": [],
+  "release_id": "hf-20261217-acf4f4c11cf7",
+  "retrieved": "2026-12-17T13:08:17Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "b4123104fedba351506e1054a5060e6df22cf6aa039ab2b56d13f125451978b6",
+  "software": [
+    "Q-Dir",
+    "DesktopOK",
+    "Python",
+    "KKKD"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+  "status": "active",
+  "summary": "Microsoft observed trojanized Q-Dir or DesktopOK deliveries linked to a bundled Python backdoor, startup artifacts, campaign connections, and identifiable native plugin workers. The same report documents software discovery from the staged interpreter.",
+  "tags": [
+    "Execution",
+    "Malware",
+    "Persistence",
+    "Supply Chain"
+  ],
+  "techniques": [
+    "T1195.002",
+    "T1059.006",
+    "T1547.001",
+    "T1053.005",
+    "T1071.001",
+    "T1559",
+    "T1518",
+    "T1057"
+  ],
+  "title": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+  "updated": "2026-12-15T15:34:02Z"
+}
