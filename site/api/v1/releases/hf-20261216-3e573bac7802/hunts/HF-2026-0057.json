@@ -1,0 +1,106 @@
+{
+  "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+  "considerations": [
+    "Requires endpoint file events with paths and action types. Prompt content describes possible actions and does not establish collection.",
+    "Authorized analysis and cleanup can create these file events. Verify the event type and link it to the initiating process and network evidence."
+  ],
+  "description": "Locate scoped file events for reported staging paths or runner artifacts.",
+  "evidence": [
+    {
+      "claim": "Microsoft Threat Intelligence documented a Windows ClickFix campaign that installed a misleading PDF Viewer browser extension and ran OpenCode from campaign-specific paths. Its analysis supports process, file and network pivots. Captured task instructions describe possible browser data collection and archive staging. Confirm actual collection and transfer in telemetry.",
+      "location": "Attack chain overview, Indicators of compromise, Advanced hunting queries, and MITRE ATT&CK techniques observed",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-08",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+    }
+  ],
+  "expected_output": "One row per file event grouped as a staging path or runner artifact.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "File activity in the reported staging directory or with the campaign runner path and artifact name can corroborate related endpoint activity.",
+  "id": "HF-2026-0057",
+  "indicator_ids": [
+    "HF-IOC-890896D06A4C8C",
+    "HF-IOC-B095664590038F",
+    "HF-IOC-CC150301281C2E"
+  ],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceFileEvents",
+  "profiles": [
+    "sentinel-endpoint"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261216-3e573bac7802",
+  "research": "clickfix-pdfviewer-opencode",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "245dd7640d48757748e50b4a7b3b6a3a48c4eb65d9d2fd42e110d4ab9ea81678",
+  "source_ids": [
+    "HF-INT-CC4AC10108B54C"
+  ],
+  "source_published": "2026-12-08",
+  "status": "partially_validated",
+  "tactic": "Collection",
+  "tags": [
+    "Agentic AI",
+    "Social engineering",
+    "Browser security"
+  ],
+  "technique": "T1074.001",
+  "title": "ClickFix Campaign Local Staging and Runner Artifacts",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where FolderPath contains @\"\\rescue_stage1\" or (FolderPath contains @\"\\PDFViewer\\ai\" and FileName in~ (\"payload.json\", \"prompt.md\", \"opencode.json\", \"attempt_run.cmd\"))\n| extend ArtifactScope = iff(FolderPath contains @\"\\rescue_stage1\", \"Staging path\", \"Runner artifact\")\n| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceFileEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
