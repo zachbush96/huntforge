@@ -1,0 +1,97 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-145705"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-17",
+      "epss": "0.745830000",
+      "percentile": "0.995130000"
+    },
+    {
+      "date": "2026-12-16",
+      "epss": "0.76908000",
+      "percentile": "0.99562000"
+    },
+    {
+      "date": "2026-12-15",
+      "epss": "0.72903000",
+      "percentile": "0.99469000"
+    },
+    {
+      "date": "2026-12-14",
+      "epss": "0.73983000",
+      "percentile": "0.99516000"
+    },
+    {
+      "date": "2026-12-13",
+      "epss": "0.73983000",
+      "percentile": "0.99516000"
+    },
+    {
+      "date": "2026-12-12",
+      "epss": "0.12928000",
+      "percentile": "0.96541000"
+    },
+    {
+      "date": "2026-12-11",
+      "epss": "0.12928000",
+      "percentile": "0.96536000"
+    },
+    {
+      "date": "2026-12-10",
+      "epss": "0.10903000",
+      "percentile": "0.96049000"
+    },
+    {
+      "date": "2026-12-09",
+      "epss": "0.01317000",
+      "percentile": "0.72042000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-16",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-145705",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145705"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-17T03:18:42Z",
+  "hunts": [],
+  "id": "HF-INT-F39684731DDB0C",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Windows",
+  "published": "2026-12-16",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-2271491C65F631",
+    "HF-INT-3B6665ED1C8B86",
+    "HF-INT-533FE8A204EEE2",
+    "HF-INT-5D490B5B072607"
+  ],
+  "release_id": "hf-20261217-2aad88795dc8",
+  "remediation_due": "2026-12-19",
+  "retrieved": "2026-12-17T18:26:55Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "35ae18c9880539b7cde77a1f1054952c0ebdfe720678427c526ab2724354f29b",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-145705",
+  "status": "active",
+  "summary": "CISA added CVE-2026-145705 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-19.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Microsoft Windows Out-of-bounds Read Vulnerability",
+  "updated": "2026-12-17T03:18:42Z",
+  "vendor": "Microsoft"
+}
