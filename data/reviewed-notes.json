@@ -4491,7 +4491,7 @@
           "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/"
         },
         {
-          "claim": "Cisco Talos reviews the December fixes for NemesIIS in ASP.NET on .NET Framework and IIS2Bleed in HTTP.sys. It cites incident responders' evidence of NemesIIS exploitation. Talos separately reports that it had not observed IIS2Bleed exploitation at publication and describes telemetry for defensive triage.",
+          "claim": "On December 10, Talos described NemesIIS exploitation and reported no IIS2Bleed exploitation observed by its team at that time. Its coverage section maps Snort 3 SID 301788 to IIS2Bleed.",
           "location": "Observed exploitation, Recommendations and guidance, and Coverage",
           "modified": null,
           "observation_date": null,
@@ -4501,7 +4501,7 @@
           "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/"
         }
       ],
-      "summary": "Cisco Talos reviews the December fixes for NemesIIS in ASP.NET on .NET Framework and IIS2Bleed in HTTP.sys. It cites incident responders' evidence of NemesIIS exploitation. Talos separately reports that it had not observed IIS2Bleed exploitation at publication and describes telemetry for defensive triage.",
+      "summary": "Cisco Talos describes observed NemesIIS exploitation and distinguishes it from IIS2Bleed in HTTP.sys. Its December 10 assessment predates the December 16 KEV listing for CVE-2026-145705. For IIS2Bleed triage, Talos identifies Snort 3 SID 301788. Correlate alerts with proxy response metadata and host diagnostics.",
       "tags": [
         "Identity",
         "Exploitation"
