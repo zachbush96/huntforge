@@ -18,7 +18,7 @@ SOURCE_NAMES = {"cisa-kev": "CISA KEV", "first-epss": "FIRST EPSS", "cisa-adviso
                 "cisco-talos": "Cisco Talos", "fbi-flash": "FBI FLASH / IC3",
                 "google-threat-intelligence": "Google Threat Intelligence", "securelist": "Securelist",
                 "dfir-report": "The DFIR Report", "shadowserver": "Shadowserver", "greynoise": "GreyNoise",
-                "mitre": "MITRE ATT&CKÃ‚Â®"}
+                "mitre": "MITRE ATT&CK®"}
 
 
 VOLATILE = {"in_window", "revision", "signature", "updated", "retrieved", "first_retrieved"}
@@ -47,7 +47,10 @@ def apply_notes(records, old, retrieved_ids, changes):
     if original in records and alias in records:
         row, duplicate = records[original], records[alias]
         if (row["evidence"][0]["url"] == duplicate["source_id"]
-                and material_signature(duplicate) == "8ab751cc3dc0b7efef7aef89fc8a7a3523feddd7190647c38ee42d77a442129c"):
+                and material_signature(duplicate) in {
+                    "8ab751cc3dc0b7efef7aef89fc8a7a3523feddd7190647c38ee42d77a442129c",  # RSS
+                    "1587157516e79416330580ac9cad7e06d8bc59221bc99810e5ca428043ba434b",  # Archive listing
+                }):
             del records[alias]
             if alias in retrieved_ids:
                 retrieved_ids.add(original)

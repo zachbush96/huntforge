@@ -1,4 +1,30 @@
 {
+  "HF-INT-00298A31D02F46": {
+    "fields": {
+      "cves": [
+        "CVE-2026-133146",
+        "CVE-2026-151754",
+        "CVE-2026-154269"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA added Barracuda Email Security Gateway, Drupal Core and PingAM vulnerabilities to KEV based on active exploitation. Review affected versions and remediation deadlines for each entry.",
+          "location": "Alert introduction and catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA added Barracuda Email Security Gateway, Drupal Core and PingAM vulnerabilities to KEV based on active exploitation. Review affected versions and remediation deadlines for each entry.",
+      "tags": [
+        "Exploitation"
+      ]
+    },
+    "intake": "10ea5dcc15cc5ad42add03bd5d580a3915b00a862743bd1c8db0839128cc1ae7"
+  },
   "HF-INT-01960D9D113FA0": {
     "fields": {
       "cves": [
@@ -414,6 +440,35 @@
     },
     "intake": "97031526d44236d04c6e36f9f05dae76d6181271290211a748cda81f347f81f6"
   },
+  "HF-INT-0B800E6A66F829": {
+    "fields": {
+      "cves": [
+        "CVE-2026-149932",
+        "CVE-2026-149933",
+        "CVE-2026-149934",
+        "CVE-2026-149935",
+        "CVE-2026-149936",
+        "CVE-2026-149937"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-09 covers Tycon Systems TPDIN-SC48-20. Authentication and integrity issues may expose relay and port power controls.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-09 covers Tycon Systems TPDIN-SC48-20. Authentication and integrity issues may expose relay and port power controls.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "8c665c14428d23748098c217a8160324346f50ab31cc9f02d1ab914a11170e5d"
+  },
   "HF-INT-0B8D3EA54FAD42": {
     "fields": {
       "evidence": [
@@ -517,6 +572,45 @@
       "summary": "CISA advisory ICSA-26-349-04 covers Schneider Electric Modicon, PacDrive, EcoStruxure Microgrid, Battery Energy Storage System. Review the embedded CODESYS Control runtime against the affected versions and vendor guidance."
     },
     "intake": "874c4e3189a6ccf235ec73af52308f14ff9209c3a86d65556e78e01bfcb54eaf"
+  },
+  "HF-INT-0FF84FED05EDDA": {
+    "fields": {
+      "cves": [
+        "CVE-2026-134590",
+        "CVE-2026-134906",
+        "CVE-2026-134911",
+        "CVE-2026-140328",
+        "CVE-2026-140438",
+        "CVE-2026-140439",
+        "CVE-2026-141678",
+        "CVE-2026-144494",
+        "CVE-2026-144495",
+        "CVE-2026-146742",
+        "CVE-2026-146745",
+        "CVE-2026-146852",
+        "CVE-2026-147462",
+        "CVE-2026-147468",
+        "CVE-2026-147469",
+        "CVE-2026-149190"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-02 covers DPS Telecom NetGuardian832-G5. The reported issues may allow an attacker to take control of a device.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-02 covers DPS Telecom NetGuardian832-G5. The reported issues may allow an attacker to take control of a device.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "a5982319dfcf6f2a31ce4cf97aab1f1434d31e64b273067175d255f99d233400"
   },
   "HF-INT-165729C3CBFBB2": {
     "fields": {
@@ -1891,6 +1985,58 @@
       "summary": "Kaspersky describes affected ASP.NET deployments for CVE-2026-142748 and lists detection coverage for its own products. Confirm product-specific alerts on affected hosts before drawing incident conclusions."
     },
     "intake": "4921c51c04816490d27bf8f0812a2da4113adbf927ad5059ae2be07eb9999164"
+  },
+  "HF-INT-278E30A66B3EF7": {
+    "fields": {
+      "cves": [
+        "CVE-2026-89788"
+      ],
+      "evidence": [
+        {
+          "claim": "Microsoft links CVE-2026-89788 to a memory lifetime issue in the Linux kernel SMB server, ksmbd. The research describes a software defect and its correction. It provides no observed intrusion sequence.",
+          "location": "Opening discussion of ksmbd and the public CVE record",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "microsoft",
+          "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/"
+        }
+      ],
+      "software": [
+        "ksmbd"
+      ],
+      "summary": "Microsoft links CVE-2026-89788 to a memory lifetime issue in the Linux kernel SMB server, ksmbd. The research describes a software defect and its correction. It provides no observed intrusion sequence.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "db4ed6fe31e38add897e600228f93a4f69f2e6ca18698fb935831e3e263f4939"
+  },
+  "HF-INT-2996E85FD09019": {
+    "fields": {
+      "cves": [
+        "CVE-2026-125131",
+        "CVE-2026-44031"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSMA-26-351-01 covers OFFIS DCMTK. The affected software may leak memory or become unavailable.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+          "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01"
+        }
+      ],
+      "summary": "CISA advisory ICSMA-26-351-01 covers OFFIS DCMTK. The affected software may leak memory or become unavailable.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "06acf86bcb18fc918715f0a6b5ffbbc0adfe871d545f54e62b48b3e3d78c286e"
   },
   "HF-INT-2B088F546B0F67": {
     "fields": {
@@ -3804,6 +3950,55 @@
     },
     "intake": "ae63023da28e3e581da83ca4d8f0644cdfda627ad33e2aeb198e06269e4e7004"
   },
+  "HF-INT-43D9AC88F64477": {
+    "fields": {
+      "cves": [
+        "CVE-2026-134905",
+        "CVE-2026-146410"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-07 covers Tenda Technology Co. HG15. The reported issues could grant administrative access.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-07 covers Tenda Technology Co. HG15. The reported issues could grant administrative access.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "eccf6f13e853f475d95391fc1e48aeb9e5c98ae89c80dc4326a02ea803751dce"
+  },
+  "HF-INT-43EC21D9B86599": {
+    "fields": {
+      "cves": [
+        "CVE-2026-147536"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-01 covers Crebri Technologies ERP. An unauthenticated actor may be able to take over accounts.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-01 covers Crebri Technologies ERP. An unauthenticated actor may be able to take over accounts.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "f93d468b92c974b29d28c2e17979c0c8cb63951e0cb5895699921fe93e77972c"
+  },
   "HF-INT-449B99D8C534F0": {
     "fields": {
       "cves": [
@@ -4367,6 +4562,30 @@
     },
     "intake": "5ff9619b1bf4886306710d7e9edf2f0fdc9c81495e4bd33e235e8a3854906cc3"
   },
+  "HF-INT-4DE1B4D6DAF21B": {
+    "fields": {
+      "cves": [
+        "CVE-2026-131525",
+        "CVE-2026-131526",
+        "CVE-2026-131527",
+        "CVE-2026-131529"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR identifies Cisco Secure Firewall ASA and FTD releases affected by policy bypass or denial of service risks. Check the installed branch against the fixed versions in the advisory.",
+          "location": "Risques, Systèmes affectés and Documentation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1742",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1742/"
+        }
+      ],
+      "summary": "CERT-FR identifies Cisco Secure Firewall ASA and FTD releases affected by policy bypass or denial of service risks. Check the installed branch against the fixed versions in the advisory."
+    },
+    "intake": "3d10dad1277d8903b8727e9e3dceba5b4e1b2b6822e0f11e44dece220113eddc"
+  },
   "HF-INT-4E1192FFFD3267": {
     "fields": {
       "cves": [
@@ -4847,6 +5066,31 @@
     },
     "intake": "449af361e0f98561d27f227704e982e82ad7561e673b57c11d62a23f1a7004ab"
   },
+  "HF-INT-5EC19BA68117C9": {
+    "fields": {
+      "cves": [
+        "CVE-2026-155310",
+        "CVE-2026-155311"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSMA-26-351-02 covers Oxford Instruments Imaris Viewer. The affected viewer may expose information or allow code execution.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
+          "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02"
+        }
+      ],
+      "summary": "CISA advisory ICSMA-26-351-02 covers Oxford Instruments Imaris Viewer. The affected viewer may expose information or allow code execution.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "4f00c3fda191de8df1df5586a5e22941a3f28eb79b41228bc0d2a6caf3aad09f"
+  },
   "HF-INT-5FE26E5E9285C8": {
     "fields": {
       "cves": [
@@ -4947,6 +5191,30 @@
     },
     "intake": "4941039e9b78e04e1ca70423a56883f3605112462b44d4e450ebe13bf2465fb9"
   },
+  "HF-INT-652047DDF35303": {
+    "fields": {
+      "cves": [
+        "CVE-2026-123793"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-04 covers LPD-MAX LPD-503. An unauthenticated actor could read or change device settings.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-04 covers LPD-MAX LPD-503. An unauthenticated actor could read or change device settings.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "a368b0120fb3abebf40462c701849db4598e1e3846f7d7580d57699e78c6f020"
+  },
   "HF-INT-65A4B832B6A1C9": {
     "fields": {
       "cves": [
@@ -4989,6 +5257,30 @@
       "summary": "CISA advisory ICSA-26-349-14 covers Siemens SIMATIC S7 PLCs Web Server. The integrated web server may desynchronize requests when an HTTP proxy sits in front of the device."
     },
     "intake": "c389ac8be085526fceb48b3b9635bd4981d094e223f90eb398e0d3508726dbbe"
+  },
+  "HF-INT-684789A173366D": {
+    "fields": {
+      "cves": [
+        "CVE-2026-146833"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-03 covers Inductive Automation Ignition. The reported issue could allow changes to records in the configured data source.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-03 covers Inductive Automation Ignition. The reported issue could allow changes to records in the configured data source.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "fff9eecfdc5ffec89505308f7dea45e0a86ab8dc190b070a3ea69493648b39d2"
   },
   "HF-INT-6BCF689CB95E7E": {
     "fields": {
@@ -5353,10 +5645,13 @@
   },
   "HF-INT-747319368FF03F": {
     "fields": {
+      "cves": [
+        "CVE-2026-140097"
+      ],
       "evidence": [
         {
-          "claim": "CISA added a Vite vulnerability to its Known Exploited Vulnerabilities catalog on December 11. The approved mirror had not synchronized this entry at the time of review.",
-          "location": "CISA December 11 alert and official KEV entry",
+          "claim": "CISA added the Vite vulnerability CVE-2026-140097 to its Known Exploited Vulnerabilities Catalog on December 11.",
+          "location": "December 11 alert and named catalog addition",
           "modified": null,
           "observation_date": null,
           "published": "2026-12-11",
@@ -5365,9 +5660,31 @@
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"
         }
       ],
-      "summary": "CISA added a Vite vulnerability to its Known Exploited Vulnerabilities catalog on December 11. The approved mirror had not synchronized this entry at the time of review."
+      "summary": "CISA added the Vite vulnerability CVE-2026-140097 to its Known Exploited Vulnerabilities Catalog on December 11.",
+      "tags": [
+        "Exploitation"
+      ]
     },
-    "intake": "c65fa2dd39bcadf252ec2c0ceb3414d3fc8515b76188ade51cdfe29f172436e1"
+    "intake": "4850906163d739106723664b4243e67d98cf654d27f91448a2d36c04be5a633f"
+  },
+  "HF-INT-74F7E2C0A3A9BF": {
+    "fields": {
+      "cves": [],
+      "evidence": [
+        {
+          "claim": "Kaspersky ICS CERT reports that its security products blocked malicious objects on 19.17% of the industrial computers in its Q3 2026 dataset. The percentage measures blocked detections, not confirmed compromises.",
+          "location": "All threats, Q3 2026 blocked objects chart",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "securelist",
+          "source_id": "securelist:122383",
+          "url": "https://securelist.com/industrial-threat-report-q3-2026/122383/"
+        }
+      ],
+      "summary": "Kaspersky ICS CERT reports that its security products blocked malicious objects on 19.17% of the industrial computers in its Q3 2026 dataset. The percentage measures blocked detections, not confirmed compromises."
+    },
+    "intake": "2dfd0d84456a98eab79a5e0caa834b48560087256e23813ac7fbea948538eeae"
   },
   "HF-INT-75EA09EA3E752E": {
     "fields": {
@@ -5904,6 +6221,30 @@
       "summary": "CERT-FR identifies affected Siemens products versions or components and provides vendor remediation references."
     },
     "intake": "44a02e1b7cbab0269363094ba00d62dbae62522ceeaaee82cfd47ef5db0230f5"
+  },
+  "HF-INT-80FDEF8ED9E0D9": {
+    "fields": {
+      "cves": [
+        "CVE-2026-154269"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR identifies CVE-2026-154269 as an information disclosure vulnerability in Drupal Core. Review affected branches against the fixed releases in Drupal advisory SA-CORE-2026-020.",
+          "location": "Systèmes affectés, Résumé and Documentation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1741",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1741/"
+        }
+      ],
+      "software": [
+        "Drupal Core"
+      ],
+      "summary": "CERT-FR identifies CVE-2026-154269 as an information disclosure vulnerability in Drupal Core. Review affected branches against the fixed releases in Drupal advisory SA-CORE-2026-020."
+    },
+    "intake": "ac353ce3401c696d106f09d9ce886ec1a63b01b3377868d219418aace86866af"
   },
   "HF-INT-81575871D4695B": {
     "fields": {
@@ -8280,6 +8621,30 @@
     },
     "intake": "1f4bda15b89ca49e384dfd0617ce93c346d224acc8d3cf5579377cf68ce8460d"
   },
+  "HF-INT-C308A03CC405F4": {
+    "fields": {
+      "cves": [
+        "CVE-2026-147761"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-08 covers Tozed Kangwei ZLT X300 5G CPE Router. The advisory describes a potential command injection issue.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-08 covers Tozed Kangwei ZLT X300 5G CPE Router. The advisory describes a potential command injection issue.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "09fc99082afef255330e9e6c18a1788dca69cca111fb25eb09ed3c3742da291c"
+  },
   "HF-INT-C42B52EAAADD27": {
     "fields": {
       "cves": [
@@ -8824,6 +9189,54 @@
       "summary": "CERT-FR identifies affected Apereo CAS versions or components and provides vendor remediation references."
     },
     "intake": "2f3b7298dd452f31c306407ff061e4640624ff925f56a9548ac479d6fe64ba94"
+  },
+  "HF-INT-E41B7AEB875617": {
+    "fields": {
+      "cves": [
+        "CVE-2026-144285"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-06 covers Netis Systems MW5360. The reported issue may allow an attacker to control the device.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-06 covers Netis Systems MW5360. The reported issue may allow an attacker to control the device.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "3cd557f629cec63848b91650d15a9326f9a1f2c3532b1f03c8621f8c8af4f1ff"
+  },
+  "HF-INT-E46525365E0547": {
+    "fields": {
+      "cves": [
+        "CVE-2026-147700"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA advisory ICSA-26-351-05 covers Lantronix Inc. EDS5000. The affected service could create or overwrite a file with untrusted content.",
+          "location": "Summary, affected versions and Vulnerabilities",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05"
+        }
+      ],
+      "summary": "CISA advisory ICSA-26-351-05 covers Lantronix Inc. EDS5000. The affected service could create or overwrite a file with untrusted content.",
+      "tags": [
+        "Vulnerability management"
+      ]
+    },
+    "intake": "50586e30c4e8060726a379d0e9fbdac5a002b8bb6c1add208015e31d03a97ee5"
   },
   "HF-INT-E8C7FB668C562C": {
     "fields": {
