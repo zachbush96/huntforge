@@ -1143,6 +1143,27 @@
     },
     "intake": "e36f4a2879fbb7b117ab27a7d31a123b412bf2515036ff5b774a83922edff0f9"
   },
+  "HF-INT-20E6FA0403C479": {
+    "fields": {
+      "cves": [
+        "CVE-2026-145930"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports a privilege escalation risk in affected Linux kernels. Check the running kernel against the fixed versions for its release branch and confirm the distribution patch status.",
+          "location": "CERTFR-2026-AVI-1746, affected systems and summary",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-18",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1746",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/"
+        }
+      ],
+      "summary": "CERT-FR reports a privilege escalation risk in affected Linux kernels. Check the running kernel against the fixed versions for its release branch and confirm the distribution patch status."
+    },
+    "intake": "beff9cec97dfcc29f50781f44d4bdb3daeda2e7eaaa3a0224b8887f2847692d2"
+  },
   "HF-INT-2271491C65F631": {
     "fields": {
       "cves": [
@@ -5741,6 +5762,36 @@
     },
     "intake": "4850906163d739106723664b4243e67d98cf654d27f91448a2d36c04be5a633f"
   },
+  "HF-INT-74D895AC5F3515": {
+    "fields": {
+      "cves": [
+        "CVE-2026-146857",
+        "CVE-2026-146859",
+        "CVE-2026-146868",
+        "CVE-2026-146879",
+        "CVE-2026-146888",
+        "CVE-2026-152070",
+        "CVE-2026-152079",
+        "CVE-2026-155111",
+        "CVE-2026-155112",
+        "CVE-2026-155117"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA reports active exploitation of ten vulnerabilities affecting Mitel products and Acronis Backup. Match the listed CVEs to deployed versions and prioritize remediation. Catalog inclusion alone does not establish compromise of a particular system.",
+          "location": "December 18 alert, opening statement and ten CVE entries",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-18",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA reports active exploitation of ten vulnerabilities affecting Mitel products and Acronis Backup. Match the listed CVEs to deployed versions and prioritize remediation. Catalog inclusion alone does not establish compromise of a particular system."
+    },
+    "intake": "21eb5c94209f235ce1648a4eafe34f839216e9417a12e92acbb681fd77bd258d"
+  },
   "HF-INT-74F7E2C0A3A9BF": {
     "fields": {
       "cves": [],
@@ -8611,6 +8662,25 @@
     },
     "intake": "c1bb9babe717bf4797cc179e7a1ce0af02f9b999deb2ac8d5184df5d6cd0275b"
   },
+  "HF-INT-BBB938B42CA652": {
+    "fields": {
+      "cves": [],
+      "evidence": [
+        {
+          "claim": "Unit 42 describes identity-based extortion involving unusual cloud sign-ins and attempts to register MFA methods. Compare successful sign-ins with each user’s location history and review subsequent registration events across accounts sharing the same IP address. Confirm legitimate enrollment and travel before escalation.",
+          "location": "Anonymized and Unusual Sign-Ins and MFA Persistence",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-18",
+          "source": "unit-42",
+          "source_id": "unit-42:191523",
+          "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/"
+        }
+      ],
+      "summary": "Unit 42 describes identity-based extortion involving unusual cloud sign-ins and attempts to register MFA methods. Compare successful sign-ins with each user’s location history and review subsequent registration events across accounts sharing the same IP address. Confirm legitimate enrollment and travel before escalation."
+    },
+    "intake": "1b203ef8d6dfd77a7c4dea1b41ccc45018c5619334d1e43b7629a5c283595871"
+  },
   "HF-INT-BBBD8E791A1881": {
     "fields": {
       "cves": [
@@ -8694,6 +8764,27 @@
       ]
     },
     "intake": "1f4bda15b89ca49e384dfd0617ce93c346d224acc8d3cf5579377cf68ce8460d"
+  },
+  "HF-INT-C19668732DDD4D": {
+    "fields": {
+      "cves": [
+        "CVE-2026-143945"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR warns of possible remote denial of service or arbitrary code execution in Node.js 26.x before 26.15.1 and 27.x before 27.0.0-alpha.0.4.0. Inventory deployed runtimes, including embedded copies.",
+          "location": "CERTFR-2026-AVI-1745, risks and affected systems",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-18",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1745",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1745/"
+        }
+      ],
+      "summary": "CERT-FR warns of possible remote denial of service or arbitrary code execution in Node.js 26.x before 26.15.1 and 27.x before 27.0.0-alpha.0.4.0. Inventory deployed runtimes, including embedded copies."
+    },
+    "intake": "f944162c078ad510c82491d31963aa8893029cf947e5c43c904897fa5ee84160"
   },
   "HF-INT-C308A03CC405F4": {
     "fields": {
