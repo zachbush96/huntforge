@@ -1,0 +1,66 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft Threat Intelligence documented a Windows ClickFix campaign that installed a misleading PDF Viewer browser extension and ran OpenCode from campaign-specific paths. Its analysis supports process, file and network pivots. Captured task instructions describe possible browser data collection and archive staging. Confirm actual collection and transfer in telemetry.",
+      "location": "Attack chain overview, Indicators of compromise, Advanced hunting queries, and MITRE ATT&CK techniques observed",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-08",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-09T00:06:32Z",
+  "hunts": [
+    "HF-2026-0053",
+    "HF-2026-0054",
+    "HF-2026-0055",
+    "HF-2026-0056",
+    "HF-2026-0057",
+    "HF-2026-0058"
+  ],
+  "id": "HF-INT-CC4AC10108B54C",
+  "in_window": true,
+  "indicators": [
+    "HF-IOC-890896D06A4C8C",
+    "HF-IOC-B095664590038F",
+    "HF-IOC-CC150301281C2E"
+  ],
+  "kind": "Research",
+  "published": "2026-12-08",
+  "related": [],
+  "release_id": "hf-20261218-1e05ab02760b",
+  "retrieved": "2026-12-18T12:59:39Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "685c06ea69f04fb72fbfeb5674bf3f89f5d81f6d93a3c9318a8f8df4825bd098",
+  "software": [
+    "OpenCode"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+  "status": "active",
+  "summary": "Microsoft Threat Intelligence documented a Windows ClickFix campaign that installed a misleading PDF Viewer browser extension and ran OpenCode from campaign-specific paths. Its analysis supports process, file and network pivots. Captured task instructions describe possible browser data collection and archive staging. Confirm actual collection and transfer in telemetry.",
+  "tags": [
+    "Agentic AI",
+    "Social engineering",
+    "Browser security"
+  ],
+  "techniques": [
+    "T1204.004",
+    "T1059.001",
+    "T1053.005",
+    "T1176.001",
+    "T1071.001",
+    "T1074.001",
+    "T1560.001"
+  ],
+  "title": "ClickFix campaign targets crypto users with AI coding agent",
+  "updated": "2026-12-15T15:34:02Z"
+}

@@ -1,0 +1,139 @@
+{
+  "confidence": "Microsoft reported this launcher relationship and script artifact. Confirm the full process tree and endpoint activity before attribution.",
+  "considerations": [
+    "Requires process creation telemetry with the initiating image and process command line populated.",
+    "An analyst or approved test may replay the filename as a detection fixture. Review the file hash, path, signed package history and change context.",
+    "Correlate with trusted-updater writes to Windows Startup and endpoint detections. The query projects process metadata for initial triage."
+  ],
+  "description": "Check for Windows Script Host starting PowerShell with the case-specific script name in process telemetry.",
+  "evidence": [
+    {
+      "claim": "Microsoft documented a software distribution compromise in which the DEUTZ updater wrote script artifacts into Windows Startup. It also observed the Startup launcher running PowerShell. These behaviors support separate file and process triage on affected endpoints.",
+      "location": "Initial access: Payloads written by a trusted updater, Persistence and execution through the Startup folder, and Advanced hunting queries",
+      "modified": "2026-12-14",
+      "observation_date": null,
+      "published": "2026-12-14",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    }
+  ],
+  "expected_output": "One row per matching process start with device, account, time, process, parent and image path.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "The documented interpreter lineage and reported script basename provide a high-context execution lead for the affected update campaign.",
+  "id": "HF-2026-0061",
+  "indicator_ids": [],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceProcessEvents",
+  "profiles": [
+    "sentinel-endpoint",
+    "defender-xdr"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261218-1e05ab02760b",
+  "research": "deutz-updater-startup-observables-dec2026",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "6db9830d35f7a5ee32c03b2bbf2af4b3843bec4a0bfb719b745119a944c8f45d",
+  "source_ids": [
+    "HF-INT-DBE3E58AB6846B"
+  ],
+  "source_published": "2026-12-14",
+  "status": "partially_validated",
+  "tactic": "Execution",
+  "tags": [
+    "Supply Chain",
+    "Persistence"
+  ],
+  "technique": "T1059.001",
+  "title": "Windows Script Host Starts the Reported DEUTZ Campaign Script",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 20
+  },
+  "variants": {
+    "defender-xdr": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n"
+        },
+        "14": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n"
+        },
+        "3": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(3d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(3d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n"
+        },
+        "30": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n"
+        },
+        "7": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project Timestamp, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by Timestamp desc\n"
+        }
+      },
+      "table": "DeviceProcessEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    },
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(1d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(1d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(14d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(14d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(3d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(3d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(7d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(7d)\n| where InitiatingProcessFileName =~ \"wscript.exe\" and FileName =~ \"powershell.exe\"\n| where ProcessCommandLine contains \"zz9911.ps1\"\n| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceProcessEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
