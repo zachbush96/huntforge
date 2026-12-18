@@ -1,0 +1,55 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-154269"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-18",
+      "epss": "0.006040000",
+      "percentile": "0.505220000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-17",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-154269",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-154269"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-17T23:09:01Z",
+  "hunts": [],
+  "id": "HF-INT-86D6180042E567",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Core",
+  "published": "2026-12-17",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-00298A31D02F46",
+    "HF-INT-80FDEF8ED9E0D9"
+  ],
+  "release_id": "hf-20261218-5fb6a21f5180",
+  "remediation_due": "2026-12-20",
+  "retrieved": "2026-12-18T23:05:34Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "baebf678dabd400e78549f0b0a15273b1bc56a4f2ac916fe704887ee4456a3a5",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-154269",
+  "status": "active",
+  "summary": "CISA added CVE-2026-154269 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-20.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Drupal Core Missing Authorization Vulnerability",
+  "updated": "2026-12-17T23:09:01Z",
+  "vendor": "Drupal"
+}
