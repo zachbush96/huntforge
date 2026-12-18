@@ -1,0 +1,54 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-151754"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-17",
+      "epss": "0.011450000",
+      "percentile": "0.683570000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-17",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-151754",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-151754"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-17T23:09:01Z",
+  "hunts": [],
+  "id": "HF-INT-F36A38695F1D01",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Email Security Gateway (ESG)",
+  "published": "2026-12-17",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-00298A31D02F46"
+  ],
+  "release_id": "hf-20261217-a6f6b424c00f",
+  "remediation_due": "2026-12-20",
+  "retrieved": "2026-12-18T02:26:14Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "1373ea06367054bd566ce6364d4e62591d7a9ef004133713f967fee0e4b8324f",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-151754",
+  "status": "active",
+  "summary": "CISA added CVE-2026-151754 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-20.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Barracuda Email Security Gateway OS Command Injection Vulnerability",
+  "updated": "2026-12-17T23:09:01Z",
+  "vendor": "Barracuda Networks"
+}

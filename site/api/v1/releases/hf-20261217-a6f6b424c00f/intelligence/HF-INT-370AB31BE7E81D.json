@@ -1,0 +1,49 @@
+{
+  "actors": [
+    "Secret Blizzard"
+  ],
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft attributes several analyzed .NET malware components to Secret Blizzard. The report documents Windows backdoor and component behavior, lists Defender coverage and identifies SHA-256 values for analyzed files.",
+      "location": "ShadowWraith backdoor, FrostyStash, Microsoft Defender detections, and Indicators of compromise",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-11",
+      "publisher_timestamp": "2026-12-11T17:00:00+00:00",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-12T06:33:58Z",
+  "hunts": [],
+  "id": "HF-INT-370AB31BE7E81D",
+  "in_window": true,
+  "kind": "Research",
+  "published": "2026-12-11",
+  "related": [],
+  "release_id": "hf-20261217-a6f6b424c00f",
+  "retrieved": "2026-12-18T02:26:14Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "c939f0df4d6a2e88125e3ad7fabd976c37c4f644afca838dc1bd84e39a144afe",
+  "software": [
+    "ShadowWraith",
+    "FrostyStash",
+    "FrostyMorph"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+  "status": "active",
+  "summary": "Microsoft attributes several analyzed .NET malware components to Secret Blizzard. The report documents Windows backdoor and component behavior, lists Defender coverage and identifies SHA-256 values for analyzed files.",
+  "tags": [
+    "APT Activity"
+  ],
+  "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+  "updated": "2026-12-15T15:34:02Z"
+}
