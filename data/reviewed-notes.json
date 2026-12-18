@@ -467,7 +467,7 @@
         "Vulnerability management"
       ]
     },
-    "intake": "8c665c14428d23748098c217a8160324346f50ab31cc9f02d1ab914a11170e5d"
+    "intake": "3dd54f7b486c797fd911712e59977c89378fad66c77c7956cd456478ef31d189"
   },
   "HF-INT-0B8D3EA54FAD42": {
     "fields": {
@@ -3761,6 +3761,34 @@
     },
     "intake": "8da930ff21dee37ec888ac8fb93cd49ea67060c63e24a65c7ce3a8bc0534dc90"
   },
+  "HF-INT-35961D147ECDB2": {
+    "fields": {
+      "cves": [
+        "CVE-2026-128988",
+        "CVE-2026-150630",
+        "CVE-2026-150691",
+        "CVE-2026-151070",
+        "CVE-2026-151113"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR lists five PHP vulnerabilities. Check deployments against the fixed versions for each branch, including 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1.",
+          "location": "Systèmes affectés, Résumé and Documentation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1743",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1743/"
+        }
+      ],
+      "software": [
+        "PHP"
+      ],
+      "summary": "CERT-FR lists five PHP vulnerabilities. Check deployments against the fixed versions for each branch, including 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1."
+    },
+    "intake": "a40cd9c8efb1b2da4ec729981a79692dec14b5fe98c9cc0eee77d0f2fb2f5b86"
+  },
   "HF-INT-370AB31BE7E81D": {
     "fields": {
       "actors": [
@@ -3890,6 +3918,30 @@
       "summary": "CERT-FR identifies affected packages or versions and points to vendor mitigation or update guidance."
     },
     "intake": "a4f9666a01a1525ea57ba7a358be8aef5f23b3ce03d8fc18aad0632a2a769fc8"
+  },
+  "HF-INT-3C5FF222103544": {
+    "fields": {
+      "cves": [
+        "CVE-2026-127227"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports a security policy bypass in Keycloak versions before 26.8.3 (CVE-2026-127227). Verify deployed versions against the vendor update.",
+          "location": "Systèmes affectés, Résumé and Documentation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-17",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1744",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1744/"
+        }
+      ],
+      "software": [
+        "Keycloak"
+      ],
+      "summary": "CERT-FR reports a security policy bypass in Keycloak versions before 26.8.3 (CVE-2026-127227). Verify deployed versions against the vendor update."
+    },
+    "intake": "c5805e4d1ede25fc35a29944fa86a7414871cbdb2cf372be26e8e9723f2b350b"
   },
   "HF-INT-3F94E8803A1C35": {
     "fields": {
@@ -5281,6 +5333,28 @@
       ]
     },
     "intake": "fff9eecfdc5ffec89505308f7dea45e0a86ab8dc190b070a3ea69493648b39d2"
+  },
+  "HF-INT-69CC9980E352AA": {
+    "fields": {
+      "cves": [],
+      "evidence": [
+        {
+          "claim": "Kaspersky identified a Rekoobe variant on a Linux system during incident response. Investigate unusual process ancestry and correlate file provenance with network activity. The reported filenames alone do not establish infection.",
+          "location": "Introduction, MITRE ATT&CK mapping and Indicators of compromise",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-18",
+          "source": "securelist",
+          "source_id": "securelist:122374",
+          "url": "https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/"
+        }
+      ],
+      "software": [
+        "Rekoobe"
+      ],
+      "summary": "Kaspersky identified a Rekoobe variant on a Linux system during incident response. Investigate unusual process ancestry and correlate file provenance with network activity. The reported filenames alone do not establish infection."
+    },
+    "intake": "24cd6d30e0bfe55cd4ea1ec31b22c77a8510eb244cd6510c823f8a81255c8628"
   },
   "HF-INT-6BCF689CB95E7E": {
     "fields": {
