@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where TimeGenerated > ago(14d)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| where FileName in~ ("cmd.exe", "powershell.exe", "pwsh.exe")
+| project TimeGenerated, DeviceName, AccountName, FileName, InitiatingProcessFileName, FolderPath
+| order by TimeGenerated desc
