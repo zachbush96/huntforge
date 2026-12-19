@@ -1,0 +1,45 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-89788"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft links CVE-2026-89788 to a memory lifetime issue in the Linux kernel SMB server, ksmbd. The research describes a software defect and its correction. It provides no observed intrusion sequence.",
+      "location": "Opening discussion of ksmbd and the public CVE record",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-17",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-17T23:09:01Z",
+  "hunts": [],
+  "id": "HF-INT-278E30A66B3EF7",
+  "in_window": true,
+  "kind": "Research",
+  "published": "2026-12-17",
+  "related": [],
+  "release_id": "hf-20261218-9bc2088871f0",
+  "retrieved": "2026-12-19T02:16:12Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "b71cafb03d278974ae211fe544a9498c539a54635dca1eefd26a1fab0a8ef7fd",
+  "software": [
+    "ksmbd"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/",
+  "status": "active",
+  "summary": "Microsoft links CVE-2026-89788 to a memory lifetime issue in the Linux kernel SMB server, ksmbd. The research describes a software defect and its correction. It provides no observed intrusion sequence.",
+  "tags": [
+    "Vulnerability management"
+  ],
+  "title": "How Project Hyenas found a missing reference in ksmbd",
+  "updated": "2026-12-17T23:09:01Z"
+}
