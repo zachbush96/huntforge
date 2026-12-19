@@ -1792,5 +1792,33 @@
     "tactic": "Execution",
     "technique": "T1059.001",
     "title": "Windows Script Host Starts the Reported DEUTZ Campaign Script"
+  },
+  {
+    "confidence": "Exact sample match when SHA256 is populated. Different builds will generally have different hashes.",
+    "considerations": [
+      "Security tools may quarantine or copy a file. Approved research collections can also match. Inspect the event action and initiating process first.",
+      "Check the path and device timeline for independent execution evidence, related components and subsequent connections. Confirm the user and origin before assigning an incident.",
+      "Missing hashes leave a coverage gap. The publication date does not establish the date of activity on a device."
+    ],
+    "description": "Check Sentinel DeviceFileEvents against the SHA-256 values for two ShadowWraith samples and the FrostyStash bridge, network and system components. T1027 describes the published sample analysis. This query matches file content by hash and does not detect obfuscation directly.",
+    "expected_output": "Matching file events with timestamp, device, action, file path, SHA-256 and initiating process, newest first.",
+    "hypothesis": "An endpoint may have encountered one of the five files analyzed by Microsoft, even if the file was renamed.",
+    "id": "HF-2026-0062",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-endpoint"
+    ],
+    "query": {
+      "statements": [
+        "| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")",
+        "| project {time}, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName",
+        "| order by {time} desc"
+      ],
+      "table": "DeviceFileEvents"
+    },
+    "research": "microsoft-shadowwraith-frostystash-dec2026",
+    "tactic": "Stealth",
+    "technique": "T1027",
+    "title": "ShadowWraith and FrostyStash File Hashes"
   }
 ]

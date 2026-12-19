@@ -808,5 +808,34 @@
     "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
     "updated_date": "2026-12-14",
     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+  },
+  {
+    "actors": [
+      "Secret Blizzard",
+      "Storm-2453"
+    ],
+    "claim": "Microsoft reports that ShadowWraith used an encrypted embedded configuration and FrostyStash used FrostyMorph obfuscation. Microsoft links ShadowWraith to Storm-2453 and assesses with moderate confidence that this group is part of Secret Blizzard. The report lists two ShadowWraith files and three FrostyStash components. File matches alone cannot establish execution or attribution.",
+    "cves": [],
+    "date": "2026-12-11",
+    "key": "microsoft-shadowwraith-frostystash-dec2026",
+    "location": "ShadowWraith backdoor, Configuration, Obfuscation through FrostyMorph, and the five SHA-256 rows under Indicators of compromise",
+    "observation_date": null,
+    "software": [
+      "ShadowWraith",
+      "FrostyStash",
+      "FrostyMorph"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "Windows",
+      "File integrity",
+      "Obfuscation"
+    ],
+    "techniques": [
+      "T1027"
+    ],
+    "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+    "updated_date": null,
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
   }
 ]
