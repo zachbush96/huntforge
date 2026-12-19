@@ -1,0 +1,147 @@
+{
+  "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+  "considerations": [
+    "Requires process-attributed endpoint network telemetry and populated destination address and port.",
+    "Cloud IP addresses can be reassigned. Compare the report date and aging review, and check for unrelated traffic through proxies and shared hosting.",
+    "Correlate installer or Python process lineage. A successful connection alone does not identify the application protocol, task or transferred content."
+  ],
+  "description": "Check successful Windows endpoint connections against the reported address and port pairs.",
+  "evidence": [
+    {
+      "claim": "Microsoft observed trojanized Q-Dir or DesktopOK deliveries linked to a bundled Python backdoor, startup artifacts, campaign connections, and identifiable native plugin workers. The same report documents software discovery from the staged interpreter.",
+      "location": "Microsoft Defender XDR detections, Advanced hunting queries, and ATT&CK mapping",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-03",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+    }
+  ],
+  "expected_output": "One row per successful connection with the matching address and port and its initiating process.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "The reported destination pair can support campaign triage when timing and initiating-process evidence agree.",
+  "id": "HF-2026-0050",
+  "indicator_ids": [
+    "HF-IOC-65A845F32B8FC1",
+    "HF-IOC-AE3E6436577925",
+    "HF-IOC-4A3FE227F288B6",
+    "HF-IOC-422E4FF6F9CA99",
+    "HF-IOC-83D014492A8823"
+  ],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceNetworkEvents",
+  "profiles": [
+    "sentinel-endpoint",
+    "defender-xdr"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261219-1da98b7190ef",
+  "research": "softwareok-observed-endpoint-and-network",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "ab0176c6dddb0c0a232dc6a44fe38d2c91219e5e8737886cb0ba29f8ddec1acf",
+  "source_ids": [
+    "HF-INT-8A69CF54BBB274"
+  ],
+  "source_published": "2026-12-03",
+  "status": "partially_validated",
+  "tactic": "Command and Control",
+  "tags": [
+    "Execution",
+    "Malware",
+    "Persistence",
+    "Supply Chain"
+  ],
+  "technique": "T1071.001",
+  "title": "SoftwareOK Campaign Command-Channel Destinations",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 20
+  },
+  "variants": {
+    "defender-xdr": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(1d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(1d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n"
+        },
+        "14": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(14d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(14d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n"
+        },
+        "3": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(3d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(3d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n"
+        },
+        "30": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n"
+        },
+        "7": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(7d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(7d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by Timestamp desc\n"
+        }
+      },
+      "table": "DeviceNetworkEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    },
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(1d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(1d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(14d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(14d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(3d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(3d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(30d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(30d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(7d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(7d)\n| where ActionType == \"ConnectionSuccess\"\n| extend MatchedIP = replace_string(tolower(RemoteIP), \"::ffff:\", \"\")\n| where (MatchedIP == \"8.210.69.51\" and RemotePort in (9876, 9092)) or (MatchedIP == \"47.239.64.37\" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in (\"47.238.130.37\", \"8.210.203.136\", \"8.210.20.147\"))\n| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceNetworkEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

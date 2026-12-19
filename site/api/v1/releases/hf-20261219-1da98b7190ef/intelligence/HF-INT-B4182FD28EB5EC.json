@@ -1,0 +1,54 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-152070"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-18",
+      "epss": "0.001400000",
+      "percentile": "0.034160000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA reports exploitation of CVE-2026-152070. The affected software is the Acronis Backup plugin for cPanel & WHM. Improper authorization during system log collection can allow local privilege escalation. Federal remediation due 2027-01-01.",
+      "location": "KEV 2026.12.18, CVE-2026-152070, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-152070",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152070"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-19T02:16:12Z",
+  "hunts": [],
+  "id": "HF-INT-B4182FD28EB5EC",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Acronis Backup",
+  "published": "2026-12-18",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-74D895AC5F3515"
+  ],
+  "release_id": "hf-20261219-1da98b7190ef",
+  "remediation_due": "2027-01-01",
+  "retrieved": "2026-12-19T13:06:03Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "7424d467d1eeedad760a88faf5edebbaac1b04d8ccf668af85a7ab54c3e301e5",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-152070",
+  "status": "active",
+  "summary": "CISA reports exploitation of CVE-2026-152070. The affected software is the Acronis Backup plugin for cPanel & WHM. Improper authorization during system log collection can allow local privilege escalation. Federal remediation due 2027-01-01.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Acronis Backup Improper Authorization Vulnerability",
+  "updated": "2026-12-19T13:06:03Z",
+  "vendor": "Acronis"
+}

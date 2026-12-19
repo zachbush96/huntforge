@@ -1,0 +1,44 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CERT-FR reports unauthorized workflow changes in Redis development repositories on December 14. Review the provenance of Redis and Redis Stack updates installed since then and retain deployment logs. Repository compromise alone does not establish that distributed packages were altered.",
+      "location": "Systèmes affectés, Résumé and Solutions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-16",
+      "source": "cert-fr",
+      "source_id": "cert-fr:CERTFR-2026-AVI-1740",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1740/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-16T21:44:17Z",
+  "hunts": [],
+  "id": "HF-INT-08B27DF28E652F",
+  "in_window": true,
+  "kind": "Advisory",
+  "published": "2026-12-16",
+  "related": [],
+  "release_id": "hf-20261219-1da98b7190ef",
+  "retrieved": "2026-12-19T13:06:03Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "641b0e00df6a4d7560d91824c64c5de5e466d60b39abf06b28f5167aadf67cc5",
+  "software": [
+    "Redis",
+    "Redis Stack"
+  ],
+  "source": "cert-fr",
+  "source_id": "cert-fr:CERTFR-2026-AVI-1740",
+  "status": "active",
+  "summary": "CERT-FR reports unauthorized workflow changes in Redis development repositories on December 14. Review the provenance of Redis and Redis Stack updates installed since then and retain deployment logs. Repository compromise alone does not establish that distributed packages were altered.",
+  "tags": [
+    "Supply Chain"
+  ],
+  "title": "Compromission de l'environnement de développement Redis (16 décembre 2026)",
+  "updated": "2026-12-16T22:59:48Z"
+}
