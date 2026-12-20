@@ -1,0 +1,57 @@
+{
+  "actors": [
+    "Secret Blizzard",
+    "Storm-2453"
+  ],
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft reports that ShadowWraith used an encrypted embedded configuration and FrostyStash used FrostyMorph obfuscation. Microsoft links ShadowWraith to Storm-2453 and assesses with moderate confidence that this group is part of Secret Blizzard. The report lists two ShadowWraith files and three FrostyStash components. File matches alone cannot establish execution or attribution.",
+      "location": "ShadowWraith backdoor, Configuration, Obfuscation through FrostyMorph, and the five SHA-256 rows under Indicators of compromise",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-11",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-12T06:33:58Z",
+  "hunts": [
+    "HF-2026-0062"
+  ],
+  "id": "HF-INT-370AB31BE7E81D",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-12-11",
+  "related": [],
+  "release_id": "hf-20261220-46b6317a269b",
+  "retrieved": "2026-12-20T17:46:17Z",
+  "revision": 3,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "cd2694f8ad684fbff22daffabc53cb1f0565e34035b19efce4df63e81a5a2ad9",
+  "software": [
+    "ShadowWraith",
+    "FrostyStash",
+    "FrostyMorph"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+  "status": "active",
+  "summary": "Microsoft reports that ShadowWraith used an encrypted embedded configuration and FrostyStash used FrostyMorph obfuscation. Microsoft links ShadowWraith to Storm-2453 and assesses with moderate confidence that this group is part of Secret Blizzard. The report lists two ShadowWraith files and three FrostyStash components. File matches alone cannot establish execution or attribution.",
+  "tags": [
+    "Windows",
+    "File integrity",
+    "Obfuscation"
+  ],
+  "techniques": [
+    "T1027"
+  ],
+  "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
+  "updated": "2026-12-19T13:10:19Z"
+}

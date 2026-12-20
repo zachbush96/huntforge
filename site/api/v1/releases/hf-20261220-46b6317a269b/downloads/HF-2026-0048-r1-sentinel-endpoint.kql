@@ -1,0 +1,7 @@
+DeviceRegistryEvents
+| where TimeGenerated > ago(14d)
+| where RegistryValueName =~ "DeviceSyncUpdate_b2"
+| where RegistryKey endswith @"\Microsoft\Windows\CurrentVersion\Run"
+| where ActionType == "RegistryValueSet"
+| project TimeGenerated, DeviceName, InitiatingProcessFileName, RegistryKey, RegistryValueName, RegistryValueData
+| order by TimeGenerated desc
