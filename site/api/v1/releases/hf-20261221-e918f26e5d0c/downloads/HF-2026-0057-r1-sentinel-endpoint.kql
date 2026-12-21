@@ -1,0 +1,6 @@
+DeviceFileEvents
+| where TimeGenerated > ago(14d)
+| where FolderPath contains @"\rescue_stage1" or (FolderPath contains @"\PDFViewer\ai" and FileName in~ ("payload.json", "prompt.md", "opencode.json", "attempt_run.cmd"))
+| extend ArtifactScope = iff(FolderPath contains @"\rescue_stage1", "Staging path", "Runner artifact")
+| project TimeGenerated, DeviceName, ActionType, ArtifactScope, FileName, FolderPath, InitiatingProcessFileName
+| order by TimeGenerated desc
