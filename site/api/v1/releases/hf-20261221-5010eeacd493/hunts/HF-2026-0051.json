@@ -1,0 +1,147 @@
+{
+  "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+  "considerations": [
+    "Requires Windows process creation telemetry with the child filename and command line.",
+    "Check for independently reused names or controlled testing. The arguments are common on their own.",
+    "Review the parent process, worker hash and associated network events. A match does not identify the plugin purpose or prove that a pipe connection succeeded."
+  ],
+  "description": "Find launches with the observed worker filename prefix and matching plugin arguments.",
+  "evidence": [
+    {
+      "claim": "Microsoft observed trojanized Q-Dir or DesktopOK deliveries linked to a bundled Python backdoor, startup artifacts, campaign connections, and identifiable native plugin workers. The same report documents software discovery from the staged interpreter.",
+      "location": "Microsoft Defender XDR detections, Advanced hunting queries, and ATT&CK mapping",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-03",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+    }
+  ],
+  "expected_output": "One row per matching worker launch with the parent and command line.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "The worker name and both argument markers together support triage for the native component described by Microsoft.",
+  "id": "HF-2026-0051",
+  "indicator_ids": [
+    "HF-IOC-65A845F32B8FC1",
+    "HF-IOC-AE3E6436577925",
+    "HF-IOC-4A3FE227F288B6",
+    "HF-IOC-422E4FF6F9CA99",
+    "HF-IOC-83D014492A8823"
+  ],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceProcessEvents",
+  "profiles": [
+    "sentinel-endpoint",
+    "defender-xdr"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261221-5010eeacd493",
+  "research": "softwareok-observed-endpoint-and-network",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "87c1b517b27fbf793a289ce934cd5d89ffbda678ed03983949eba887bff891a7",
+  "source_ids": [
+    "HF-INT-8A69CF54BBB274"
+  ],
+  "source_published": "2026-12-03",
+  "status": "partially_validated",
+  "tactic": "Execution",
+  "tags": [
+    "Execution",
+    "Malware",
+    "Persistence",
+    "Supply Chain"
+  ],
+  "technique": "T1559",
+  "title": "SoftwareOK Campaign Native Plugin Worker",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 20
+  },
+  "variants": {
+    "defender-xdr": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "14": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "3": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(3d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(3d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "30": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        },
+        "7": {
+          "json": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by Timestamp desc\n"
+        }
+      },
+      "table": "DeviceProcessEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    },
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(1d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(1d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(14d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(14d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(3d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(3d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(30d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceProcessEvents\n| where TimeGenerated > ago(7d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceProcessEvents\n| where TimeGenerated > ago(7d)\n| where FileName startswith \"KKKD.PluginHost.\"\n| where ProcessCommandLine contains \"--plugin-host\" and ProcessCommandLine contains \"--pipe\"\n| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceProcessEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
