@@ -837,5 +837,33 @@
     "title": "ShadowWraith & FrostyMorph: Reverse engineering Secret Blizzard’s .NET arsenal",
     "updated_date": null,
     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+  },
+  {
+    "claim": "Microsoft investigated an ISP intrusion involving Linux servers that contacted infrastructure hosting CyberStrikeAI. The report describes PHP and JSP web shells, changes to SSH keys and cron, permission checks and SSH movement. Microsoft could not determine which actions used the framework or how much automation was involved.",
+    "cves": [],
+    "date": "2026-12-21",
+    "key": "isp-linux-server-activity-dec2026",
+    "location": "CyberStrikeAI in the wild, MITRE ATT&CK mappings labeled Linked activity in ISP intrusion, and Mitigation and protection guidance",
+    "observation_date": null,
+    "software": [
+      "CyberStrikeAI"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "Agentic AI",
+      "Linux",
+      "Identity",
+      "Persistence"
+    ],
+    "techniques": [
+      "T1505.003",
+      "T1098.004",
+      "T1053.003",
+      "T1021.004",
+      "T1548.003"
+    ],
+    "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+    "updated_date": null,
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
   }
 ]

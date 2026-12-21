@@ -90,6 +90,32 @@
     },
     "intake": "a5dd849c8eb9cfe174bd70d4f19a48817179b77f06dc19e0e00a04b6dca7313c"
   },
+  "HF-INT-08A78872DB24F2": {
+    "fields": {
+      "cves": [
+        "CVE-2020-1472"
+      ],
+      "evidence": [
+        {
+          "claim": "The DFIR Report describes a tax-themed script linked to Lunar Spider, followed by credential theft and data transfers using Rclone and FTP. The report describes an attempted use of CVE-2020-1472 during lateral movement. It does not establish success for that attempt.",
+          "location": "Key Takeaways and Zerologon attempt during lateral movement",
+          "modified": null,
+          "observation_date": null,
+          "published": "2025-09-29",
+          "source": "dfir-report",
+          "source_id": "dfir-report:48447",
+          "url": "https://thedfirreport.com/2025/09/29/from-a-single-click-how-lunar-spider-enabled-a-near-two-month-intrusion/"
+        }
+      ],
+      "summary": "The DFIR Report describes a tax-themed script linked to Lunar Spider, followed by credential theft and data transfers using Rclone and FTP. The report describes an attempted use of CVE-2020-1472 during lateral movement. It does not establish success for that attempt.",
+      "tags": [
+        "Identity",
+        "Malware",
+        "Exfiltration"
+      ]
+    },
+    "intake": "8097da7eee552b0a1581437d3838f78f9fb4fa7924a42a633db3ac88729fda67"
+  },
   "HF-INT-08B27DF28E652F": {
     "fields": {
       "evidence": [
@@ -4004,6 +4030,30 @@
     },
     "intake": "b86081e7f9827a21eab982fe1b22a75011f3b8ed0a73b4623c02e1c27a5790cf"
   },
+  "HF-INT-3FAEC73BFB069B": {
+    "fields": {
+      "cves": [],
+      "evidence": [
+        {
+          "claim": "A counterfeit EarthTime download delivered SectopRAT. The DFIR Report traces subsequent directory discovery, proxy use and remote connections to backup systems and domain controllers. Overlap with several ransomware operations does not establish a single operator.",
+          "location": "Key Takeaways and Case Summary",
+          "modified": null,
+          "observation_date": null,
+          "published": "2025-09-08",
+          "source": "dfir-report",
+          "source_id": "dfir-report:47946",
+          "url": "https://thedfirreport.com/2025/09/08/blurring-the-lines-intrusion-shows-connection-with-three-major-ransomware-gangs/"
+        }
+      ],
+      "summary": "A counterfeit EarthTime download delivered SectopRAT. The DFIR Report traces subsequent directory discovery, proxy use and remote connections to backup systems and domain controllers. Overlap with several ransomware operations does not establish a single operator.",
+      "tags": [
+        "Identity",
+        "Ransomware",
+        "Malware"
+      ]
+    },
+    "intake": "0db97308e9d59086ade81399d6c05300e41247d2b062466722996a944656d519"
+  },
   "HF-INT-40DB6E542283C4": {
     "fields": {
       "evidence": [
@@ -5383,6 +5433,32 @@
     },
     "intake": "fff9eecfdc5ffec89505308f7dea45e0a86ab8dc190b070a3ea69493648b39d2"
   },
+  "HF-INT-68BB40DBB88958": {
+    "fields": {
+      "cves": [
+        "CVE-2025-55182"
+      ],
+      "evidence": [
+        {
+          "claim": "The DFIR Report found records of automated scanning and exploitation involving CVE-2025-55182, followed by selective collection of exposed application secrets. The researchers describe AI tools on the operator side. Their presence does not demonstrate autonomous compromise.",
+          "location": "Key Takeaways, Secrets and Defensive Recommendations",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-04-22",
+          "source": "dfir-report",
+          "source_id": "dfir-report:50133",
+          "url": "https://thedfirreport.com/2026/04/22/bissa-scanner-exposed-ai-assisted-mass-exploitation-and-credential-harvesting/"
+        }
+      ],
+      "summary": "The DFIR Report found records of automated scanning and exploitation involving CVE-2025-55182, followed by selective collection of exposed application secrets. The researchers describe AI tools on the operator side. Their presence does not demonstrate autonomous compromise.",
+      "tags": [
+        "Identity",
+        "Exploitation",
+        "Agentic AI"
+      ]
+    },
+    "intake": "64ac5cbb4f11951f161bf75f3f1e3a1af744b903067268d91caea404245061f1"
+  },
   "HF-INT-69CC9980E352AA": {
     "fields": {
       "cves": [],
@@ -5744,6 +5820,32 @@
       "summary": "CERT-FR identifies affected Microsoft Office and links to the primary vendor remediation guidance."
     },
     "intake": "e129e00dc27fbf07a4132af949403170b50d162e969a57583eafe61a9a196a14"
+  },
+  "HF-INT-6EC58D6BA182F1": {
+    "fields": {
+      "cves": [
+        "CVE-2023-46604"
+      ],
+      "evidence": [
+        {
+          "claim": "In a February 2024 case, The DFIR Report traced initial access to CVE-2023-46604 on an exposed Apache ActiveMQ server. The intruder returned 18 days later and reused credentials before deploying LockBit. Review credential rotation and remote access alongside patch status.",
+          "location": "Key Takeaways and Case Summary",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-02-23",
+          "source": "dfir-report",
+          "source_id": "dfir-report:49832",
+          "url": "https://thedfirreport.com/2026/02/23/apache-activemq-exploit-leads-to-lockbit-ransomware/"
+        }
+      ],
+      "summary": "In a February 2024 case, The DFIR Report traced initial access to CVE-2023-46604 on an exposed Apache ActiveMQ server. The intruder returned 18 days later and reused credentials before deploying LockBit. Review credential rotation and remote access alongside patch status.",
+      "tags": [
+        "Ransomware",
+        "Exploitation",
+        "Identity"
+      ]
+    },
+    "intake": "ba1e084530bc00a10cb749129d60a8f05235a7da76fd3754e934be006f41261d"
   },
   "HF-INT-72A1F1F38E2E05": {
     "fields": {
@@ -6229,6 +6331,34 @@
       "summary": "CISA advisory ICSMA-26-349-01 covers Advance Care IP Nurse Call System. Remote changes to device settings may be possible without authentication."
     },
     "intake": "1bcfe5f8c429b68acd2b332a5e85b45fbd041ab66b820f09d10ba83343d32987"
+  },
+  "HF-INT-79274682724605": {
+    "fields": {
+      "cves": [
+        "CVE-2020-1472",
+        "CVE-2025-54309"
+      ],
+      "evidence": [
+        {
+          "claim": "The DFIR Report traces a September 2025 intrusion to CVE-2025-54309 on CrushFTP and the creation of an administrator account. The report places CVE-2020-1472 in later credential activity. Remote support tools, a Restic transfer to Wasabi and renewed INC ransomware activity during recovery warrant separate review.",
+          "location": "Key Takeaways and Case Summary",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-14",
+          "source": "dfir-report",
+          "source_id": "dfir-report:50860",
+          "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/"
+        }
+      ],
+      "summary": "The DFIR Report traces a September 2025 intrusion to CVE-2025-54309 on CrushFTP and the creation of an administrator account. The report places CVE-2020-1472 in later credential activity. Remote support tools, a Restic transfer to Wasabi and renewed INC ransomware activity during recovery warrant separate review.",
+      "tags": [
+        "Ransomware",
+        "Identity",
+        "Exploitation",
+        "Exfiltration"
+      ]
+    },
+    "intake": "dba899064ed3358bc16cb4c6686bfb6c3f14e7951b2c7ee7b2b2cf9ee92028c2"
   },
   "HF-INT-7AD813BD0E4038": {
     "fields": {
@@ -8006,6 +8136,30 @@
     },
     "intake": "75c3cd5ab980e3fda61179e02755cc4a76a58606ef3d621cde7cbcc384f90dda"
   },
+  "HF-INT-8D283944C6B163": {
+    "fields": {
+      "cves": [],
+      "evidence": [
+        {
+          "claim": "The DFIR Report describes a March 2025 Lynx ransomware intrusion that began with a successful remote desktop sign-in. The intruder created accounts resembling existing identities, changed privileged group membership and staged archives from network shares. The original source of the credentials remains uncertain.",
+          "location": "Key Takeaways and Case Summary",
+          "modified": null,
+          "observation_date": null,
+          "published": "2025-12-17",
+          "source": "dfir-report",
+          "source_id": "dfir-report:49747",
+          "url": "https://thedfirreport.com/2025/12/17/cats-got-your-files-lynx-ransomware/"
+        }
+      ],
+      "summary": "The DFIR Report describes a March 2025 Lynx ransomware intrusion that began with a successful remote desktop sign-in. The intruder created accounts resembling existing identities, changed privileged group membership and staged archives from network shares. The original source of the credentials remains uncertain.",
+      "tags": [
+        "Ransomware",
+        "Identity",
+        "Exfiltration"
+      ]
+    },
+    "intake": "d3cdb80a19667a16e2871b8569b2dcc2913ccce8cb64e0fb93f951164c885883"
+  },
   "HF-INT-8E9C53B469FAA4": {
     "fields": {
       "actors": [
@@ -9392,6 +9546,30 @@
       "summary": "CERT-FR identifies affected Microsoft products and links to the primary vendor remediation guidance."
     },
     "intake": "b9d25d7921ae9fd941cdbf704c67b717ad65616bcae4377e5ce1923517d342f2"
+  },
+  "HF-INT-D41E04904283A6": {
+    "fields": {
+      "cves": [],
+      "evidence": [
+        {
+          "claim": "In July 2025, a counterfeit OpManager installer delivered BumbleBee and AdaptixC2. The DFIR Report describes directory database theft, SFTP transfers and Akira ransomware across two domains. Review recovery across related domains even if the first appears contained.",
+          "location": "Key Takeaways and Case Summary",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-06-29",
+          "source": "dfir-report",
+          "source_id": "dfir-report:50310",
+          "url": "https://thedfirreport.com/2026/06/29/from-bing-search-to-ransomware-bumblebee-and-adaptixc2-deliver-akira-3/"
+        }
+      ],
+      "summary": "In July 2025, a counterfeit OpManager installer delivered BumbleBee and AdaptixC2. The DFIR Report describes directory database theft, SFTP transfers and Akira ransomware across two domains. Review recovery across related domains even if the first appears contained.",
+      "tags": [
+        "Ransomware",
+        "Malware",
+        "Exfiltration"
+      ]
+    },
+    "intake": "01e44b41b38ff1d8152318f0e9c1e84dc5d0f597fd661e2c16672fb73c5a818a"
   },
   "HF-INT-D6080BEC31A689": {
     "fields": {
