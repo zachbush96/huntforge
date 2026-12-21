@@ -1,0 +1,29 @@
+{
+  "aging_review": "2027-01-17",
+  "context": "Microsoft-listed campaign destination on TCP ports 7006 and 7007.",
+  "display": "47[.]239[.]64[.]37",
+  "evidence": [
+    {
+      "claim": "Microsoft observed trojanized Q-Dir or DesktopOK deliveries linked to a bundled Python backdoor, startup artifacts, campaign connections, and identifiable native plugin workers. The same report documents software discovery from the staged interpreter.",
+      "location": "Microsoft Defender XDR detections, Advanced hunting queries, and ATT&CK mapping",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-03",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+    }
+  ],
+  "first_observed": null,
+  "id": "HF-IOC-422E4FF6F9CA99",
+  "last_observed": null,
+  "original": "47[.]239[.]64[.]37",
+  "record_id": "HF-INT-8A69CF54BBB274",
+  "release_id": "hf-20261221-a219585db5f0",
+  "reported": "2026-12-03",
+  "revision": 1,
+  "schema_version": 1,
+  "source_expires": null,
+  "type": "ipv4",
+  "value": "47.239.64.37"
+}

@@ -1,0 +1,110 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-142383"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-21",
+      "epss": "0.759210000",
+      "percentile": "0.995420000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.75921000",
+      "percentile": "0.99542000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.75921000",
+      "percentile": "0.99542000"
+    },
+    {
+      "date": "2026-12-18",
+      "epss": "0.58129000",
+      "percentile": "0.99130000"
+    },
+    {
+      "date": "2026-12-17",
+      "epss": "0.04795000",
+      "percentile": "0.92347000"
+    },
+    {
+      "date": "2026-12-16",
+      "epss": "0.02469000",
+      "percentile": "0.85287000"
+    },
+    {
+      "date": "2026-12-15",
+      "epss": "0.02469000",
+      "percentile": "0.85255000"
+    },
+    {
+      "date": "2026-12-14",
+      "epss": "0.02273000",
+      "percentile": "0.83968000"
+    },
+    {
+      "date": "2026-12-13",
+      "epss": "0.02273000",
+      "percentile": "0.83966000"
+    },
+    {
+      "date": "2026-12-12",
+      "epss": "0.02273000",
+      "percentile": "0.83960000"
+    },
+    {
+      "date": "2026-12-11",
+      "epss": "0.02273000",
+      "percentile": "0.83937000"
+    },
+    {
+      "date": "2026-12-10",
+      "epss": "0.01660000",
+      "percentile": "0.77749000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-16",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-142383",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-142383"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-16T21:44:17Z",
+  "hunts": [],
+  "id": "HF-INT-E686DF4EBF3FC2",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "FortiWeb",
+  "published": "2026-12-16",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-19E88F84A26CA9",
+    "HF-INT-5D490B5B072607"
+  ],
+  "release_id": "hf-20261221-a219585db5f0",
+  "remediation_due": "2026-12-19",
+  "retrieved": "2026-12-21T23:04:19Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "ac956aa1fcc5bf739a30f512b9394d72f251a91d84813049b1a36574d3518fb9",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-142383",
+  "status": "active",
+  "summary": "CISA added CVE-2026-142383 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-19.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Fortinet FortiWeb Path Traversal Vulnerability",
+  "updated": "2026-12-16T21:44:17Z",
+  "vendor": "Fortinet"
+}

@@ -1,0 +1,74 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-131524"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-21",
+      "epss": "0.098490000",
+      "percentile": "0.957900000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.09849000",
+      "percentile": "0.95787000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.09849000",
+      "percentile": "0.95783000"
+    },
+    {
+      "date": "2026-12-18",
+      "epss": "0.09849000",
+      "percentile": "0.95778000"
+    },
+    {
+      "date": "2026-12-17",
+      "epss": "0.09441000",
+      "percentile": "0.95638000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-16",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-131524",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-131524"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-16T21:44:17Z",
+  "hunts": [],
+  "id": "HF-INT-D40E2E0412E328",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+  "published": "2026-12-16",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-5D490B5B072607"
+  ],
+  "release_id": "hf-20261221-a219585db5f0",
+  "remediation_due": "2026-12-19",
+  "retrieved": "2026-12-21T23:04:19Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "e3a3f37dd75e21c5684fda6ee1c581f5c00695a6c45e14914f90444ba1a1f813",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-131524",
+  "status": "active",
+  "summary": "CISA added CVE-2026-131524 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-19.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability",
+  "updated": "2026-12-16T21:44:17Z",
+  "vendor": "Cisco"
+}

@@ -1,0 +1,46 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-133110",
+    "CVE-2026-135681",
+    "CVE-2026-136204"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CISA advisory ICSA-26-349-13 covers Siemens SIMATIC S7 PLCs Web Server. The web server may retain active sessions or accept unintended writes. Review session handling and cross-site request protections.",
+      "location": "Summary and affected versions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-15",
+      "source": "cisa-advisories",
+      "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-15T16:51:58Z",
+  "hunts": [],
+  "id": "HF-INT-8C92EE27DDF085",
+  "in_window": true,
+  "kind": "Advisory",
+  "published": "2026-12-15",
+  "related": [
+    "HF-INT-806431619C7968"
+  ],
+  "release_id": "hf-20261221-a219585db5f0",
+  "retrieved": "2026-12-21T23:04:19Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "e9d4d0dac500db817bbc69036265044154c957f80f5f8aa8c2726758b25ab76a",
+  "source": "cisa-advisories",
+  "source_id": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-13",
+  "status": "active",
+  "summary": "CISA advisory ICSA-26-349-13 covers Siemens SIMATIC S7 PLCs Web Server. The web server may retain active sessions or accept unintended writes. Review session handling and cross-site request protections.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Siemens SIMATIC S7 PLCs Web Server",
+  "updated": "2026-12-15T23:02:52Z"
+}

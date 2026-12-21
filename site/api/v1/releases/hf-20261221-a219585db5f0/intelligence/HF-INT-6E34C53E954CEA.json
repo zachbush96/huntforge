@@ -1,0 +1,53 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft reported Linux intrusion activity in which PHP worker processes and other application services launched shells. The report identifies an instance of CyberStrikeAI in one investigation and leaves framework attribution open for the other cases.",
+      "location": "Microsoft Defender for Endpoint, Table 3, Initial access and execution row",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-01",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-03T02:23:33Z",
+  "hunts": [
+    "HF-2026-0046"
+  ],
+  "id": "HF-INT-6E34C53E954CEA",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-12-01",
+  "related": [],
+  "release_id": "hf-20261221-a219585db5f0",
+  "retrieved": "2026-12-21T23:04:19Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "e3af04dca6749ac0441e2c53f9c4f1d46bfad88655b49de8f4ac8751850ad054",
+  "software": [
+    "PHP-FPM",
+    "PHP-CGI"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+  "status": "active",
+  "summary": "Microsoft reported Linux intrusion activity in which PHP worker processes and other application services launched shells. The report identifies an instance of CyberStrikeAI in one investigation and leaves framework attribution open for the other cases.",
+  "tags": [
+    "APT Activity",
+    "Agentic AI",
+    "Execution",
+    "Linux"
+  ],
+  "techniques": [
+    "T1059.004"
+  ],
+  "title": "Threat actors use AI-assisted framework to target Linux systems",
+  "updated": "2026-12-15T15:34:02Z"
+}
