@@ -1,0 +1,61 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-105519",
+    "CVE-2026-142748"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft describes a defensive program for AI-assisted intrusions, including patching and recovery guidance for ASP.NET and IIS. The companion article carries the detailed endpoint hunting evidence.",
+      "location": "What is happening, Protect against ASP.NET and IIS vulnerabilities, and What to do if compromised",
+      "modified": "2026-12-12",
+      "observation_date": null,
+      "published": "2026-12-12",
+      "publisher_timestamp": "2026-12-12T03:20:24+00:00",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-12T06:33:58Z",
+  "hunts": [],
+  "id": "HF-INT-A8F80B84465A8B",
+  "in_window": true,
+  "kind": "Research",
+  "published": "2026-12-12",
+  "related": [
+    "HF-INT-0578992C795C5F",
+    "HF-INT-0B8D3EA54FAD42",
+    "HF-INT-1FD98B9AABCDBD",
+    "HF-INT-22A0EDBA8C171A",
+    "HF-INT-2DB0CC67E94953",
+    "HF-INT-3B6665ED1C8B86",
+    "HF-INT-5005DE0F214FC7",
+    "HF-INT-5251B6FFE522B0",
+    "HF-INT-533FE8A204EEE2",
+    "HF-INT-57C31569369402",
+    "HF-INT-601AFEF2470B21",
+    "HF-INT-8A143CD0A72C20",
+    "HF-INT-BD6002C81E5A70",
+    "HF-INT-C7DA010EAD1F8A",
+    "HF-INT-DC2B27CA8FADED"
+  ],
+  "release_id": "hf-20261222-8ba45634904d",
+  "retrieved": "2026-12-22T23:01:04Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "716a14deb248b1cc64e43b384eebee07a0c5f25ff1f2fd37bfd4492cdbefda26",
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+  "status": "active",
+  "summary": "Microsoft describes a defensive program for AI-assisted intrusions, including patching and recovery guidance for ASP.NET and IIS. The companion article carries the detailed endpoint hunting evidence.",
+  "tags": [
+    "Agentic AI",
+    "APT Activity"
+  ],
+  "title": "Beyond patching: Protecting your business against AI-enabled attacks like ARTEX",
+  "updated": "2026-12-15T15:34:02Z"
+}
