@@ -5260,6 +5260,27 @@
     },
     "intake": "4f00c3fda191de8df1df5586a5e22941a3f28eb79b41228bc0d2a6caf3aad09f"
   },
+  "HF-INT-5EECEFAAB4807D": {
+    "fields": {
+      "cves": [
+        "CVE-2026-140097"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports a remote code execution vulnerability in Vite and Vite-plus and cites inclusion in the CISA Known Exploited Vulnerabilities catalog. Check the installed branch against the vendor fix.",
+          "location": "CERTFR-2026-AVI-1749, affected systems and exploitation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-22",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1749",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1749/"
+        }
+      ],
+      "summary": "CERT-FR reports a remote code execution vulnerability in Vite and Vite-plus and cites inclusion in the CISA Known Exploited Vulnerabilities catalog. Check the installed branch against the vendor fix."
+    },
+    "intake": "eef16c59f541a237d3b6925c5e535d2320f4ca9bd4f28d6f8af94e591d3d9209"
+  },
   "HF-INT-5FE26E5E9285C8": {
     "fields": {
       "cves": [
@@ -5779,6 +5800,27 @@
       "summary": "CERT-FR identifies affected versions and points to the relevant vendor updates or mitigation guidance."
     },
     "intake": "077c4f4a79002d3392307f0344bd7681b893aee2eef25f87f364c4f236a93401"
+  },
+  "HF-INT-6D5ECFA919915D": {
+    "fields": {
+      "cves": [
+        "CVE-2026-138442"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA lists exploitation of unsafe reflection in ServiceNow AI Platform. An unauthenticated remote attacker could bypass the sandbox and execute arbitrary code. The federal remediation deadline is December 25, 2026.",
+          "location": "KEV 2026.12.22, CVE-2026-138442, shortDescription and dueDate",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-22",
+          "source": "cisa-kev",
+          "source_id": "CVE-2026-138442",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442"
+        }
+      ],
+      "summary": "CISA lists exploitation of unsafe reflection in ServiceNow AI Platform. An unauthenticated remote attacker could bypass the sandbox and execute arbitrary code. The federal remediation deadline is December 25, 2026."
+    },
+    "intake": "0962e87c350cf0c0b3864f7a7047e7019aa187c7541b34d34e2f1af7ddbf96f9"
   },
   "HF-INT-6D64B457E445C8": {
     "fields": {
@@ -8580,6 +8622,28 @@
     },
     "intake": "31953b43e247aa45e2e3a9814aa9c7613b803c3a15191270c4eaa2f1dd1de4a5"
   },
+  "HF-INT-A05AA314A34508": {
+    "fields": {
+      "cves": [
+        "CVE-2026-138442",
+        "CVE-2026-145459"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA added ServiceNow AI Platform CVE-2026-138442 and Apple MobileBackup CVE-2026-145459 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation. Prioritize remediation on affected systems.",
+          "location": "December 22, 2026 announcement, opening and CVE list",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-22",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA added ServiceNow AI Platform CVE-2026-138442 and Apple MobileBackup CVE-2026-145459 to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation. Prioritize remediation on affected systems."
+    },
+    "intake": "b9b6637a45a2ed5ea3788580a990562d4db0d0bb07d42f5455f6282c4935c82f"
+  },
   "HF-INT-A3776969EA757F": {
     "fields": {
       "cves": [
@@ -9588,6 +9652,27 @@
       ]
     },
     "intake": "01e44b41b38ff1d8152318f0e9c1e84dc5d0f597fd661e2c16672fb73c5a818a"
+  },
+  "HF-INT-D4C43EAF45411F": {
+    "fields": {
+      "cves": [
+        "CVE-2026-145459"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA lists exploitation of a MobileBackup SQL injection vulnerability in iOS and iPadOS. Processing an untrusted SQLite database during backup could lead to code execution. The federal remediation deadline is December 25, 2026.",
+          "location": "KEV 2026.12.22, CVE-2026-145459, shortDescription and dueDate",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-22",
+          "source": "cisa-kev",
+          "source_id": "CVE-2026-145459",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459"
+        }
+      ],
+      "summary": "CISA lists exploitation of a MobileBackup SQL injection vulnerability in iOS and iPadOS. Processing an untrusted SQLite database during backup could lead to code execution. The federal remediation deadline is December 25, 2026."
+    },
+    "intake": "7298b18fa190a813366a487dfa49bc1ae22c5ae2da4eb683807243d535a73a5e"
   },
   "HF-INT-D6080BEC31A689": {
     "fields": {
@@ -11660,6 +11745,49 @@
     },
     "intake": "7129ee3591aac795dfd2572b10c88203e77d50c67865d3e37aa3e0891938311e"
   },
+  "HF-INT-F3D35A6777D2D9": {
+    "fields": {
+      "cves": [
+        "CVE-2026-114015",
+        "CVE-2026-145459"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR lists two vulnerabilities in iOS and iPadOS before 27.3.1 with potential code execution and loss of confidentiality. Check the device OS version and apply the Apple update.",
+          "location": "CERTFR-2026-AVI-1748, risks, affected systems and identifiers",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-22",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1748",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1748/"
+        }
+      ],
+      "summary": "CERT-FR lists two vulnerabilities in iOS and iPadOS before 27.3.1 with potential code execution and loss of confidentiality. Check the device OS version and apply the Apple update."
+    },
+    "intake": "b9c0daeccea93e05d391c3957cf151a32d98d5a90653243e94824193078e2eba"
+  },
+  "HF-INT-F41007BD850415": {
+    "fields": {
+      "cves": [
+        "CVE-2026-149358"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports a security bypass in CAREL boss, boss micro and boss one before Service Pack 1.15.0 and boss mini before Service Pack 1.15.0 hotfix 20260501. It cites Italian CSIRT reporting of exploitation since November 2026 and recommends keeping administration interfaces off the public internet.",
+          "location": "CERTFR-2026-AVI-1750, affected systems and exploitation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-22",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1750",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1750/"
+        }
+      ],
+      "summary": "CERT-FR reports a security bypass in CAREL boss, boss micro and boss one before Service Pack 1.15.0 and boss mini before Service Pack 1.15.0 hotfix 20260501. It cites Italian CSIRT reporting of exploitation since November 2026 and recommends keeping administration interfaces off the public internet."
+    },
+    "intake": "5606ff4de68c744087a277adbc5d98747f205e2b2db2da1566918320cb718981"
+  },
   "HF-INT-F41EB3E4D87E08": {
     "fields": {
       "cves": [
@@ -11796,6 +11924,27 @@
       "title": "Historical KEV entry — Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability"
     },
     "intake": "7f3dd1457daeccafea615430ff23ec93d46b78907b489f18ffe1c5bf4286186a"
+  },
+  "HF-INT-F9331271E3F75B": {
+    "fields": {
+      "cves": [
+        "CVE-2026-133146"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports a security policy bypass affecting PingAM branches 7.0.x through 7.5.x, 8.0.x and 8.1.x. Check the fixed version for the installed branch.",
+          "location": "CERTFR-2026-AVI-1747, affected systems and summary",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-22",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1747",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1747/"
+        }
+      ],
+      "summary": "CERT-FR reports a security policy bypass affecting PingAM branches 7.0.x through 7.5.x, 8.0.x and 8.1.x. Check the fixed version for the installed branch."
+    },
+    "intake": "a40e0686828c27347112d84b06bc314e05a7453a3ebe59658c71053d073e5a80"
   },
   "HF-INT-FB827CE94B15F1": {
     "fields": {
