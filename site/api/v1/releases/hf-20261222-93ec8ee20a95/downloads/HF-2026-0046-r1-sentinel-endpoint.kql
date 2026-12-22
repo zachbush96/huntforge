@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where TimeGenerated > ago(7d)
+| where FileName in~ ("sh", "bash", "dash", "zsh", "ksh", "ash")
+| where tolower(InitiatingProcessFileName) matches regex @"^php-(?:fpm|cgi)(?:[0-9]+(?:[.][0-9]+)*)?$"
+| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath
+| order by TimeGenerated desc
