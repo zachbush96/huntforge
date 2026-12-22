@@ -1,0 +1,110 @@
+{
+  "confidence": "Publisher-observed campaign behavior. Correlate matches before escalation.",
+  "considerations": [
+    "Requires endpoint events for task creation or update with the task name in AdditionalFields.",
+    "Confirm the exact task name and configured action. Matching text can occur in test events or task metadata.",
+    "Compare the creating process and account with change records, and look for execution in process telemetry."
+  ],
+  "description": "Find the reported task name in Windows task registration or update telemetry.",
+  "evidence": [
+    {
+      "claim": "Microsoft observed trojanized Q-Dir or DesktopOK deliveries linked to a bundled Python backdoor, startup artifacts, campaign connections, and identifiable native plugin workers. The same report documents software discovery from the staged interpreter.",
+      "location": "Microsoft Defender XDR detections, Advanced hunting queries, and ATT&CK mapping",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-03",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
+    }
+  ],
+  "expected_output": "One row per matching task change. Inspect the task action to determine relevance.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "An event bearing the documented task name can support triage for campaign-related scheduled execution.",
+  "id": "HF-2026-0049",
+  "indicator_ids": [
+    "HF-IOC-65A845F32B8FC1",
+    "HF-IOC-AE3E6436577925",
+    "HF-IOC-4A3FE227F288B6",
+    "HF-IOC-422E4FF6F9CA99",
+    "HF-IOC-83D014492A8823"
+  ],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceEvents",
+  "profiles": [
+    "sentinel-endpoint"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261222-2527b8e672b9",
+  "research": "softwareok-observed-endpoint-and-network",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "f57a46fef500eafe17f5b8de87a89a7c0d1ccad8c37846f91e38791957466452",
+  "source_ids": [
+    "HF-INT-8A69CF54BBB274"
+  ],
+  "source_published": "2026-12-03",
+  "status": "partially_validated",
+  "tactic": "Persistence",
+  "tags": [
+    "Execution",
+    "Malware",
+    "Persistence",
+    "Supply Chain"
+  ],
+  "technique": "T1053.005",
+  "title": "SoftwareOK Campaign Scheduled Task Registration",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceEvents\n| where TimeGenerated > ago(1d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceEvents\n| where TimeGenerated > ago(1d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceEvents\n| where TimeGenerated > ago(14d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceEvents\n| where TimeGenerated > ago(14d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceEvents\n| where TimeGenerated > ago(3d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceEvents\n| where TimeGenerated > ago(3d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceEvents\n| where TimeGenerated > ago(30d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceEvents\n| where TimeGenerated > ago(30d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceEvents\n| where TimeGenerated > ago(7d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceEvents\n| where TimeGenerated > ago(7d)\n| where ActionType in (\"ScheduledTaskCreated\", \"ScheduledTaskUpdated\")\n| where AdditionalFields contains \"MicrosoftEdge_dcntel\"\n| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

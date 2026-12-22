@@ -1,0 +1,102 @@
+{
+  "confidence": "Microsoft confirmed the updater-related file placement in its case analysis. Correlate a matching event with package provenance and endpoint activity.",
+  "considerations": [
+    "Requires Windows endpoint file creation or modification telemetry with the initiating image and destination path.",
+    "Approved installer actions or an authorized investigation may produce a match. Verify the updater signature, inventory and change records.",
+    "Pivot on the same device and time to Startup execution, package installation history and endpoint detections."
+  ],
+  "description": "Check for script file creation or modification in a Windows Startup folder by the publisher-identified updater.",
+  "evidence": [
+    {
+      "claim": "Microsoft documented a software distribution compromise in which the DEUTZ updater wrote script artifacts into Windows Startup. It also observed the Startup launcher running PowerShell. These behaviors support separate file and process triage on affected endpoints.",
+      "location": "Initial access: Payloads written by a trusted updater, Persistence and execution through the Startup folder, and Advanced hunting queries",
+      "modified": "2026-12-14",
+      "observation_date": null,
+      "published": "2026-12-14",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    }
+  ],
+  "expected_output": "One row per matching file event with device, timestamp, action, name, path and initiating image.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "A DEUTZ updater writing a script into Windows Startup can corroborate the persistence behavior Microsoft reported.",
+  "id": "HF-2026-0060",
+  "indicator_ids": [],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceFileEvents",
+  "profiles": [
+    "sentinel-endpoint"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261222-2527b8e672b9",
+  "research": "deutz-updater-startup-observables-dec2026",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "e04a7fc42b4f4cda8c7f4daf49922532c095debcced7fcf72dca255ccb01ba63",
+  "source_ids": [
+    "HF-INT-DBE3E58AB6846B"
+  ],
+  "source_published": "2026-12-14",
+  "status": "partially_validated",
+  "tactic": "Persistence",
+  "tags": [
+    "Supply Chain",
+    "Persistence"
+  ],
+  "technique": "T1547.001",
+  "title": "DEUTZ Updater Writes a Script to Windows Startup",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where InitiatingProcessFileName =~ \"DeutzUpdateTool.exe\"\n| where ActionType in~ (\"FileCreated\", \"FileModified\")\n| where FolderPath endswith @\"\\Start Menu\\Programs\\Startup\" or FolderPath contains @\"\\Start Menu\\Programs\\Startup\\\"\n| where FileName endswith \".vbs\" or FileName endswith \".ps1\"\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceFileEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
