@@ -914,5 +914,154 @@
     ],
     "title": "Defending against a critical JSON.parse vulnerability in Node.js",
     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/"
+  },
+  {
+    "actors": [
+      "Storm-3429"
+    ],
+    "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+    "date": "2026-12-22",
+    "indicators": [
+      [
+        "ipv4",
+        "43[.]162[.]217[.]241",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]162[.]133[.]89",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "119[.]28[.]10[.]96",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "101[.]32[.]76[.]2",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]132[.]115[.]221",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]132[.]131[.]52",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]162[.]132[.]81",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "101[.]32[.]72[.]225",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]132[.]193[.]105",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]154[.]207[.]124",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "129[.]226[.]120[.]225",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]135[.]41[.]35",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]135[.]19[.]148",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]129[.]162[.]44",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]135[.]87[.]132",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]135[.]15[.]21",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]132[.]198[.]185",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]132[.]192[.]10",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "101[.]32[.]202[.]214",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "124[.]156[.]107[.]54",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "43[.]159[.]193[.]195",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "150[.]109[.]104[.]46",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ],
+      [
+        "ipv4",
+        "101[.]32[.]207[.]229",
+        "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history."
+      ]
+    ],
+    "key": "storm-3429-identity-december",
+    "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+    "software": [
+      "Ivanti ITSM",
+      "Microsoft Graph"
+    ],
+    "source": "microsoft",
+    "tags": [
+      "Identity",
+      "Cloud"
+    ],
+    "techniques": [
+      "T1199",
+      "T1078.004",
+      "T1098.001",
+      "T1552.008",
+      "T1555.006",
+      "T1087.004",
+      "T1069.003",
+      "T1580",
+      "T1114.002",
+      "T1119"
+    ],
+    "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
   }
 ]

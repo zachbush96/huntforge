@@ -2056,5 +2056,151 @@
     "tactic": "Execution",
     "technique": "T1059.004",
     "title": "Defender Alerts for Unusual Node.js Service Activity"
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated AADServicePrincipalSignInLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Expired secrets, shared egress and broken deployments can affect many applications.",
+      "Check rotation records, source ownership and nearby successful sign-ins before escalation."
+    ],
+    "description": "Group four error codes documented by Microsoft by address and hour. The threshold is three distinct application IDs. This profile cannot explicitly filter managed identities.",
+    "expected_output": "One row per hour and address with counts, error codes and up to 20 app IDs.",
+    "hypothesis": "Repeated app authentication errors across multiple applications may identify unexpected use of an integration.",
+    "id": "HF-2026-0071",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-entra"
+    ],
+    "query": {
+      "statements": [
+        "| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)",
+        "| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin({time}, 1h)",
+        "| where array_length(Apps) >= 3",
+        "| order by Failures desc"
+      ],
+      "table": "AADServicePrincipalSignInLogs"
+    },
+    "research": "storm-3429-identity-december",
+    "tactic": "Initial Access",
+    "technique": "T1078.004",
+    "title": "Service Principal Failures Across Applications"
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated AADServicePrincipalSignInLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Cloud infrastructure may be shared or reassigned.",
+      "Confirm IP history with the application owner and inspect resource access and consent changes."
+    ],
+    "description": "Match only the 23 addresses Microsoft directly observed in the IOC table and included in the sign-in query.",
+    "expected_output": "One row per app, principal and address with first and last sign-in, count and resource names.",
+    "hypothesis": "Unexpected successful app authentication from a reported address can identify integrations needing review.",
+    "id": "HF-2026-0072",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-entra"
+    ],
+    "query": {
+      "statements": [
+        "| where ResultType == \"0\" and IPAddress in ({ipv4})",
+        "| summarize FirstSeen=min({time}), LastSeen=max({time}), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress",
+        "| order by LastSeen desc"
+      ],
+      "table": "AADServicePrincipalSignInLogs"
+    },
+    "research": "storm-3429-identity-december",
+    "tactic": "Initial Access",
+    "technique": "T1078.004",
+    "title": "Service Principal Successes From Storm-3429 Reported Addresses"
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated SecurityAlert in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Other incidents and misconfigured applications can trigger the same alerts.",
+      "Open the incident and check app owners, sign-in results and subsequent cloud activity."
+    ],
+    "description": "Review the two alert titles in the Defender XDR detections table.",
+    "expected_output": "One row per matching alert with entity, time, severity and alert ID.",
+    "hypothesis": "Defender alerts may identify app authentication anomalies even when raw sign-in records are unavailable.",
+    "id": "HF-2026-0073",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-alerts"
+    ],
+    "query": {
+      "statements": [
+        "| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")",
+        "| project {time}, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId",
+        "| order by {time} desc"
+      ],
+      "table": "SecurityAlert"
+    },
+    "research": "storm-3429-identity-december",
+    "tactic": "Initial Access",
+    "technique": "T1078.004",
+    "title": "Defender Alerts for Unusual Service Principal Sign-ins"
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated MicrosoftGraphActivityLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Inventory products and approved directory synchronization generate broad reads.",
+      "Compare the application registration and normal permissions with prior intervals and follow up on unusual mailbox activity."
+    ],
+    "description": "Compare resource categories per principal and source over 30 minutes. Retain mixed management activity at two categories and other activity at three. Report successes separately.",
+    "expected_output": "One row per interval, application, principal and source with category set, calls and successes.",
+    "hypothesis": "An application reaching several directory resource types in one interval may warrant review even at low request volume.",
+    "id": "HF-2026-0074",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-azure"
+    ],
+    "query": {
+      "statements": [
+        "| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)",
+        "| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))",
+        "| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")",
+        "| where isnotempty(Area)",
+        "| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin({time},30m)",
+        "| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)",
+        "| order by Calls desc"
+      ],
+      "table": "MicrosoftGraphActivityLogs"
+    },
+    "research": "storm-3429-identity-december",
+    "tactic": "Discovery",
+    "technique": "T1087.004",
+    "title": "Graph Activity Across Directory Resource Categories"
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated MicrosoftGraphActivityLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Approved mailbox connectors can use shared cloud infrastructure.",
+      "Check app permissions, sign-in history and mailbox audit logs. Response sizes do not establish data loss."
+    ],
+    "description": "Summarize successful Graph mail requests without displaying mailbox identifiers or message contents.",
+    "expected_output": "One row per app, principal and address with count, response bytes and time range.",
+    "hypothesis": "Successful mailbox reads associated with a reported source may indicate unexpected integration access.",
+    "id": "HF-2026-0075",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-azure"
+    ],
+    "query": {
+      "statements": [
+        "| where IPAddress in ({ipv4}) and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)",
+        "| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")",
+        "| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min({time}), LastSeen=max({time}) by AppId, ServicePrincipalId, IPAddress",
+        "| order by Calls desc"
+      ],
+      "table": "MicrosoftGraphActivityLogs"
+    },
+    "research": "storm-3429-identity-december",
+    "tactic": "Collection",
+    "technique": "T1114.002",
+    "title": "Graph Mail Activity From Storm-3429 Reported Addresses"
   }
 ]
