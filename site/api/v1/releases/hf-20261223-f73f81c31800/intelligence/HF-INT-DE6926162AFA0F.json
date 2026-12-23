@@ -1,0 +1,74 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-146868"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-23",
+      "epss": "0.024510000",
+      "percentile": "0.853160000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.02451000",
+      "percentile": "0.85276000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.02095000",
+      "percentile": "0.82689000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.02095000",
+      "percentile": "0.82679000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.02095000",
+      "percentile": "0.82670000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA reports exploitation of CVE-2026-146868. The MiCollab Client Service in MiCollab and MiVoice Business Solution Virtual Instance can accept a dangerous file from an authenticated remote user. Federal remediation due 2026-12-21.",
+      "location": "KEV 2026.12.18, CVE-2026-146868, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-146868",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146868"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-19T02:16:12Z",
+  "hunts": [],
+  "id": "HF-INT-DE6926162AFA0F",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "MiCollab and MiVoice",
+  "published": "2026-12-18",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-74D895AC5F3515"
+  ],
+  "release_id": "hf-20261223-f73f81c31800",
+  "remediation_due": "2026-12-21",
+  "retrieved": "2026-12-23T23:02:01Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "a91f3e08e36ee59f880231941d21e448e1d4dde3c979c85a60487ff272e6cb2a",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-146868",
+  "status": "active",
+  "summary": "CISA reports exploitation of CVE-2026-146868. The MiCollab Client Service in MiCollab and MiVoice Business Solution Virtual Instance can accept a dangerous file from an authenticated remote user. Federal remediation due 2026-12-21.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+  "updated": "2026-12-19T13:06:03Z",
+  "vendor": "Mitel"
+}
