@@ -2202,5 +2202,65 @@
     "tactic": "Collection",
     "technique": "T1114.002",
     "title": "Graph Mail Activity From Storm-3429 Reported Addresses"
+  },
+  {
+    "confidence": "Microsoft reports the underlying behavior in December 2026. This triage heuristic cannot identify an actor or confirm data loss.",
+    "considerations": [
+      "Requires AZKVAuditLogs in Sentinel. Missing audit routes, redaction and incomplete records limit coverage.",
+      "Approved inventory services may share cloud egress or inherit a reassigned address.",
+      "Review the caller identity and authorization decisions in the original audit event and compare with expected vault maintenance."
+    ],
+    "description": "Review Azure Key Vault list operations for secrets, certificates and keys from the Microsoft-observed addresses. Keep results separated by outcome.",
+    "expected_output": "One row per source, vault, operation and outcome with count and time range.",
+    "hypothesis": "A single list request from a campaign-associated address may merit review even when access failed.",
+    "id": "HF-2026-0076",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-azure"
+    ],
+    "query": {
+      "statements": [
+        "| where CallerIpAddress in ({ipv4})",
+        "| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")",
+        "| summarize Requests=count(), FirstSeen=min({time}), LastSeen=max({time}) by CallerIpAddress, _ResourceId, OperationName, ResultType",
+        "| order by LastSeen desc"
+      ],
+      "table": "AZKVAuditLogs"
+    },
+    "research": "storm-3429-identity-december",
+    "tactic": "Credential Access",
+    "technique": "T1555.006",
+    "title": "Key Vault List Activity From Reported Cloud Addresses"
+  },
+  {
+    "confidence": "Microsoft reports the underlying behavior in December 2026. This triage heuristic cannot identify an actor or confirm data loss.",
+    "considerations": [
+      "Requires MicrosoftGraphActivityLogs in Sentinel. Missing audit routes, redaction and incomplete records limit coverage.",
+      "Approved archiving, compliance tools and search services may routinely exceed this threshold.",
+      "Verify the integration purpose and consent history. Compare the pattern with mailbox audit records before drawing conclusions."
+    ],
+    "description": "Group Graph mail searches in half-hour windows. Three requests is a local triage threshold. Do not expose terms, message contents or mailbox paths in results.",
+    "expected_output": "One row per application, principal, address and window with search requests and HTTP successes.",
+    "hypothesis": "Repeated mail search requests by one application may indicate unusual automated collection.",
+    "id": "HF-2026-0077",
+    "lookback": 14,
+    "profiles": [
+      "sentinel-azure"
+    ],
+    "query": {
+      "statements": [
+        "| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)",
+        "| where tostring(parse_url(RequestUri).Path) has \"messages\"",
+        "| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"",
+        "| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin({time}, 30m)",
+        "| where Searches >= 3",
+        "| order by Searches desc"
+      ],
+      "table": "MicrosoftGraphActivityLogs"
+    },
+    "research": "storm-3429-identity-december",
+    "tactic": "Collection",
+    "technique": "T1119",
+    "title": "Recurring Graph Mail Search Activity by Application"
   }
 ]
