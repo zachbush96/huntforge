@@ -1,0 +1,74 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-138442"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-22",
+      "epss": "0.015820000",
+      "percentile": "0.769300000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.01582000",
+      "percentile": "0.76908000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.01582000",
+      "percentile": "0.76896000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.01582000",
+      "percentile": "0.76885000"
+    },
+    {
+      "date": "2026-12-18",
+      "epss": "0.00624000",
+      "percentile": "0.51591000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA lists exploitation of unsafe reflection in ServiceNow AI Platform. An unauthenticated remote attacker could bypass the sandbox and execute arbitrary code. The federal remediation deadline is December 25, 2026.",
+      "location": "KEV 2026.12.22, CVE-2026-138442, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-138442",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-22T19:56:29Z",
+  "hunts": [],
+  "id": "HF-INT-6D5ECFA919915D",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "ServiceNow AI Platform",
+  "published": "2026-12-22",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-A05AA314A34508"
+  ],
+  "release_id": "hf-20261222-951ef7244f32",
+  "remediation_due": "2026-12-25",
+  "retrieved": "2026-12-23T03:22:30Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "16fcdfef171f1b44384678d0913f8b84ae5c52cce414b0b668d1b283a9f670e6",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-138442",
+  "status": "active",
+  "summary": "CISA lists exploitation of unsafe reflection in ServiceNow AI Platform. An unauthenticated remote attacker could bypass the sandbox and execute arbitrary code. The federal remediation deadline is December 25, 2026.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+  "updated": "2026-12-22T23:01:04Z",
+  "vendor": "ServiceNow"
+}
