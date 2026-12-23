@@ -1998,5 +1998,63 @@
     "tactic": "Initial Access",
     "technique": "T1195.002",
     "title": "DEUTZ Campaign Script Versions Across Endpoints"
+  },
+  {
+    "confidence": "Microsoft identifies these antivirus signatures as protection coverage. A detection may represent blocked activity and does not establish compromise.",
+    "considerations": [
+      "Requires Microsoft Defender alerts in Sentinel SecurityAlert with signature names in AlertName. Generic titles or missing connectors can hide detections.",
+      "Authorized validation and quarantined files may trigger alerts without affecting a running application.",
+      "Review the incident and prevention status, confirm the runtime version and check service health and request logs."
+    ],
+    "description": "Find Microsoft Defender alert titles containing the two antivirus signature identifiers documented in the Microsoft Defender XDR detections table. The ATT&CK mapping reflects a potential exposure path.",
+    "expected_output": "One row per matching alert with event time, severity, affected entity, product and alert ID.",
+    "hypothesis": "An existing Defender alert naming the reported signature may identify an application host requiring a patch and protection review.",
+    "id": "HF-2026-0069",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-alerts"
+    ],
+    "query": {
+      "statements": [
+        "| where ProductName contains \"Defender\"",
+        "| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"",
+        "| project {time}, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId",
+        "| order by {time} desc"
+      ],
+      "table": "SecurityAlert"
+    },
+    "research": "node-json-december-2026",
+    "tactic": "Initial Access",
+    "technique": "T1190",
+    "title": "Defender Antivirus Alerts for Node.js CVE-2026-143945"
+  },
+  {
+    "confidence": "Microsoft lists potential follow-on alerts. These names are not specific to a vulnerability or actor.",
+    "considerations": [
+      "Requires Defender alerts in Sentinel SecurityAlert with vendor detection titles. Generic or localized names may be missed.",
+      "Deployment jobs and authorized testing can cause similar alerts. Other security issues can trigger the same detections.",
+      "Open the incident, verify process lineage and check deployment activity, service identity and network history for that device."
+    ],
+    "description": "Review Node.js service alerts and Linux antivirus detection names listed in the Microsoft Defender XDR detections table. Correlate with application changes independently of vulnerability status.",
+    "expected_output": "One row per matching alert with event time, severity, affected entity, product and alert ID.",
+    "hypothesis": "A Defender service alert may indicate an unexpected shell associated with an application and warrant investigation.",
+    "id": "HF-2026-0070",
+    "lookback": 7,
+    "profiles": [
+      "sentinel-alerts"
+    ],
+    "query": {
+      "statements": [
+        "| where ProductName contains \"Defender\"",
+        "| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"",
+        "| project {time}, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId",
+        "| order by {time} desc"
+      ],
+      "table": "SecurityAlert"
+    },
+    "research": "node-json-december-2026",
+    "tactic": "Execution",
+    "technique": "T1059.004",
+    "title": "Defender Alerts for Unusual Node.js Service Activity"
   }
 ]
