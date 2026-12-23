@@ -1,0 +1,6 @@
+SecurityAlert
+| where TimeGenerated > ago(7d)
+| where ProductName contains "Defender"
+| where AlertName contains "Linux/NodeRevShell." or AlertName contains "Linux/SuspNodeActivity." or AlertName =~ "Suspicious remote command execution via Node Web application"
+| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId
+| order by TimeGenerated desc

@@ -1,0 +1,104 @@
+{
+  "confidence": "Behavioral triage. A file event cannot establish attribution, execution or CyberStrikeAI use.",
+  "considerations": [
+    "Package installation and legitimate scheduling changes can produce these events.",
+    "Check the writer, job owner and schedule against change records. Compare subsequent process starts with the schedule.",
+    "Confirm Linux file event coverage. The monitored paths are detection choices and may differ across deployments."
+  ],
+  "description": "Review Linux server file changes in Sentinel. Check the writer, job owner and schedule against change records. Compare subsequent process starts with the schedule.",
+  "evidence": [
+    {
+      "claim": "Microsoft investigated an ISP intrusion involving Linux servers that contacted infrastructure hosting CyberStrikeAI. The report describes PHP and JSP web shells, changes to SSH keys and cron, permission checks and SSH movement. Microsoft could not determine which actions used the framework or how much automation was involved.",
+      "location": "CyberStrikeAI in the wild, MITRE ATT&CK mappings labeled Linked activity in ISP intrusion, and Mitigation and protection guidance",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-21",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+    }
+  ],
+  "expected_output": "One matching file event per row, with time, host, action, name, directory and initiating process.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-21T23:04:19Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "Unexpected changes to recurring Linux jobs may explain a process reappearing after cleanup.",
+  "id": "HF-2026-0065",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceFileEvents",
+  "profiles": [
+    "sentinel-endpoint"
+  ],
+  "published": "2026-12-21T23:04:19Z",
+  "release_id": "hf-20261223-cb36d3510198",
+  "research": "isp-linux-server-activity-dec2026",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "3f243e8a0f91ab8ae9c2aa1139f773d26c8089b87d4574cc09d8809bbeadc3b3",
+  "source_ids": [
+    "HF-INT-73D0C4448500B8"
+  ],
+  "source_published": "2026-12-21",
+  "status": "partially_validated",
+  "tactic": "Persistence",
+  "tags": [
+    "Agentic AI",
+    "Linux",
+    "Identity",
+    "Persistence"
+  ],
+  "technique": "T1053.003",
+  "title": "Linux Cron Configuration File Changes",
+  "updated": "2026-12-21T23:04:19Z",
+  "validation": {
+    "date": "2026-12-21T23:04:19Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\" or FolderPath startswith \"/var/spool/cron\" or (FolderPath == \"/etc\" and FileName == \"crontab\")\n| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceFileEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
