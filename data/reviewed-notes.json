@@ -3872,6 +3872,48 @@
     },
     "intake": "a40cd9c8efb1b2da4ec729981a79692dec14b5fe98c9cc0eee77d0f2fb2f5b86"
   },
+  "HF-INT-35A2D1B5F324B4": {
+    "fields": {
+      "cves": [
+        "CVE-2026-144980"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA lists exploitation of an information disclosure vulnerability in the Movable Type Data API. An unauthenticated user could obtain sensitive information from list operations. The federal remediation deadline is December 26, 2026.",
+          "location": "KEV 2026.12.23, CVE-2026-144980, shortDescription and dueDate",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-23",
+          "source": "cisa-kev",
+          "source_id": "CVE-2026-144980",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-144980"
+        }
+      ],
+      "summary": "CISA lists exploitation of an information disclosure vulnerability in the Movable Type Data API. An unauthenticated user could obtain sensitive information from list operations. The federal remediation deadline is December 26, 2026."
+    },
+    "intake": "83d03c1ed3790a72493857a403ee258b779e496983d424511efa6d3a186947e2"
+  },
+  "HF-INT-3676934F9BFFF2": {
+    "fields": {
+      "cves": [
+        "CVE-2026-156442"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA lists exploitation of a Quantum CatDV Server SQL injection vulnerability. A highly privileged authenticated user could affect data confidentiality and integrity over the network. The federal remediation deadline is December 26, 2026.",
+          "location": "KEV 2026.12.23, CVE-2026-156442, shortDescription and dueDate",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-23",
+          "source": "cisa-kev",
+          "source_id": "CVE-2026-156442",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442"
+        }
+      ],
+      "summary": "CISA lists exploitation of a Quantum CatDV Server SQL injection vulnerability. A highly privileged authenticated user could affect data confidentiality and integrity over the network. The federal remediation deadline is December 26, 2026."
+    },
+    "intake": "6357b4f40699cdf319ee70385537c0d2b5e37e331c3663ae9d79b232300b1fd1"
+  },
   "HF-INT-372F44F5490D1F": {
     "fields": {
       "cves": [
@@ -4454,6 +4496,27 @@
       "summary": "CISA identifies affected product versions and recommends vendor mitigation and industrial control system defensive practices."
     },
     "intake": "583579879db0c923fe8f9292bcaf3bed80640e75718be68c46f7bb26012f60a5"
+  },
+  "HF-INT-4755C32BEA90C2": {
+    "fields": {
+      "cves": [
+        "CVE-2026-156441"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA lists exploitation of a missing authentication check in Quantum CatDV Server. Unauthorized account creation could grant administrative access. Review new accounts and privilege assignments. The federal remediation deadline is December 26, 2026.",
+          "location": "KEV 2026.12.23, CVE-2026-156441, shortDescription and dueDate",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-23",
+          "source": "cisa-kev",
+          "source_id": "CVE-2026-156441",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156441"
+        }
+      ],
+      "summary": "CISA lists exploitation of a missing authentication check in Quantum CatDV Server. Unauthorized account creation could grant administrative access. Review new accounts and privilege assignments. The federal remediation deadline is December 26, 2026."
+    },
+    "intake": "ee4d08a994044d11288004927b87f5a54e1401dfd2a994c9a4d288f9603a9afa"
   },
   "HF-INT-47F2988E680D50": {
     "fields": {
@@ -8600,6 +8663,27 @@
     },
     "intake": "40a99d6ca6cce1aa208a0a05bb20d3bc6a737fd9dbfcea2500ed7d9a1f5efaf8"
   },
+  "HF-INT-9B34AB9C26F2CF": {
+    "fields": {
+      "cves": [
+        "CVE-2026-155101"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports a security policy bypass affecting MongoDB Ops Manager 8.0.0 through 8.0.29 and 9.0.0 through 9.0.3, inclusive. Check the installed branch against MongoDB bulletin CLOUDP-483114.",
+          "location": "CERTFR-2026-AVI-1752, risks, affected systems and identifiers",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-23",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1752",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1752/"
+        }
+      ],
+      "summary": "CERT-FR reports a security policy bypass affecting MongoDB Ops Manager 8.0.0 through 8.0.29 and 9.0.0 through 9.0.3, inclusive. Check the installed branch against MongoDB bulletin CLOUDP-483114."
+    },
+    "intake": "49e4f71b5355fe4a9f2ce723a07251ee99056df33145a779322837895c437747"
+  },
   "HF-INT-9D7182EB5E78C9": {
     "fields": {
       "evidence": [
@@ -8714,6 +8798,27 @@
       "summary": "CISA identifies affected Siemens Mendix Runtime products and provides vendor remediation or mitigation guidance."
     },
     "intake": "4cf1058c6a67d09642578c53c20b02aed25828863327d791b976ad4c4ab10cf5"
+  },
+  "HF-INT-A89560CBE1A673": {
+    "fields": {
+      "cves": [
+        "CVE-2026-125615"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA lists exploitation of an OS command injection vulnerability in the Movable Type setup component. A remote attacker could execute commands without authentication. Check the installed release and review unexpected setup activity. The federal remediation deadline is December 26, 2026.",
+          "location": "KEV 2026.12.23, CVE-2026-125615, shortDescription and dueDate",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-23",
+          "source": "cisa-kev",
+          "source_id": "CVE-2026-125615",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615"
+        }
+      ],
+      "summary": "CISA lists exploitation of an OS command injection vulnerability in the Movable Type setup component. A remote attacker could execute commands without authentication. Check the installed release and review unexpected setup activity. The federal remediation deadline is December 26, 2026."
+    },
+    "intake": "83f20d02881dcf8f3ff2ba6db9d5de2ef42310cd4fcf7417facb8bf93f2df2c2"
   },
   "HF-INT-A8971DC375BCD8": {
     "fields": {
@@ -9140,6 +9245,30 @@
     },
     "intake": "f944162c078ad510c82491d31963aa8893029cf947e5c43c904897fa5ee84160"
   },
+  "HF-INT-C231F62FA3408A": {
+    "fields": {
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980",
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA added two Six Apart Movable Type vulnerabilities and two Quantum CatDV Server vulnerabilities to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation. Review affected installations against each individual entry.",
+          "location": "December 23, 2026 alert, opening and CVE list",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-23",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA added two Six Apart Movable Type vulnerabilities and two Quantum CatDV Server vulnerabilities to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation. Review affected installations against each individual entry."
+    },
+    "intake": "49f7f42c1694062b5875080016a47bd61b6aa33b23a899382b3b4e779b036d3a"
+  },
   "HF-INT-C308A03CC405F4": {
     "fields": {
       "cves": [
@@ -9557,6 +9686,27 @@
       "summary": "CERT-FR identifies affected packages or versions and points to vendor mitigation or update guidance."
     },
     "intake": "d0b46d6777f98e11350f745462264fe0ef715c9012b8de88b8c5c1e0c433761c"
+  },
+  "HF-INT-CC09994428C687": {
+    "fields": {
+      "cves": [
+        "CVE-2026-146670"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports a security policy bypass in Evidian Web Access Manager 9.0.7.5 through 9.0.9.10, inclusive. It lists confirmed exploitation dated December 5, 2026. Review exposed deployments and apply the vendor correction.",
+          "location": "CERTFR-2026-AVI-1751, risks, affected systems and identifiers and exploitation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-23",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1751",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1751/"
+        }
+      ],
+      "summary": "CERT-FR reports a security policy bypass in Evidian Web Access Manager 9.0.7.5 through 9.0.9.10, inclusive. It lists confirmed exploitation dated December 5, 2026. Review exposed deployments and apply the vendor correction."
+    },
+    "intake": "5ab4dbe3821a7a9f870b120b66a2793ee35d09fba0a1145c031544acef5f228b"
   },
   "HF-INT-CC91F1C2D6DC3F": {
     "fields": {
