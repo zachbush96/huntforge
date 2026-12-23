@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where TimeGenerated > ago(14d)
+| where FileName startswith "KKKD.PluginHost."
+| where ProcessCommandLine contains "--plugin-host" and ProcessCommandLine contains "--pipe"
+| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine
+| order by TimeGenerated desc

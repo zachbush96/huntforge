@@ -1,0 +1,69 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-155111"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-22",
+      "epss": "0.017390000",
+      "percentile": "0.789980000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.01771000",
+      "percentile": "0.79372000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.01642000",
+      "percentile": "0.77741000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.01642000",
+      "percentile": "0.77730000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA reports exploitation of CVE-2026-155111. An insecure web server default in MiCollab conferencing may allow execution of previously staged content without authentication. Federal remediation due 2026-12-21.",
+      "location": "KEV 2026.12.18, CVE-2026-155111, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-155111",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155111"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-19T02:16:12Z",
+  "hunts": [],
+  "id": "HF-INT-9D7182EB5E78C9",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "MiCollab",
+  "published": "2026-12-18",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-74D895AC5F3515"
+  ],
+  "release_id": "hf-20261223-a7fdb705e3ff",
+  "remediation_due": "2026-12-21",
+  "retrieved": "2026-12-23T13:07:53Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "b139c2e9c4f16b75eaf70944a283777b7dc1f0d1fdf332f080f327176c92bcf2",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-155111",
+  "status": "active",
+  "summary": "CISA reports exploitation of CVE-2026-155111. An insecure web server default in MiCollab conferencing may allow execution of previously staged content without authentication. Federal remediation due 2026-12-21.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+  "updated": "2026-12-19T13:06:03Z",
+  "vendor": "Mitel"
+}
