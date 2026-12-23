@@ -1,0 +1,75 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-133146"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-22",
+      "epss": "0.028740000",
+      "percentile": "0.875820000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.02714000",
+      "percentile": "0.86814000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.02714000",
+      "percentile": "0.86804000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.02388000",
+      "percentile": "0.84836000"
+    },
+    {
+      "date": "2026-12-18",
+      "epss": "0.00850000",
+      "percentile": "0.60004000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-17",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-133146",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-133146"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-17T23:09:01Z",
+  "hunts": [],
+  "id": "HF-INT-0D03FD9816D50B",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "PingAM",
+  "published": "2026-12-17",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-00298A31D02F46",
+    "HF-INT-F9331271E3F75B"
+  ],
+  "release_id": "hf-20261223-a172e10595fe",
+  "remediation_due": "2026-12-20",
+  "retrieved": "2026-12-23T13:15:04Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "4b684a08805a4f3330937df80fbb1c95aa64f54a54e74d33850eb2ac15e21800",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-133146",
+  "status": "active",
+  "summary": "CISA added CVE-2026-133146 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-20.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability",
+  "updated": "2026-12-17T23:09:01Z",
+  "vendor": "Ping Identity"
+}

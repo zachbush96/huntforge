@@ -1,0 +1,93 @@
+{
+  "actors": [
+    "Storm-3429"
+  ],
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+      "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-23T13:07:53Z",
+  "hunts": [
+    "HF-2026-0071",
+    "HF-2026-0072",
+    "HF-2026-0073",
+    "HF-2026-0074",
+    "HF-2026-0075",
+    "HF-2026-0076",
+    "HF-2026-0077"
+  ],
+  "id": "HF-INT-929FFC98F1F0C0",
+  "in_window": true,
+  "indicators": [
+    "HF-IOC-584A40187B24C1",
+    "HF-IOC-9ACF9ECEC6C7F7",
+    "HF-IOC-6797CAF5ABEE5F",
+    "HF-IOC-A0E833FA253F86",
+    "HF-IOC-01210FF7005721",
+    "HF-IOC-E468CA62FF79E5",
+    "HF-IOC-1E858B6528914A",
+    "HF-IOC-86CF074F089D77",
+    "HF-IOC-7267EC9079CEC6",
+    "HF-IOC-FD9DA619BC3BA1",
+    "HF-IOC-47BBFC02A8050D",
+    "HF-IOC-1217805FC5E827",
+    "HF-IOC-5319265C5C304D",
+    "HF-IOC-EA0515A282D8E5",
+    "HF-IOC-A33910B2F52C84",
+    "HF-IOC-5382961BB237CB",
+    "HF-IOC-C4124B09264990",
+    "HF-IOC-0FAB32F9182E0D",
+    "HF-IOC-F143F16372D047",
+    "HF-IOC-A7E5C5AFC66C8E",
+    "HF-IOC-9355B27565A599",
+    "HF-IOC-EBE4614EDA9716",
+    "HF-IOC-EDA4363D2C7771"
+  ],
+  "kind": "Research",
+  "published": "2026-12-22",
+  "related": [],
+  "release_id": "hf-20261223-a172e10595fe",
+  "retrieved": "2026-12-23T13:15:04Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "6696816fbf2ba2da8ebe3bc75b90586ea18ab8302e88a934a29852865c270131",
+  "software": [
+    "Ivanti ITSM",
+    "Microsoft Graph"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+  "status": "active",
+  "summary": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+  "tags": [
+    "Identity",
+    "Cloud"
+  ],
+  "techniques": [
+    "T1199",
+    "T1078.004",
+    "T1098.001",
+    "T1552.008",
+    "T1555.006",
+    "T1087.004",
+    "T1069.003",
+    "T1580",
+    "T1114.002",
+    "T1119"
+  ],
+  "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+  "updated": "2026-12-23T13:15:04Z"
+}

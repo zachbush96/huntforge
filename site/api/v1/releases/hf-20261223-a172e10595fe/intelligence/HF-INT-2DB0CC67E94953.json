@@ -1,0 +1,69 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-105519",
+    "CVE-2026-142748"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft documented IIS worker process activity during CVE-2026-142748 investigations. It provides a separate endpoint lineage pivot for discovery. CVE-2026-105519 has different web-log and crash signals.",
+      "location": "Observed activity, Phase 3, and Advanced hunting queries: Discovery commands started by the IIS worker process",
+      "modified": "2026-12-12",
+      "observation_date": null,
+      "published": "2026-12-11",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-12T06:33:58Z",
+  "hunts": [
+    "HF-2026-0059"
+  ],
+  "id": "HF-INT-2DB0CC67E94953",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-12-11",
+  "related": [
+    "HF-INT-0578992C795C5F",
+    "HF-INT-0B8D3EA54FAD42",
+    "HF-INT-1FD98B9AABCDBD",
+    "HF-INT-22A0EDBA8C171A",
+    "HF-INT-3B6665ED1C8B86",
+    "HF-INT-5005DE0F214FC7",
+    "HF-INT-5251B6FFE522B0",
+    "HF-INT-533FE8A204EEE2",
+    "HF-INT-57C31569369402",
+    "HF-INT-601AFEF2470B21",
+    "HF-INT-8A143CD0A72C20",
+    "HF-INT-A8F80B84465A8B",
+    "HF-INT-BD6002C81E5A70",
+    "HF-INT-C7DA010EAD1F8A",
+    "HF-INT-DC2B27CA8FADED"
+  ],
+  "release_id": "hf-20261223-a172e10595fe",
+  "retrieved": "2026-12-23T13:15:04Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "f44b54eea03e7a4d5c60507cec66d1d910acf53689b8cbceb98980eb428fbc87",
+  "software": [
+    "Microsoft IIS",
+    "ASP.NET on .NET Framework"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+  "status": "active",
+  "summary": "Microsoft documented IIS worker process activity during CVE-2026-142748 investigations. It provides a separate endpoint lineage pivot for discovery. CVE-2026-105519 has different web-log and crash signals.",
+  "tags": [
+    "Exploitation"
+  ],
+  "techniques": [
+    "T1059"
+  ],
+  "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+  "updated": "2026-12-15T15:34:02Z"
+}

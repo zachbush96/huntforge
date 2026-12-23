@@ -1,0 +1,60 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft investigated an ISP intrusion involving Linux servers that contacted infrastructure hosting CyberStrikeAI. The report describes PHP and JSP web shells, changes to SSH keys and cron, permission checks and SSH movement. Microsoft could not determine which actions used the framework or how much automation was involved.",
+      "location": "CyberStrikeAI in the wild, MITRE ATT&CK mappings labeled Linked activity in ISP intrusion, and Mitigation and protection guidance",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-21",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-21T21:40:43Z",
+  "hunts": [
+    "HF-2026-0063",
+    "HF-2026-0064",
+    "HF-2026-0065",
+    "HF-2026-0066",
+    "HF-2026-0067"
+  ],
+  "id": "HF-INT-73D0C4448500B8",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-12-21",
+  "related": [],
+  "release_id": "hf-20261223-a172e10595fe",
+  "retrieved": "2026-12-23T13:15:04Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "f7161c9677b653a06bb9cede94ac3990fe1f9a8f1a8bdd437d4e610e2b939a5e",
+  "software": [
+    "CyberStrikeAI"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/",
+  "status": "active",
+  "summary": "Microsoft investigated an ISP intrusion involving Linux servers that contacted infrastructure hosting CyberStrikeAI. The report describes PHP and JSP web shells, changes to SSH keys and cron, permission checks and SSH movement. Microsoft could not determine which actions used the framework or how much automation was involved.",
+  "tags": [
+    "Agentic AI",
+    "Linux",
+    "Identity",
+    "Persistence"
+  ],
+  "techniques": [
+    "T1505.003",
+    "T1098.004",
+    "T1053.003",
+    "T1021.004",
+    "T1548.003"
+  ],
+  "title": "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks",
+  "updated": "2026-12-21T23:04:19Z"
+}

@@ -8230,5 +8230,880 @@
         }
       }
     }
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated AADServicePrincipalSignInLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Expired secrets, shared egress and broken deployments can affect many applications.",
+      "Check rotation records, source ownership and nearby successful sign-ins before escalation."
+    ],
+    "description": "Group four error codes documented by Microsoft by address and hour. The threshold is three distinct application IDs. This profile cannot explicitly filter managed identities.",
+    "evidence": [
+      {
+        "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+        "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+        "modified": null,
+        "observation_date": null,
+        "published": "2026-12-22",
+        "source": "microsoft",
+        "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ],
+    "expected_output": "One row per hour and address with counts, error codes and up to 20 app IDs.",
+    "history": [
+      {
+        "change": "Created",
+        "date": "2026-12-23T13:15:04Z",
+        "revision": 1,
+        "summary": "Created evidence-backed hunt and validated all supported variants."
+      }
+    ],
+    "hypothesis": "Repeated app authentication errors across multiple applications may identify unexpected use of an integration.",
+    "id": "HF-2026-0071",
+    "indicator_ids": [
+      "HF-IOC-584A40187B24C1",
+      "HF-IOC-9ACF9ECEC6C7F7",
+      "HF-IOC-6797CAF5ABEE5F",
+      "HF-IOC-A0E833FA253F86",
+      "HF-IOC-01210FF7005721",
+      "HF-IOC-E468CA62FF79E5",
+      "HF-IOC-1E858B6528914A",
+      "HF-IOC-86CF074F089D77",
+      "HF-IOC-7267EC9079CEC6",
+      "HF-IOC-FD9DA619BC3BA1",
+      "HF-IOC-47BBFC02A8050D",
+      "HF-IOC-1217805FC5E827",
+      "HF-IOC-5319265C5C304D",
+      "HF-IOC-EA0515A282D8E5",
+      "HF-IOC-A33910B2F52C84",
+      "HF-IOC-5382961BB237CB",
+      "HF-IOC-C4124B09264990",
+      "HF-IOC-0FAB32F9182E0D",
+      "HF-IOC-F143F16372D047",
+      "HF-IOC-A7E5C5AFC66C8E",
+      "HF-IOC-9355B27565A599",
+      "HF-IOC-EBE4614EDA9716",
+      "HF-IOC-EDA4363D2C7771"
+    ],
+    "lookback": 14,
+    "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+    "primary_table": "AADServicePrincipalSignInLogs",
+    "profiles": [
+      "sentinel-entra"
+    ],
+    "published": "2026-12-23T13:15:04Z",
+    "research": "storm-3429-identity-december",
+    "revision": 1,
+    "schema_version": 1,
+    "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+    "signature": "4a11b56148b89a10232a8cca981a1478aceea28be047f92b72f249c6443dffe6",
+    "source_ids": [
+      "HF-INT-929FFC98F1F0C0"
+    ],
+    "source_published": "2026-12-22",
+    "status": "partially_validated",
+    "tactic": "Initial Access",
+    "tags": [
+      "Identity",
+      "Cloud"
+    ],
+    "technique": "T1078.004",
+    "title": "Service Principal Failures Across Applications",
+    "updated": "2026-12-23T13:15:04Z",
+    "validation": {
+      "date": "2026-12-23T13:15:04Z",
+      "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+      "variants_checked": 10
+    },
+    "variants": {
+      "sentinel-entra": {
+        "profile_revision": 2,
+        "queries": {
+          "1": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(1d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(1d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n"
+          },
+          "14": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(14d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(14d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n"
+          },
+          "3": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(3d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(3d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n"
+          },
+          "30": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(30d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(30d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n"
+          },
+          "7": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(7d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(7d)\n| where ResultType in (\"7000215\", \"7000222\", \"700016\", \"700027\") and isnotempty(IPAddress) and isnotempty(AppId)\n| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)\n| where array_length(Apps) >= 3\n| order by Failures desc\n"
+          }
+        },
+        "table": "AADServicePrincipalSignInLogs",
+        "validation": {
+          "analyst": "not_run",
+          "engine": "not_run",
+          "evidence": "pass",
+          "schema": "pass",
+          "static": "pass",
+          "syntax": "pass",
+          "synthetic_fixture": "not_run",
+          "workspace": "not_run"
+        }
+      }
+    }
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated AADServicePrincipalSignInLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Cloud infrastructure may be shared or reassigned.",
+      "Confirm IP history with the application owner and inspect resource access and consent changes."
+    ],
+    "description": "Match only the 23 addresses Microsoft directly observed in the IOC table and included in the sign-in query.",
+    "evidence": [
+      {
+        "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+        "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+        "modified": null,
+        "observation_date": null,
+        "published": "2026-12-22",
+        "source": "microsoft",
+        "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ],
+    "expected_output": "One row per app, principal and address with first and last sign-in, count and resource names.",
+    "history": [
+      {
+        "change": "Created",
+        "date": "2026-12-23T13:15:04Z",
+        "revision": 1,
+        "summary": "Created evidence-backed hunt and validated all supported variants."
+      }
+    ],
+    "hypothesis": "Unexpected successful app authentication from a reported address can identify integrations needing review.",
+    "id": "HF-2026-0072",
+    "indicator_ids": [
+      "HF-IOC-584A40187B24C1",
+      "HF-IOC-9ACF9ECEC6C7F7",
+      "HF-IOC-6797CAF5ABEE5F",
+      "HF-IOC-A0E833FA253F86",
+      "HF-IOC-01210FF7005721",
+      "HF-IOC-E468CA62FF79E5",
+      "HF-IOC-1E858B6528914A",
+      "HF-IOC-86CF074F089D77",
+      "HF-IOC-7267EC9079CEC6",
+      "HF-IOC-FD9DA619BC3BA1",
+      "HF-IOC-47BBFC02A8050D",
+      "HF-IOC-1217805FC5E827",
+      "HF-IOC-5319265C5C304D",
+      "HF-IOC-EA0515A282D8E5",
+      "HF-IOC-A33910B2F52C84",
+      "HF-IOC-5382961BB237CB",
+      "HF-IOC-C4124B09264990",
+      "HF-IOC-0FAB32F9182E0D",
+      "HF-IOC-F143F16372D047",
+      "HF-IOC-A7E5C5AFC66C8E",
+      "HF-IOC-9355B27565A599",
+      "HF-IOC-EBE4614EDA9716",
+      "HF-IOC-EDA4363D2C7771"
+    ],
+    "lookback": 14,
+    "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+    "primary_table": "AADServicePrincipalSignInLogs",
+    "profiles": [
+      "sentinel-entra"
+    ],
+    "published": "2026-12-23T13:15:04Z",
+    "research": "storm-3429-identity-december",
+    "revision": 1,
+    "schema_version": 1,
+    "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+    "signature": "7c90e7d069617719d235e56dbbb4e1e4d7a2d1b452b44e647363bf2babb29f30",
+    "source_ids": [
+      "HF-INT-929FFC98F1F0C0"
+    ],
+    "source_published": "2026-12-22",
+    "status": "partially_validated",
+    "tactic": "Initial Access",
+    "tags": [
+      "Identity",
+      "Cloud"
+    ],
+    "technique": "T1078.004",
+    "title": "Service Principal Successes From Storm-3429 Reported Addresses",
+    "updated": "2026-12-23T13:15:04Z",
+    "validation": {
+      "date": "2026-12-23T13:15:04Z",
+      "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+      "variants_checked": 10
+    },
+    "variants": {
+      "sentinel-entra": {
+        "profile_revision": 2,
+        "queries": {
+          "1": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(1d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(1d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n"
+          },
+          "14": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(14d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(14d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n"
+          },
+          "3": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(3d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(3d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n"
+          },
+          "30": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(30d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(30d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n"
+          },
+          "7": {
+            "json": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(7d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AADServicePrincipalSignInLogs\n| where TimeGenerated > ago(7d)\n| where ResultType == \"0\" and IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), Resources=make_set(ResourceDisplayName, 12) by AppId, ServicePrincipalId, IPAddress\n| order by LastSeen desc\n"
+          }
+        },
+        "table": "AADServicePrincipalSignInLogs",
+        "validation": {
+          "analyst": "not_run",
+          "engine": "not_run",
+          "evidence": "pass",
+          "schema": "pass",
+          "static": "pass",
+          "syntax": "pass",
+          "synthetic_fixture": "not_run",
+          "workspace": "not_run"
+        }
+      }
+    }
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated SecurityAlert in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Other incidents and misconfigured applications can trigger the same alerts.",
+      "Open the incident and check app owners, sign-in results and subsequent cloud activity."
+    ],
+    "description": "Review the two alert titles in the Defender XDR detections table.",
+    "evidence": [
+      {
+        "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+        "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+        "modified": null,
+        "observation_date": null,
+        "published": "2026-12-22",
+        "source": "microsoft",
+        "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ],
+    "expected_output": "One row per matching alert with entity, time, severity and alert ID.",
+    "history": [
+      {
+        "change": "Created",
+        "date": "2026-12-23T13:15:04Z",
+        "revision": 1,
+        "summary": "Created evidence-backed hunt and validated all supported variants."
+      }
+    ],
+    "hypothesis": "Defender alerts may identify app authentication anomalies even when raw sign-in records are unavailable.",
+    "id": "HF-2026-0073",
+    "indicator_ids": [
+      "HF-IOC-584A40187B24C1",
+      "HF-IOC-9ACF9ECEC6C7F7",
+      "HF-IOC-6797CAF5ABEE5F",
+      "HF-IOC-A0E833FA253F86",
+      "HF-IOC-01210FF7005721",
+      "HF-IOC-E468CA62FF79E5",
+      "HF-IOC-1E858B6528914A",
+      "HF-IOC-86CF074F089D77",
+      "HF-IOC-7267EC9079CEC6",
+      "HF-IOC-FD9DA619BC3BA1",
+      "HF-IOC-47BBFC02A8050D",
+      "HF-IOC-1217805FC5E827",
+      "HF-IOC-5319265C5C304D",
+      "HF-IOC-EA0515A282D8E5",
+      "HF-IOC-A33910B2F52C84",
+      "HF-IOC-5382961BB237CB",
+      "HF-IOC-C4124B09264990",
+      "HF-IOC-0FAB32F9182E0D",
+      "HF-IOC-F143F16372D047",
+      "HF-IOC-A7E5C5AFC66C8E",
+      "HF-IOC-9355B27565A599",
+      "HF-IOC-EBE4614EDA9716",
+      "HF-IOC-EDA4363D2C7771"
+    ],
+    "lookback": 14,
+    "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+    "primary_table": "SecurityAlert",
+    "profiles": [
+      "sentinel-alerts"
+    ],
+    "published": "2026-12-23T13:15:04Z",
+    "research": "storm-3429-identity-december",
+    "revision": 1,
+    "schema_version": 1,
+    "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+    "signature": "0412745a76b63668d1417e3bface3e5749ec006f16cb8ae2c5a38a6e16d71900",
+    "source_ids": [
+      "HF-INT-929FFC98F1F0C0"
+    ],
+    "source_published": "2026-12-22",
+    "status": "partially_validated",
+    "tactic": "Initial Access",
+    "tags": [
+      "Identity",
+      "Cloud"
+    ],
+    "technique": "T1078.004",
+    "title": "Defender Alerts for Unusual Service Principal Sign-ins",
+    "updated": "2026-12-23T13:15:04Z",
+    "validation": {
+      "date": "2026-12-23T13:15:04Z",
+      "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+      "variants_checked": 10
+    },
+    "variants": {
+      "sentinel-alerts": {
+        "profile_revision": 2,
+        "queries": {
+          "1": {
+            "json": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n"
+          },
+          "14": {
+            "json": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n"
+          },
+          "3": {
+            "json": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n"
+          },
+          "30": {
+            "json": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n"
+          },
+          "7": {
+            "json": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where AlertName in~ (\"Failed service principal sign-ins across multiple applications from a suspicious IP address\", \"Suspicious service principal sign-in from a threat-associated IP address\")\n| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId\n| order by TimeGenerated desc\n"
+          }
+        },
+        "table": "SecurityAlert",
+        "validation": {
+          "analyst": "not_run",
+          "engine": "not_run",
+          "evidence": "pass",
+          "schema": "pass",
+          "static": "pass",
+          "syntax": "pass",
+          "synthetic_fixture": "not_run",
+          "workspace": "not_run"
+        }
+      }
+    }
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated MicrosoftGraphActivityLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Inventory products and approved directory synchronization generate broad reads.",
+      "Compare the application registration and normal permissions with prior intervals and follow up on unusual mailbox activity."
+    ],
+    "description": "Compare resource categories per principal and source over 30 minutes. Retain mixed management activity at two categories and other activity at three. Report successes separately.",
+    "evidence": [
+      {
+        "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+        "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+        "modified": null,
+        "observation_date": null,
+        "published": "2026-12-22",
+        "source": "microsoft",
+        "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ],
+    "expected_output": "One row per interval, application, principal and source with category set, calls and successes.",
+    "history": [
+      {
+        "change": "Created",
+        "date": "2026-12-23T13:15:04Z",
+        "revision": 1,
+        "summary": "Created evidence-backed hunt and validated all supported variants."
+      }
+    ],
+    "hypothesis": "An application reaching several directory resource types in one interval may warrant review even at low request volume.",
+    "id": "HF-2026-0074",
+    "indicator_ids": [
+      "HF-IOC-584A40187B24C1",
+      "HF-IOC-9ACF9ECEC6C7F7",
+      "HF-IOC-6797CAF5ABEE5F",
+      "HF-IOC-A0E833FA253F86",
+      "HF-IOC-01210FF7005721",
+      "HF-IOC-E468CA62FF79E5",
+      "HF-IOC-1E858B6528914A",
+      "HF-IOC-86CF074F089D77",
+      "HF-IOC-7267EC9079CEC6",
+      "HF-IOC-FD9DA619BC3BA1",
+      "HF-IOC-47BBFC02A8050D",
+      "HF-IOC-1217805FC5E827",
+      "HF-IOC-5319265C5C304D",
+      "HF-IOC-EA0515A282D8E5",
+      "HF-IOC-A33910B2F52C84",
+      "HF-IOC-5382961BB237CB",
+      "HF-IOC-C4124B09264990",
+      "HF-IOC-0FAB32F9182E0D",
+      "HF-IOC-F143F16372D047",
+      "HF-IOC-A7E5C5AFC66C8E",
+      "HF-IOC-9355B27565A599",
+      "HF-IOC-EBE4614EDA9716",
+      "HF-IOC-EDA4363D2C7771"
+    ],
+    "lookback": 14,
+    "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+    "primary_table": "MicrosoftGraphActivityLogs",
+    "profiles": [
+      "sentinel-azure"
+    ],
+    "published": "2026-12-23T13:15:04Z",
+    "research": "storm-3429-identity-december",
+    "revision": 1,
+    "schema_version": 1,
+    "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+    "signature": "1a11576fb6d101b0bf90d52fbf8680f3962ac179badf992c285b2a436231ce76",
+    "source_ids": [
+      "HF-INT-929FFC98F1F0C0"
+    ],
+    "source_published": "2026-12-22",
+    "status": "partially_validated",
+    "tactic": "Discovery",
+    "tags": [
+      "Identity",
+      "Cloud"
+    ],
+    "technique": "T1087.004",
+    "title": "Graph Activity Across Directory Resource Categories",
+    "updated": "2026-12-23T13:15:04Z",
+    "validation": {
+      "date": "2026-12-23T13:15:04Z",
+      "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+      "variants_checked": 10
+    },
+    "variants": {
+      "sentinel-azure": {
+        "profile_revision": 1,
+        "queries": {
+          "1": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+          },
+          "14": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+          },
+          "3": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+          },
+          "30": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+          },
+          "7": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+          }
+        },
+        "table": "MicrosoftGraphActivityLogs",
+        "validation": {
+          "analyst": "not_run",
+          "engine": "not_run",
+          "evidence": "pass",
+          "schema": "pass",
+          "static": "pass",
+          "syntax": "pass",
+          "synthetic_fixture": "not_run",
+          "workspace": "not_run"
+        }
+      }
+    }
+  },
+  {
+    "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+    "considerations": [
+      "Requires populated MicrosoftGraphActivityLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+      "Approved mailbox connectors can use shared cloud infrastructure.",
+      "Check app permissions, sign-in history and mailbox audit logs. Response sizes do not establish data loss."
+    ],
+    "description": "Summarize successful Graph mail requests without displaying mailbox identifiers or message contents.",
+    "evidence": [
+      {
+        "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+        "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+        "modified": null,
+        "observation_date": null,
+        "published": "2026-12-22",
+        "source": "microsoft",
+        "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ],
+    "expected_output": "One row per app, principal and address with count, response bytes and time range.",
+    "history": [
+      {
+        "change": "Created",
+        "date": "2026-12-23T13:15:04Z",
+        "revision": 1,
+        "summary": "Created evidence-backed hunt and validated all supported variants."
+      }
+    ],
+    "hypothesis": "Successful mailbox reads associated with a reported source may indicate unexpected integration access.",
+    "id": "HF-2026-0075",
+    "indicator_ids": [
+      "HF-IOC-584A40187B24C1",
+      "HF-IOC-9ACF9ECEC6C7F7",
+      "HF-IOC-6797CAF5ABEE5F",
+      "HF-IOC-A0E833FA253F86",
+      "HF-IOC-01210FF7005721",
+      "HF-IOC-E468CA62FF79E5",
+      "HF-IOC-1E858B6528914A",
+      "HF-IOC-86CF074F089D77",
+      "HF-IOC-7267EC9079CEC6",
+      "HF-IOC-FD9DA619BC3BA1",
+      "HF-IOC-47BBFC02A8050D",
+      "HF-IOC-1217805FC5E827",
+      "HF-IOC-5319265C5C304D",
+      "HF-IOC-EA0515A282D8E5",
+      "HF-IOC-A33910B2F52C84",
+      "HF-IOC-5382961BB237CB",
+      "HF-IOC-C4124B09264990",
+      "HF-IOC-0FAB32F9182E0D",
+      "HF-IOC-F143F16372D047",
+      "HF-IOC-A7E5C5AFC66C8E",
+      "HF-IOC-9355B27565A599",
+      "HF-IOC-EBE4614EDA9716",
+      "HF-IOC-EDA4363D2C7771"
+    ],
+    "lookback": 14,
+    "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+    "primary_table": "MicrosoftGraphActivityLogs",
+    "profiles": [
+      "sentinel-azure"
+    ],
+    "published": "2026-12-23T13:15:04Z",
+    "research": "storm-3429-identity-december",
+    "revision": 1,
+    "schema_version": 1,
+    "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+    "signature": "017fb1858d6ddfe0c2b47eba865d91524476b0c627eb52bf92b6f9c8d7ea6c0f",
+    "source_ids": [
+      "HF-INT-929FFC98F1F0C0"
+    ],
+    "source_published": "2026-12-22",
+    "status": "partially_validated",
+    "tactic": "Collection",
+    "tags": [
+      "Identity",
+      "Cloud"
+    ],
+    "technique": "T1114.002",
+    "title": "Graph Mail Activity From Storm-3429 Reported Addresses",
+    "updated": "2026-12-23T13:15:04Z",
+    "validation": {
+      "date": "2026-12-23T13:15:04Z",
+      "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+      "variants_checked": 10
+    },
+    "variants": {
+      "sentinel-azure": {
+        "profile_revision": 1,
+        "queries": {
+          "1": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+          },
+          "14": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+          },
+          "3": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+          },
+          "30": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+          },
+          "7": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+          }
+        },
+        "table": "MicrosoftGraphActivityLogs",
+        "validation": {
+          "analyst": "not_run",
+          "engine": "not_run",
+          "evidence": "pass",
+          "schema": "pass",
+          "static": "pass",
+          "syntax": "pass",
+          "synthetic_fixture": "not_run",
+          "workspace": "not_run"
+        }
+      }
+    }
+  },
+  {
+    "confidence": "Microsoft reports the underlying behavior in December 2026. This triage heuristic cannot identify an actor or confirm data loss.",
+    "considerations": [
+      "Requires AZKVAuditLogs in Sentinel. Missing audit routes, redaction and incomplete records limit coverage.",
+      "Approved inventory services may share cloud egress or inherit a reassigned address.",
+      "Review the caller identity and authorization decisions in the original audit event and compare with expected vault maintenance."
+    ],
+    "description": "Review Azure Key Vault list operations for secrets, certificates and keys from the Microsoft-observed addresses. Keep results separated by outcome.",
+    "evidence": [
+      {
+        "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+        "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+        "modified": null,
+        "observation_date": null,
+        "published": "2026-12-22",
+        "source": "microsoft",
+        "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ],
+    "expected_output": "One row per source, vault, operation and outcome with count and time range.",
+    "history": [
+      {
+        "change": "Created",
+        "date": "2026-12-23T13:15:04Z",
+        "revision": 1,
+        "summary": "Created evidence-backed hunt and validated all supported variants."
+      }
+    ],
+    "hypothesis": "A single list request from a campaign-associated address may merit review even when access failed.",
+    "id": "HF-2026-0076",
+    "indicator_ids": [
+      "HF-IOC-584A40187B24C1",
+      "HF-IOC-9ACF9ECEC6C7F7",
+      "HF-IOC-6797CAF5ABEE5F",
+      "HF-IOC-A0E833FA253F86",
+      "HF-IOC-01210FF7005721",
+      "HF-IOC-E468CA62FF79E5",
+      "HF-IOC-1E858B6528914A",
+      "HF-IOC-86CF074F089D77",
+      "HF-IOC-7267EC9079CEC6",
+      "HF-IOC-FD9DA619BC3BA1",
+      "HF-IOC-47BBFC02A8050D",
+      "HF-IOC-1217805FC5E827",
+      "HF-IOC-5319265C5C304D",
+      "HF-IOC-EA0515A282D8E5",
+      "HF-IOC-A33910B2F52C84",
+      "HF-IOC-5382961BB237CB",
+      "HF-IOC-C4124B09264990",
+      "HF-IOC-0FAB32F9182E0D",
+      "HF-IOC-F143F16372D047",
+      "HF-IOC-A7E5C5AFC66C8E",
+      "HF-IOC-9355B27565A599",
+      "HF-IOC-EBE4614EDA9716",
+      "HF-IOC-EDA4363D2C7771"
+    ],
+    "lookback": 14,
+    "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+    "primary_table": "AZKVAuditLogs",
+    "profiles": [
+      "sentinel-azure"
+    ],
+    "published": "2026-12-23T13:15:04Z",
+    "research": "storm-3429-identity-december",
+    "revision": 1,
+    "schema_version": 1,
+    "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+    "signature": "8611836e3406f8181afc3ea1e2433086a40226e01e338aa7c434797c64fca408",
+    "source_ids": [
+      "HF-INT-929FFC98F1F0C0"
+    ],
+    "source_published": "2026-12-22",
+    "status": "partially_validated",
+    "tactic": "Credential Access",
+    "tags": [
+      "Identity",
+      "Cloud"
+    ],
+    "technique": "T1555.006",
+    "title": "Key Vault List Activity From Reported Cloud Addresses",
+    "updated": "2026-12-23T13:15:04Z",
+    "validation": {
+      "date": "2026-12-23T13:15:04Z",
+      "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+      "variants_checked": 10
+    },
+    "variants": {
+      "sentinel-azure": {
+        "profile_revision": 1,
+        "queries": {
+          "1": {
+            "json": "AZKVAuditLogs\n| where TimeGenerated > ago(1d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AZKVAuditLogs\n| where TimeGenerated > ago(1d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n"
+          },
+          "14": {
+            "json": "AZKVAuditLogs\n| where TimeGenerated > ago(14d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AZKVAuditLogs\n| where TimeGenerated > ago(14d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n"
+          },
+          "3": {
+            "json": "AZKVAuditLogs\n| where TimeGenerated > ago(3d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AZKVAuditLogs\n| where TimeGenerated > ago(3d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n"
+          },
+          "30": {
+            "json": "AZKVAuditLogs\n| where TimeGenerated > ago(30d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AZKVAuditLogs\n| where TimeGenerated > ago(30d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n"
+          },
+          "7": {
+            "json": "AZKVAuditLogs\n| where TimeGenerated > ago(7d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "AZKVAuditLogs\n| where TimeGenerated > ago(7d)\n| where CallerIpAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\")\n| where OperationName in~ (\"SecretList\", \"KeyList\", \"CertificateList\")\n| summarize Requests=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by CallerIpAddress, _ResourceId, OperationName, ResultType\n| order by LastSeen desc\n"
+          }
+        },
+        "table": "AZKVAuditLogs",
+        "validation": {
+          "analyst": "not_run",
+          "engine": "not_run",
+          "evidence": "pass",
+          "schema": "pass",
+          "static": "pass",
+          "syntax": "pass",
+          "synthetic_fixture": "not_run",
+          "workspace": "not_run"
+        }
+      }
+    }
+  },
+  {
+    "confidence": "Microsoft reports the underlying behavior in December 2026. This triage heuristic cannot identify an actor or confirm data loss.",
+    "considerations": [
+      "Requires MicrosoftGraphActivityLogs in Sentinel. Missing audit routes, redaction and incomplete records limit coverage.",
+      "Approved archiving, compliance tools and search services may routinely exceed this threshold.",
+      "Verify the integration purpose and consent history. Compare the pattern with mailbox audit records before drawing conclusions."
+    ],
+    "description": "Group Graph mail searches in half-hour windows. Three requests is a local triage threshold. Do not expose terms, message contents or mailbox paths in results.",
+    "evidence": [
+      {
+        "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+        "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+        "modified": null,
+        "observation_date": null,
+        "published": "2026-12-22",
+        "source": "microsoft",
+        "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      }
+    ],
+    "expected_output": "One row per application, principal, address and window with search requests and HTTP successes.",
+    "history": [
+      {
+        "change": "Created",
+        "date": "2026-12-23T13:15:04Z",
+        "revision": 1,
+        "summary": "Created evidence-backed hunt and validated all supported variants."
+      }
+    ],
+    "hypothesis": "Repeated mail search requests by one application may indicate unusual automated collection.",
+    "id": "HF-2026-0077",
+    "indicator_ids": [
+      "HF-IOC-584A40187B24C1",
+      "HF-IOC-9ACF9ECEC6C7F7",
+      "HF-IOC-6797CAF5ABEE5F",
+      "HF-IOC-A0E833FA253F86",
+      "HF-IOC-01210FF7005721",
+      "HF-IOC-E468CA62FF79E5",
+      "HF-IOC-1E858B6528914A",
+      "HF-IOC-86CF074F089D77",
+      "HF-IOC-7267EC9079CEC6",
+      "HF-IOC-FD9DA619BC3BA1",
+      "HF-IOC-47BBFC02A8050D",
+      "HF-IOC-1217805FC5E827",
+      "HF-IOC-5319265C5C304D",
+      "HF-IOC-EA0515A282D8E5",
+      "HF-IOC-A33910B2F52C84",
+      "HF-IOC-5382961BB237CB",
+      "HF-IOC-C4124B09264990",
+      "HF-IOC-0FAB32F9182E0D",
+      "HF-IOC-F143F16372D047",
+      "HF-IOC-A7E5C5AFC66C8E",
+      "HF-IOC-9355B27565A599",
+      "HF-IOC-EBE4614EDA9716",
+      "HF-IOC-EDA4363D2C7771"
+    ],
+    "lookback": 14,
+    "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+    "primary_table": "MicrosoftGraphActivityLogs",
+    "profiles": [
+      "sentinel-azure"
+    ],
+    "published": "2026-12-23T13:15:04Z",
+    "research": "storm-3429-identity-december",
+    "revision": 1,
+    "schema_version": 1,
+    "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+    "signature": "c4b01b0f9aaf81d31ddbb52d03d2bf114d4be4bebba69c06103f2d47cfbfd6a0",
+    "source_ids": [
+      "HF-INT-929FFC98F1F0C0"
+    ],
+    "source_published": "2026-12-22",
+    "status": "partially_validated",
+    "tactic": "Collection",
+    "tags": [
+      "Identity",
+      "Cloud"
+    ],
+    "technique": "T1119",
+    "title": "Recurring Graph Mail Search Activity by Application",
+    "updated": "2026-12-23T13:15:04Z",
+    "validation": {
+      "date": "2026-12-23T13:15:04Z",
+      "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+      "variants_checked": 10
+    },
+    "variants": {
+      "sentinel-azure": {
+        "profile_revision": 1,
+        "queries": {
+          "1": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n"
+          },
+          "14": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n"
+          },
+          "3": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n"
+          },
+          "30": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n"
+          },
+          "7": {
+            "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+            "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where RequestMethod =~ \"GET\" and isnotempty(ServicePrincipalId)\n| where tostring(parse_url(RequestUri).Path) has \"messages\"\n| where RequestUri contains \"$search=\" or RequestUri contains \"%24search=\"\n| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)\n| where Searches >= 3\n| order by Searches desc\n"
+          }
+        },
+        "table": "MicrosoftGraphActivityLogs",
+        "validation": {
+          "analyst": "not_run",
+          "engine": "not_run",
+          "evidence": "pass",
+          "schema": "pass",
+          "static": "pass",
+          "syntax": "pass",
+          "synthetic_fixture": "not_run",
+          "workspace": "not_run"
+        }
+      }
+    }
   }
 ]

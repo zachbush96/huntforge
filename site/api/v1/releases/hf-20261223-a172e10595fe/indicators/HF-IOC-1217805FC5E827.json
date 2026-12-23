@@ -1,0 +1,29 @@
+{
+  "aging_review": "2027-02-05",
+  "context": "Microsoft observed this cloud address in service principal and Graph activity in December 2026. Reassignment and shared use are possible. Corroborate with application and sign-in history.",
+  "display": "43[.]135[.]41[.]35",
+  "evidence": [
+    {
+      "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+      "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    }
+  ],
+  "first_observed": null,
+  "id": "HF-IOC-1217805FC5E827",
+  "last_observed": null,
+  "original": "43[.]135[.]41[.]35",
+  "record_id": "HF-INT-929FFC98F1F0C0",
+  "release_id": "hf-20261223-a172e10595fe",
+  "reported": "2026-12-22",
+  "revision": 1,
+  "schema_version": 1,
+  "source_expires": null,
+  "type": "ipv4",
+  "value": "43.135.41.35"
+}
