@@ -1,0 +1,102 @@
+{
+  "confidence": "Microsoft lists potential follow-on alerts. These names are not specific to a vulnerability or actor.",
+  "considerations": [
+    "Requires Defender alerts in Sentinel SecurityAlert with vendor detection titles. Generic or localized names may be missed.",
+    "Deployment jobs and authorized testing can cause similar alerts. Other security issues can trigger the same detections.",
+    "Open the incident, verify process lineage and check deployment activity, service identity and network history for that device."
+  ],
+  "description": "Review Node.js service alerts and Linux antivirus detection names listed in the Microsoft Defender XDR detections table. Correlate with application changes independently of vulnerability status.",
+  "evidence": [
+    {
+      "claim": "As of December 22, Microsoft reported no observed exploitation or related customer compromise for CVE-2026-143945. It describes possible Node.js crashes, shell launches, downloads and discovery commands. Verify running versions and patch affected deployments. The technique mappings describe hypothetical activity.",
+      "location": "What we are seeing, Microsoft Defender XDR detections, Advanced hunting queries 1 through 5 and MITRE ATT&CK Techniques",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/"
+    }
+  ],
+  "expected_output": "One row per matching alert with event time, severity, affected entity, product and alert ID.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-23T13:07:53Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "A Defender service alert may indicate an unexpected shell associated with an application and warrant investigation.",
+  "id": "HF-2026-0070",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "SecurityAlert",
+  "profiles": [
+    "sentinel-alerts"
+  ],
+  "published": "2026-12-23T13:07:53Z",
+  "release_id": "hf-20261224-0a54e2750a29",
+  "research": "node-json-december-2026",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "9f9650fc1e57b9cc9ec60f4e01249987dd7cc7e8eb7e74c504c788cee52a4919",
+  "source_ids": [
+    "HF-INT-91B1498E93754F"
+  ],
+  "source_published": "2026-12-22",
+  "status": "partially_validated",
+  "tactic": "Execution",
+  "tags": [
+    "Node.js",
+    "Exposure"
+  ],
+  "technique": "T1059.004",
+  "title": "Defender Alerts for Unusual Node.js Service Activity",
+  "updated": "2026-12-23T13:07:53Z",
+  "validation": {
+    "date": "2026-12-23T13:07:53Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-alerts": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"Linux/NodeRevShell.\" or AlertName contains \"Linux/SuspNodeActivity.\" or AlertName =~ \"Suspicious remote command execution via Node Web application\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "SecurityAlert",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2023-46604"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "In a February 2024 case, The DFIR Report traced initial access to CVE-2023-46604 on an exposed Apache ActiveMQ server. The intruder returned 18 days later and reused credentials before deploying LockBit. Review credential rotation and remote access alongside patch status.",
+      "location": "Key Takeaways and Case Summary",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-02-23",
+      "source": "dfir-report",
+      "source_id": "dfir-report:49832",
+      "url": "https://thedfirreport.com/2026/02/23/apache-activemq-exploit-leads-to-lockbit-ransomware/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-11-25T16:21:23Z",
+  "hunts": [],
+  "id": "HF-INT-6EC58D6BA182F1",
+  "in_window": false,
+  "kind": "Research",
+  "published": "2026-02-23",
+  "related": [],
+  "release_id": "hf-20261224-0a54e2750a29",
+  "retrieved": "2026-12-24T23:07:03Z",
+  "revision": 3,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "b8669104668940882029460a62d7235e2702aa5d0fbc6d3c5e26e1d62f7d3673",
+  "source": "dfir-report",
+  "source_id": "dfir-report:49832",
+  "status": "active",
+  "summary": "In a February 2024 case, The DFIR Report traced initial access to CVE-2023-46604 on an exposed Apache ActiveMQ server. The intruder returned 18 days later and reused credentials before deploying LockBit. Review credential rotation and remote access alongside patch status.",
+  "tags": [
+    "Ransomware",
+    "Exploitation",
+    "Identity"
+  ],
+  "title": "Apache ActiveMQ Exploit Leads to LockBit Ransomware",
+  "updated": "2026-12-21T23:04:19Z"
+}

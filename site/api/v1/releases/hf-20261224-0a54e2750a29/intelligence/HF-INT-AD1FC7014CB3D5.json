@@ -1,0 +1,79 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-155117"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-24",
+      "epss": "0.005700000",
+      "percentile": "0.487590000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.00570000",
+      "percentile": "0.48731000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.00570000",
+      "percentile": "0.48649000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.00642000",
+      "percentile": "0.52408000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.00601000",
+      "percentile": "0.50356000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.00601000",
+      "percentile": "0.50332000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA reports exploitation of CVE-2026-155117. An authenticated local user may be able to execute commands with elevated privileges through an untrusted search path in MiCollab NuPoint Unified Messaging. Federal remediation due 2026-12-21.",
+      "location": "KEV 2026.12.18, CVE-2026-155117, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-155117",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155117"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-19T02:16:12Z",
+  "hunts": [],
+  "id": "HF-INT-AD1FC7014CB3D5",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "MiCollab",
+  "published": "2026-12-18",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-74D895AC5F3515"
+  ],
+  "release_id": "hf-20261224-0a54e2750a29",
+  "remediation_due": "2026-12-21",
+  "retrieved": "2026-12-24T23:07:03Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "89d3d087c92f0c5081e4ea3ae79b197a147d4fc41666b1f89370e99eadda6362",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-155117",
+  "status": "active",
+  "summary": "CISA reports exploitation of CVE-2026-155117. An authenticated local user may be able to execute commands with elevated privileges through an untrusted search path in MiCollab NuPoint Unified Messaging. Federal remediation due 2026-12-21.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
+  "updated": "2026-12-19T13:06:03Z",
+  "vendor": "Mitel"
+}
