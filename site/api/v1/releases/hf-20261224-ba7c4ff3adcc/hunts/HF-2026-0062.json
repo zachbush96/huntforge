@@ -1,0 +1,103 @@
+{
+  "confidence": "Exact sample match when SHA256 is populated. Different builds will generally have different hashes.",
+  "considerations": [
+    "Security tools may quarantine or copy a file. Approved research collections can also match. Inspect the event action and initiating process first.",
+    "Check the path and device timeline for independent execution evidence, related components and subsequent connections. Confirm the user and origin before assigning an incident.",
+    "Missing hashes leave a coverage gap. The publication date does not establish the date of activity on a device."
+  ],
+  "description": "Check Sentinel DeviceFileEvents against the SHA-256 values for two ShadowWraith samples and the FrostyStash bridge, network and system components. T1027 describes the published sample analysis. This query matches file content by hash and does not detect obfuscation directly.",
+  "evidence": [
+    {
+      "claim": "Microsoft reports that ShadowWraith used an encrypted embedded configuration and FrostyStash used FrostyMorph obfuscation. Microsoft links ShadowWraith to Storm-2453 and assesses with moderate confidence that this group is part of Secret Blizzard. The report lists two ShadowWraith files and three FrostyStash components. File matches alone cannot establish execution or attribution.",
+      "location": "ShadowWraith backdoor, Configuration, Obfuscation through FrostyMorph, and the five SHA-256 rows under Indicators of compromise",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-11",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+    }
+  ],
+  "expected_output": "Matching file events with timestamp, device, action, file path, SHA-256 and initiating process, newest first.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-19T13:10:19Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "An endpoint may have encountered one of the five files analyzed by Microsoft, even if the file was renamed.",
+  "id": "HF-2026-0062",
+  "indicator_ids": [],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceFileEvents",
+  "profiles": [
+    "sentinel-endpoint"
+  ],
+  "published": "2026-12-19T13:10:19Z",
+  "release_id": "hf-20261224-ba7c4ff3adcc",
+  "research": "microsoft-shadowwraith-frostystash-dec2026",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "02936176d364e802943dd857380018937cf8469423fc2d880709fdbf9c11cf55",
+  "source_ids": [
+    "HF-INT-370AB31BE7E81D"
+  ],
+  "source_published": "2026-12-11",
+  "status": "partially_validated",
+  "tactic": "Stealth",
+  "tags": [
+    "Windows",
+    "File integrity",
+    "Obfuscation"
+  ],
+  "technique": "T1027",
+  "title": "ShadowWraith and FrostyStash File Hashes",
+  "updated": "2026-12-19T13:10:19Z",
+  "validation": {
+    "date": "2026-12-19T13:10:19Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where SHA256 in~ (\"C215F5A83D31FCF0E4C09866676C553A934C0885AED6914C41CBCE9B56BC7F16\", \"5E83B384A2F3D824611152E9DC7E7537B8F97908A9E86920AD83ECFFA8687B71\", \"2AF7B513C05E76D7DA5F75BB0A223C894A706C99EF2C2DDFE4EAE542F95A08E0\", \"DFD5CB91D06B9649D4CAB500343AF80AD1144A9E46641CC406F43DD169003C22\", \"E1D16FB635060D23E889B0617D77F0CF06D00CC19B43A2C8B5AC53AC027AC722\")\n| project TimeGenerated, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceFileEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

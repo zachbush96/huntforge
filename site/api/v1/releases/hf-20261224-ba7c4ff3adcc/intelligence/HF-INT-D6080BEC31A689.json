@@ -1,0 +1,79 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-146879"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-24",
+      "epss": "0.013760000",
+      "percentile": "0.736910000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.01376000",
+      "percentile": "0.73664000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.01376000",
+      "percentile": "0.73590000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.01572000",
+      "percentile": "0.76767000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.01572000",
+      "percentile": "0.76755000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.01572000",
+      "percentile": "0.76743000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA reports exploitation of CVE-2026-146879. Embedded service credentials can expose MiCollab conferencing functions to remote access without authentication. Federal remediation due 2026-12-21.",
+      "location": "KEV 2026.12.18, CVE-2026-146879, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-146879",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146879"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-19T02:16:12Z",
+  "hunts": [],
+  "id": "HF-INT-D6080BEC31A689",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "MiCollab",
+  "published": "2026-12-18",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-74D895AC5F3515"
+  ],
+  "release_id": "hf-20261224-ba7c4ff3adcc",
+  "remediation_due": "2026-12-21",
+  "retrieved": "2026-12-24T19:32:00Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "b369ff4caae1b66813cbc61c5e91fb13fe2251ef248bfc85cfd6aaea4b0e0bb3",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-146879",
+  "status": "active",
+  "summary": "CISA reports exploitation of CVE-2026-146879. Embedded service credentials can expose MiCollab conferencing functions to remote access without authentication. Federal remediation due 2026-12-21.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+  "updated": "2026-12-19T13:06:03Z",
+  "vendor": "Mitel"
+}

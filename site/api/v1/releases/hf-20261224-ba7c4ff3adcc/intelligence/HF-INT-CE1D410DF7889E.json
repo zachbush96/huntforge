@@ -1,0 +1,79 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-146857"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-24",
+      "epss": "0.014880000",
+      "percentile": "0.755930000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.01488000",
+      "percentile": "0.75567000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.01488000",
+      "percentile": "0.75506000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.01649000",
+      "percentile": "0.77842000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.01649000",
+      "percentile": "0.77831000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.01649000",
+      "percentile": "0.77819000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA reports exploitation of CVE-2026-146857. An authenticated administrator may be able to perform SQL injection remotely through the MiCollab conferencing component. Federal remediation due 2026-12-21.",
+      "location": "KEV 2026.12.18, CVE-2026-146857, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-146857",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146857"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-19T02:16:12Z",
+  "hunts": [],
+  "id": "HF-INT-CE1D410DF7889E",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "MiCollab",
+  "published": "2026-12-18",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-74D895AC5F3515"
+  ],
+  "release_id": "hf-20261224-ba7c4ff3adcc",
+  "remediation_due": "2026-12-21",
+  "retrieved": "2026-12-24T19:32:00Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "457704afcfcb3f99bbad580838cd9ed3bce8f755a103cfb67cba4ddd1cec289b",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-146857",
+  "status": "active",
+  "summary": "CISA reports exploitation of CVE-2026-146857. An authenticated administrator may be able to perform SQL injection remotely through the MiCollab conferencing component. Federal remediation due 2026-12-21.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Mitel MiCollab SQL Injection Vulnerability",
+  "updated": "2026-12-19T13:06:03Z",
+  "vendor": "Mitel"
+}

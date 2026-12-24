@@ -1,0 +1,79 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-146859"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-24",
+      "epss": "0.031630000",
+      "percentile": "0.887480000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.03163000",
+      "percentile": "0.88735000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.03163000",
+      "percentile": "0.88703000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.03403000",
+      "percentile": "0.89492000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.03403000",
+      "percentile": "0.89487000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.03403000",
+      "percentile": "0.89478000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA reports exploitation of CVE-2026-146859. The MiCollab conferencing component can allow a remote user with administrative access to execute system commands. Federal remediation due 2026-12-21.",
+      "location": "KEV 2026.12.18, CVE-2026-146859, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-146859",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-146859"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-19T02:16:12Z",
+  "hunts": [],
+  "id": "HF-INT-ED6CE147F96CB6",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "MiCollab",
+  "published": "2026-12-18",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-74D895AC5F3515"
+  ],
+  "release_id": "hf-20261224-ba7c4ff3adcc",
+  "remediation_due": "2026-12-21",
+  "retrieved": "2026-12-24T19:32:00Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "c39083580b36c2f1e41785a6e6e1e997d89d242bce1dfc2ea8cd51d731270ba9",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-146859",
+  "status": "active",
+  "summary": "CISA reports exploitation of CVE-2026-146859. The MiCollab conferencing component can allow a remote user with administrative access to execute system commands. Federal remediation due 2026-12-21.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Mitel MiCollab OS Command Injection Vulnerability",
+  "updated": "2026-12-19T13:06:03Z",
+  "vendor": "Mitel"
+}

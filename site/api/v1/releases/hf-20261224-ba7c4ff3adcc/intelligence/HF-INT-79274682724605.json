@@ -1,0 +1,48 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2020-1472",
+    "CVE-2025-54309"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "The DFIR Report traces a September 2025 intrusion to CVE-2025-54309 on CrushFTP and the creation of an administrator account. The report places CVE-2020-1472 in later credential activity. Remote support tools, a Restic transfer to Wasabi and renewed INC ransomware activity during recovery warrant separate review.",
+      "location": "Key Takeaways and Case Summary",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-14",
+      "source": "dfir-report",
+      "source_id": "dfir-report:50860",
+      "url": "https://thedfirreport.com/2026/12/14/crushftp-exploit-leads-to-data-exfiltration-and-inc-ransomware/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-21T21:40:43Z",
+  "hunts": [],
+  "id": "HF-INT-79274682724605",
+  "in_window": true,
+  "kind": "Research",
+  "published": "2026-12-14",
+  "related": [
+    "HF-INT-08A78872DB24F2"
+  ],
+  "release_id": "hf-20261224-ba7c4ff3adcc",
+  "retrieved": "2026-12-24T19:32:00Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "d845d97e8f7fdd0cc222289729ff4ae1d3b05f73d67ae9700cba99a10f21ab97",
+  "source": "dfir-report",
+  "source_id": "dfir-report:50860",
+  "status": "active",
+  "summary": "The DFIR Report traces a September 2025 intrusion to CVE-2025-54309 on CrushFTP and the creation of an administrator account. The report places CVE-2020-1472 in later credential activity. Remote support tools, a Restic transfer to Wasabi and renewed INC ransomware activity during recovery warrant separate review.",
+  "tags": [
+    "Ransomware",
+    "Identity",
+    "Exploitation",
+    "Exfiltration"
+  ],
+  "title": "CrushFTP Exploit Leads to Data Exfiltration and INC Ransomware",
+  "updated": "2026-12-21T23:04:19Z"
+}

@@ -1,0 +1,102 @@
+{
+  "confidence": "Microsoft identifies these antivirus signatures as protection coverage. A detection may represent blocked activity and does not establish compromise.",
+  "considerations": [
+    "Requires Microsoft Defender alerts in Sentinel SecurityAlert with signature names in AlertName. Generic titles or missing connectors can hide detections.",
+    "Authorized validation and quarantined files may trigger alerts without affecting a running application.",
+    "Review the incident and prevention status, confirm the runtime version and check service health and request logs."
+  ],
+  "description": "Find Microsoft Defender alert titles containing the two antivirus signature identifiers documented in the Microsoft Defender XDR detections table. The ATT&CK mapping reflects a potential exposure path.",
+  "evidence": [
+    {
+      "claim": "As of December 22, Microsoft reported no observed exploitation or related customer compromise for CVE-2026-143945. It describes possible Node.js crashes, shell launches, downloads and discovery commands. Verify running versions and patch affected deployments. The technique mappings describe hypothetical activity.",
+      "location": "What we are seeing, Microsoft Defender XDR detections, Advanced hunting queries 1 through 5 and MITRE ATT&CK Techniques",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/"
+    }
+  ],
+  "expected_output": "One row per matching alert with event time, severity, affected entity, product and alert ID.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-23T13:07:53Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "An existing Defender alert naming the reported signature may identify an application host requiring a patch and protection review.",
+  "id": "HF-2026-0069",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "SecurityAlert",
+  "profiles": [
+    "sentinel-alerts"
+  ],
+  "published": "2026-12-23T13:07:53Z",
+  "release_id": "hf-20261224-ba7c4ff3adcc",
+  "research": "node-json-december-2026",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "d84aa66983754e9e5f70de30ec9de2f48186da4c75b11d4ef4e7f9bee66e150c",
+  "source_ids": [
+    "HF-INT-91B1498E93754F"
+  ],
+  "source_published": "2026-12-22",
+  "status": "partially_validated",
+  "tactic": "Initial Access",
+  "tags": [
+    "Node.js",
+    "Exposure"
+  ],
+  "technique": "T1190",
+  "title": "Defender Antivirus Alerts for Node.js CVE-2026-143945",
+  "updated": "2026-12-23T13:07:53Z",
+  "validation": {
+    "date": "2026-12-23T13:07:53Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-alerts": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where ProductName contains \"Defender\"\n| where AlertName contains \"CVE-2026-143945.DA!MTB\" or AlertName contains \"CVE-2026-143945.DD!MTB\"\n| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "SecurityAlert",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
