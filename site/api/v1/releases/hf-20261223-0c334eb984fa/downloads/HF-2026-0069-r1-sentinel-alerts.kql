@@ -1,0 +1,6 @@
+SecurityAlert
+| where TimeGenerated > ago(7d)
+| where ProductName contains "Defender"
+| where AlertName contains "CVE-2026-143945.DA!MTB" or AlertName contains "CVE-2026-143945.DD!MTB"
+| project TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, SystemAlertId
+| order by TimeGenerated desc

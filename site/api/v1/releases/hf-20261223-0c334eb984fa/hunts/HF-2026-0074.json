@@ -1,0 +1,126 @@
+{
+  "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+  "considerations": [
+    "Requires populated MicrosoftGraphActivityLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+    "Inventory products and approved directory synchronization generate broad reads.",
+    "Compare the application registration and normal permissions with prior intervals and follow up on unusual mailbox activity."
+  ],
+  "description": "Compare resource categories per principal and source over 30 minutes. Retain mixed management activity at two categories and other activity at three. Report successes separately.",
+  "evidence": [
+    {
+      "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+      "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    }
+  ],
+  "expected_output": "One row per interval, application, principal and source with category set, calls and successes.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-23T13:15:04Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "An application reaching several directory resource types in one interval may warrant review even at low request volume.",
+  "id": "HF-2026-0074",
+  "indicator_ids": [
+    "HF-IOC-584A40187B24C1",
+    "HF-IOC-9ACF9ECEC6C7F7",
+    "HF-IOC-6797CAF5ABEE5F",
+    "HF-IOC-A0E833FA253F86",
+    "HF-IOC-01210FF7005721",
+    "HF-IOC-E468CA62FF79E5",
+    "HF-IOC-1E858B6528914A",
+    "HF-IOC-86CF074F089D77",
+    "HF-IOC-7267EC9079CEC6",
+    "HF-IOC-FD9DA619BC3BA1",
+    "HF-IOC-47BBFC02A8050D",
+    "HF-IOC-1217805FC5E827",
+    "HF-IOC-5319265C5C304D",
+    "HF-IOC-EA0515A282D8E5",
+    "HF-IOC-A33910B2F52C84",
+    "HF-IOC-5382961BB237CB",
+    "HF-IOC-C4124B09264990",
+    "HF-IOC-0FAB32F9182E0D",
+    "HF-IOC-F143F16372D047",
+    "HF-IOC-A7E5C5AFC66C8E",
+    "HF-IOC-9355B27565A599",
+    "HF-IOC-EBE4614EDA9716",
+    "HF-IOC-EDA4363D2C7771"
+  ],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "MicrosoftGraphActivityLogs",
+  "profiles": [
+    "sentinel-azure"
+  ],
+  "published": "2026-12-23T13:15:04Z",
+  "release_id": "hf-20261223-0c334eb984fa",
+  "research": "storm-3429-identity-december",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "1a11576fb6d101b0bf90d52fbf8680f3962ac179badf992c285b2a436231ce76",
+  "source_ids": [
+    "HF-INT-929FFC98F1F0C0"
+  ],
+  "source_published": "2026-12-22",
+  "status": "partially_validated",
+  "tactic": "Discovery",
+  "tags": [
+    "Identity",
+    "Cloud"
+  ],
+  "technique": "T1087.004",
+  "title": "Graph Activity Across Directory Resource Categories",
+  "updated": "2026-12-23T13:15:04Z",
+  "validation": {
+    "date": "2026-12-23T13:15:04Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-azure": {
+      "profile_revision": 1,
+      "queries": {
+        "1": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+        },
+        "14": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+        },
+        "3": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+        },
+        "30": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+        },
+        "7": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where RequestMethod =~ \"GET\" and isnotempty(AppId) and isnotempty(ServicePrincipalId)\n| extend Root=tolower(extract(@\"/(v1[.]0|beta)/([a-zA-Z0-9]+)\", 2, RequestUri))\n| extend Area=case(Root in (\"devicemanagement\",\"deviceappmanagement\",\"devices\"), \"Devices\", Root in (\"users\"), \"Users\", Root in (\"groups\",\"directoryobjects\"), \"Groups\", Root in (\"applications\",\"serviceprincipals\",\"oauth2permissiongrants\"), \"Apps\", Root in (\"directoryroles\",\"directoryroletemplates\"), \"Roles\", Root in (\"organization\",\"domains\"), \"Tenant\", \"\")\n| where isnotempty(Area)\n| summarize Areas=make_set(Area, 6), Calls=count(), Successes=countif(ResponseStatusCode between (200 .. 299)), Management=countif(Root in (\"devicemanagement\",\"deviceappmanagement\")) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated,30m)\n| where array_length(Areas)>=3 or (Management>0 and array_length(Areas)>=2)\n| order by Calls desc\n"
+        }
+      },
+      "table": "MicrosoftGraphActivityLogs",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

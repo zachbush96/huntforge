@@ -1,0 +1,126 @@
+{
+  "confidence": "Microsoft reports these patterns in December 2026. Matches require corroboration and cannot identify Storm-3429 on their own.",
+  "considerations": [
+    "Requires populated MicrosoftGraphActivityLogs in Sentinel. The 23 cloud addresses are historical Microsoft observations. Check current ownership and collection gaps.",
+    "Approved mailbox connectors can use shared cloud infrastructure.",
+    "Check app permissions, sign-in history and mailbox audit logs. Response sizes do not establish data loss."
+  ],
+  "description": "Summarize successful Graph mail requests without displaying mailbox identifiers or message contents.",
+  "evidence": [
+    {
+      "claim": "Microsoft reports investigating Storm-3429 activity involving Ivanti ITSM integrations beginning December 18. Its report describes service principal authentication failures and successes, Microsoft Graph directory activity and mailbox access. Microsoft recommends reviewing records from December 17. The reported cloud addresses are time-sensitive leads and cannot establish attribution alone.",
+      "location": "Opening incident summary, Defender XDR detections, Advanced hunting queries, observed ATT&CK techniques and Microsoft-observed rows in the IOC table",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+    }
+  ],
+  "expected_output": "One row per app, principal and address with count, response bytes and time range.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-23T13:15:04Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "Successful mailbox reads associated with a reported source may indicate unexpected integration access.",
+  "id": "HF-2026-0075",
+  "indicator_ids": [
+    "HF-IOC-584A40187B24C1",
+    "HF-IOC-9ACF9ECEC6C7F7",
+    "HF-IOC-6797CAF5ABEE5F",
+    "HF-IOC-A0E833FA253F86",
+    "HF-IOC-01210FF7005721",
+    "HF-IOC-E468CA62FF79E5",
+    "HF-IOC-1E858B6528914A",
+    "HF-IOC-86CF074F089D77",
+    "HF-IOC-7267EC9079CEC6",
+    "HF-IOC-FD9DA619BC3BA1",
+    "HF-IOC-47BBFC02A8050D",
+    "HF-IOC-1217805FC5E827",
+    "HF-IOC-5319265C5C304D",
+    "HF-IOC-EA0515A282D8E5",
+    "HF-IOC-A33910B2F52C84",
+    "HF-IOC-5382961BB237CB",
+    "HF-IOC-C4124B09264990",
+    "HF-IOC-0FAB32F9182E0D",
+    "HF-IOC-F143F16372D047",
+    "HF-IOC-A7E5C5AFC66C8E",
+    "HF-IOC-9355B27565A599",
+    "HF-IOC-EBE4614EDA9716",
+    "HF-IOC-EDA4363D2C7771"
+  ],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "MicrosoftGraphActivityLogs",
+  "profiles": [
+    "sentinel-azure"
+  ],
+  "published": "2026-12-23T13:15:04Z",
+  "release_id": "hf-20261223-0c334eb984fa",
+  "research": "storm-3429-identity-december",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "017fb1858d6ddfe0c2b47eba865d91524476b0c627eb52bf92b6f9c8d7ea6c0f",
+  "source_ids": [
+    "HF-INT-929FFC98F1F0C0"
+  ],
+  "source_published": "2026-12-22",
+  "status": "partially_validated",
+  "tactic": "Collection",
+  "tags": [
+    "Identity",
+    "Cloud"
+  ],
+  "technique": "T1114.002",
+  "title": "Graph Mail Activity From Storm-3429 Reported Addresses",
+  "updated": "2026-12-23T13:15:04Z",
+  "validation": {
+    "date": "2026-12-23T13:15:04Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-azure": {
+      "profile_revision": 1,
+      "queries": {
+        "1": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(1d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+        },
+        "14": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(14d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+        },
+        "3": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(3d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+        },
+        "30": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(30d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+        },
+        "7": {
+          "json": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "MicrosoftGraphActivityLogs\n| where TimeGenerated > ago(7d)\n| where IPAddress in (\"43.162.217.241\", \"43.162.133.89\", \"119.28.10.96\", \"101.32.76.2\", \"43.132.115.221\", \"43.132.131.52\", \"43.162.132.81\", \"101.32.72.225\", \"43.132.193.105\", \"43.154.207.124\", \"129.226.120.225\", \"43.135.41.35\", \"43.135.19.148\", \"43.129.162.44\", \"43.135.87.132\", \"43.135.15.21\", \"43.132.198.185\", \"43.132.192.10\", \"101.32.202.214\", \"124.156.107.54\", \"43.159.193.195\", \"150.109.104.46\", \"101.32.207.229\") and RequestMethod =~ \"GET\" and ResponseStatusCode between (200 .. 299)\n| where tostring(parse_url(RequestUri).Path) has_any (\"messages\",\"mailFolders\")\n| summarize Calls=count(), Bytes=sum(ResponseSizeBytes), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated) by AppId, ServicePrincipalId, IPAddress\n| order by Calls desc\n"
+        }
+      },
+      "table": "MicrosoftGraphActivityLogs",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
