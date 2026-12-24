@@ -1,0 +1,69 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-142748",
+    "CVE-2026-145705"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+      "location": "Publisher feed entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-10",
+      "source": "cisco-talos",
+      "source_id": "cisco-talos:6b19bbd5ea808500012e57dc",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/"
+    },
+    {
+      "claim": "On December 10, Talos described NemesIIS exploitation and reported no IIS2Bleed exploitation observed by its team at that time. Its coverage section maps Snort 3 SID 301788 to IIS2Bleed.",
+      "location": "Observed exploitation, Recommendations and guidance, and Coverage",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-10",
+      "source": "cisco-talos",
+      "source_id": "cisco-talos:6b19bbd5ea808500012e57dc",
+      "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-10T11:20:51Z",
+  "hunts": [],
+  "id": "HF-INT-533FE8A204EEE2",
+  "in_window": true,
+  "kind": "Advisory",
+  "published": "2026-12-10",
+  "related": [
+    "HF-INT-0578992C795C5F",
+    "HF-INT-1FD98B9AABCDBD",
+    "HF-INT-2271491C65F631",
+    "HF-INT-22A0EDBA8C171A",
+    "HF-INT-2DB0CC67E94953",
+    "HF-INT-3B6665ED1C8B86",
+    "HF-INT-5005DE0F214FC7",
+    "HF-INT-5251B6FFE522B0",
+    "HF-INT-57C31569369402",
+    "HF-INT-5D490B5B072607",
+    "HF-INT-601AFEF2470B21",
+    "HF-INT-A8F80B84465A8B",
+    "HF-INT-C7DA010EAD1F8A",
+    "HF-INT-F39684731DDB0C"
+  ],
+  "release_id": "hf-20261224-86eda85950e9",
+  "retrieved": "2026-12-24T13:03:51Z",
+  "revision": 5,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "68f795b9edd78180ea0da3a9cef13363a83868bcc1537f550ce1205cf598bffd",
+  "source": "cisco-talos",
+  "source_id": "cisco-talos:6b19bbd5ea808500012e57dc",
+  "status": "active",
+  "summary": "Cisco Talos describes observed NemesIIS exploitation and distinguishes it from IIS2Bleed in HTTP.sys. Its December 10 assessment predates the December 16 KEV listing for CVE-2026-145705. For IIS2Bleed triage, Talos identifies Snort 3 SID 301788. Correlate alerts with proxy response metadata and host diagnostics.",
+  "tags": [
+    "Identity",
+    "Exploitation"
+  ],
+  "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+  "updated": "2026-12-17T13:08:17Z"
+}

@@ -1,0 +1,60 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-145459"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-23",
+      "epss": "0.005740000",
+      "percentile": "0.489940000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.00355000",
+      "percentile": "0.30893000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA lists exploitation of a MobileBackup SQL injection vulnerability in iOS and iPadOS. Processing an untrusted SQLite database during backup could lead to code execution. The federal remediation deadline is December 25, 2026.",
+      "location": "KEV 2026.12.22, CVE-2026-145459, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-145459",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-22T19:56:29Z",
+  "hunts": [],
+  "id": "HF-INT-D4C43EAF45411F",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "iOS and iPadOS",
+  "published": "2026-12-22",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-A05AA314A34508",
+    "HF-INT-F3D35A6777D2D9"
+  ],
+  "release_id": "hf-20261224-86eda85950e9",
+  "remediation_due": "2026-12-25",
+  "retrieved": "2026-12-24T13:03:51Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "aa676bd02140a0de8ebd1e08e753e6561225d0fb33e857fb1c55f7d26d96b82b",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-145459",
+  "status": "active",
+  "summary": "CISA lists exploitation of a MobileBackup SQL injection vulnerability in iOS and iPadOS. Processing an untrusted SQLite database during backup could lead to code execution. The federal remediation deadline is December 25, 2026.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Apple iOS and iPadOS SQL Injection Vulnerability",
+  "updated": "2026-12-22T23:01:04Z",
+  "vendor": "Apple"
+}

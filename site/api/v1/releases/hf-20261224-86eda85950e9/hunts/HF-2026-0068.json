@@ -1,0 +1,102 @@
+{
+  "confidence": "Microsoft reported the filenames in its December 14 DEUTZ case. Matches support triage and cannot identify the operator or establish AI use.",
+  "considerations": [
+    "Requires Windows endpoint file events with names and device identity. Renamed files and gaps in collection can hide activity.",
+    "Quarantine, forensic collection and authorized tests may reproduce filenames. A name match does not prove installation or execution.",
+    "Check file hashes, change records and update history. Compare the affected devices with the updater activity in HF-2026-0060 and process events in HF-2026-0061."
+  ],
+  "description": "Group December 3 campaign filenames by version across the selected period. Compare first and last file events and device counts to identify overlapping delivery waves. This view includes files outside Startup and does not require the updater as the direct writer.",
+  "evidence": [
+    {
+      "claim": "Microsoft reports rapid redistribution of a credential collection script in a December supply chain incident. Its linked DEUTZ investigation describes seven numbered VBScript variants on December 3. The connection to an ARTEX derivative remains tentative. The hosting estimates in Figure 1 are not victim counts.",
+      "location": "Opening discussion after Figure 1 and linked December 14 case HF-INT-DBE3E58AB6846B, Beaconing, downloaders, and script variants",
+      "modified": "2026-12-22",
+      "observation_date": "2026-12-03",
+      "published": "2026-12-22",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"
+    }
+  ],
+  "expected_output": "One row per reported filename with first and last event, event count, approximate device count and up to 25 device names.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-22T13:06:16Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "A cluster of reported script versions across endpoints may reveal repeated delivery through a common distribution channel.",
+  "id": "HF-2026-0068",
+  "indicator_ids": [],
+  "lookback": 30,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceFileEvents",
+  "profiles": [
+    "sentinel-endpoint"
+  ],
+  "published": "2026-12-22T13:06:16Z",
+  "release_id": "hf-20261224-86eda85950e9",
+  "research": "microsoft-december-rapid-script-revisions",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "ddad1d3861eda3045ba3f1de1edc7a701f633f002efe85858ea346386443ae0c",
+  "source_ids": [
+    "HF-INT-3219A00F04BE95"
+  ],
+  "source_published": "2026-12-22",
+  "status": "partially_validated",
+  "tactic": "Initial Access",
+  "tags": [
+    "Supply Chain",
+    "Agentic AI"
+  ],
+  "technique": "T1195.002",
+  "title": "DEUTZ Campaign Script Versions Across Endpoints",
+  "updated": "2026-12-22T13:06:16Z",
+  "validation": {
+    "date": "2026-12-22T13:06:16Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n"
+        },
+        "14": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n"
+        },
+        "3": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n"
+        },
+        "30": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n"
+        },
+        "7": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where ActionType in~ (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FileName in~ (\"zz9911v8.vbs\", \"zz9911v9.vbs\", \"zz9911v10.vbs\", \"zz9911v11.vbs\", \"zz9911v12.vbs\", \"zz9911v13.vbs\", \"zz9911v14.vbs\")\n| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)\n| order by FirstSeen asc\n"
+        }
+      },
+      "table": "DeviceFileEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
