@@ -1,0 +1,46 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Kaspersky reports malicious Python pickle data in model files and PyInstaller applications. Review model provenance and correlate unexpected outbound connections with model loading or application execution. File format alone does not establish malicious activity.",
+      "location": "Reverse shells in AI models, Shellcode in PyInstaller files, Pickle-based droppers and Indicators of compromise",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-16",
+      "source": "securelist",
+      "source_id": "securelist:122317",
+      "url": "https://securelist.com/python-pickle-exploitation/122317/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-16T10:13:58Z",
+  "hunts": [],
+  "id": "HF-INT-203A467991FDBF",
+  "in_window": true,
+  "kind": "Research",
+  "published": "2026-12-16",
+  "related": [],
+  "release_id": "hf-20261225-0bd923f78d2f",
+  "retrieved": "2026-12-25T19:20:03Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "415232eb1882dc4af9654b5598b80418062c25f63c9c57ef8d76a88d204caa42",
+  "software": [
+    "PyInstaller",
+    "Python"
+  ],
+  "source": "securelist",
+  "source_id": "securelist:122317",
+  "status": "active",
+  "summary": "Kaspersky reports malicious Python pickle data in model files and PyInstaller applications. Review model provenance and correlate unexpected outbound connections with model loading or application execution. File format alone does not establish malicious activity.",
+  "tags": [
+    "Supply Chain",
+    "Exploitation",
+    "Malware"
+  ],
+  "title": "Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution",
+  "updated": "2026-12-16T13:05:42Z"
+}

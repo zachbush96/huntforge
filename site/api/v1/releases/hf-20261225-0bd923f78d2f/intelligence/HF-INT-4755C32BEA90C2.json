@@ -1,0 +1,74 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-156441"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-25",
+      "epss": "0.016240000",
+      "percentile": "0.775970000"
+    },
+    {
+      "date": "2026-12-24",
+      "epss": "0.01404000",
+      "percentile": "0.74183000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.00817000",
+      "percentile": "0.59096000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.00817000",
+      "percentile": "0.58992000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.00597000",
+      "percentile": "0.50124000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA lists exploitation of a missing authentication check in Quantum CatDV Server. Unauthorized account creation could grant administrative access. Review new accounts and privilege assignments. The federal remediation deadline is December 26, 2026.",
+      "location": "KEV 2026.12.23, CVE-2026-156441, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-23",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-156441",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156441"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-23T23:02:01Z",
+  "hunts": [],
+  "id": "HF-INT-4755C32BEA90C2",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "CatDV",
+  "published": "2026-12-23",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-C231F62FA3408A"
+  ],
+  "release_id": "hf-20261225-0bd923f78d2f",
+  "remediation_due": "2026-12-26",
+  "retrieved": "2026-12-25T19:20:03Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "9966f931c05318dc40addbf2dd5fe42452cbee72c7704ff085e8d24078cf8ff7",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-156441",
+  "status": "active",
+  "summary": "CISA lists exploitation of a missing authentication check in Quantum CatDV Server. Unauthorized account creation could grant administrative access. Review new accounts and privilege assignments. The federal remediation deadline is December 26, 2026.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+  "updated": "2026-12-23T23:02:01Z",
+  "vendor": "Quantum"
+}

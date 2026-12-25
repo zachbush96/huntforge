@@ -1,0 +1,41 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Unit 42 describes identity-based extortion involving unusual cloud sign-ins and attempts to register MFA methods. Compare successful sign-ins with each user’s location history and review subsequent registration events across accounts sharing the same IP address. Confirm legitimate enrollment and travel before escalation.",
+      "location": "Anonymized and Unusual Sign-Ins and MFA Persistence",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "unit-42",
+      "source_id": "unit-42:191523",
+      "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-18T18:08:05Z",
+  "hunts": [],
+  "id": "HF-INT-BBB938B42CA652",
+  "in_window": true,
+  "kind": "Research",
+  "published": "2026-12-18",
+  "related": [],
+  "release_id": "hf-20261225-0bd923f78d2f",
+  "retrieved": "2026-12-25T19:20:03Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "e92d96a8afb0c302d6b317d6cb90c68f55aa62227f0a98a6d433737617fe6d35",
+  "source": "unit-42",
+  "source_id": "unit-42:191523",
+  "status": "active",
+  "summary": "Unit 42 describes identity-based extortion involving unusual cloud sign-ins and attempts to register MFA methods. Compare successful sign-ins with each user’s location history and review subsequent registration events across accounts sharing the same IP address. Confirm legitimate enrollment and travel before escalation.",
+  "tags": [
+    "Phishing",
+    "Identity"
+  ],
+  "title": "The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement",
+  "updated": "2026-12-18T23:05:34Z"
+}

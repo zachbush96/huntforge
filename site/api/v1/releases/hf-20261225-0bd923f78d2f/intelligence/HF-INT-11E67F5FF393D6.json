@@ -1,0 +1,84 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-155112"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-25",
+      "epss": "0.031280000",
+      "percentile": "0.886250000"
+    },
+    {
+      "date": "2026-12-24",
+      "epss": "0.03128000",
+      "percentile": "0.88621000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.03128000",
+      "percentile": "0.88607000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.03128000",
+      "percentile": "0.88573000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.03292000",
+      "percentile": "0.89142000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.03215000",
+      "percentile": "0.88862000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.03215000",
+      "percentile": "0.88856000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA reports exploitation of CVE-2026-155112. Insufficient parameter handling in MiCollab conferencing may allow an authenticated user to execute system commands. Federal remediation due 2026-12-21.",
+      "location": "KEV 2026.12.18, CVE-2026-155112, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-18",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-155112",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155112"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-19T02:16:12Z",
+  "hunts": [],
+  "id": "HF-INT-11E67F5FF393D6",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "MiCollab",
+  "published": "2026-12-18",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-74D895AC5F3515"
+  ],
+  "release_id": "hf-20261225-0bd923f78d2f",
+  "remediation_due": "2026-12-21",
+  "retrieved": "2026-12-25T19:20:03Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "b83d7d0d092603af20134c1cd28ad4cd4f4895392c0f532b5410960df951003b",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-155112",
+  "status": "active",
+  "summary": "CISA reports exploitation of CVE-2026-155112. Insufficient parameter handling in MiCollab conferencing may allow an authenticated user to execute system commands. Federal remediation due 2026-12-21.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Mitel MiCollab OS Command Injection Vulnerability",
+  "updated": "2026-12-19T13:06:03Z",
+  "vendor": "Mitel"
+}

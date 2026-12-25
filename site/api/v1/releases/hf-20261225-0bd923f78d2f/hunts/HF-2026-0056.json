@@ -1,0 +1,143 @@
+{
+  "confidence": "Microsoft Threat Intelligence reported these campaign artifacts and behavior. Verify each match against endpoint context.",
+  "considerations": [
+    "Requires a hostname or full URL in RemoteUrl. The report date and indicator review date govern use of these destinations.",
+    "Proxies, scanners and approved analysis can produce hits. Confirm connection outcome and process context. A destination match alone cannot establish transfer or impact."
+  ],
+  "description": "Find endpoint connection events for the three current campaign hostnames reported by Microsoft.",
+  "evidence": [
+    {
+      "claim": "Microsoft Threat Intelligence documented a Windows ClickFix campaign that installed a misleading PDF Viewer browser extension and ran OpenCode from campaign-specific paths. Its analysis supports process, file and network pivots. Captured task instructions describe possible browser data collection and archive staging. Confirm actual collection and transfer in telemetry.",
+      "location": "Attack chain overview, Indicators of compromise, Advanced hunting queries, and MITRE ATT&CK techniques observed",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-08",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+    }
+  ],
+  "expected_output": "One row per endpoint event with an exact reported campaign hostname and initiator context.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-15T15:34:02Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "A normalized destination hostname matching the campaign set can scope devices that may have contacted its infrastructure.",
+  "id": "HF-2026-0056",
+  "indicator_ids": [
+    "HF-IOC-890896D06A4C8C",
+    "HF-IOC-B095664590038F",
+    "HF-IOC-CC150301281C2E"
+  ],
+  "lookback": 14,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceNetworkEvents",
+  "profiles": [
+    "sentinel-endpoint",
+    "defender-xdr"
+  ],
+  "published": "2026-12-15T15:34:02Z",
+  "release_id": "hf-20261225-0bd923f78d2f",
+  "research": "clickfix-pdfviewer-opencode",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "aa3bd53920850e1169f02797011be67f4bc75b069f78611d4fbf23274b274ae2",
+  "source_ids": [
+    "HF-INT-CC4AC10108B54C"
+  ],
+  "source_published": "2026-12-08",
+  "status": "partially_validated",
+  "tactic": "Command and Control",
+  "tags": [
+    "Agentic AI",
+    "Social engineering",
+    "Browser security"
+  ],
+  "technique": "T1071.001",
+  "title": "ClickFix Campaign Infrastructure Contact",
+  "updated": "2026-12-15T15:34:02Z",
+  "validation": {
+    "date": "2026-12-15T15:34:02Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 20
+  },
+  "variants": {
+    "defender-xdr": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(1d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(1d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n"
+        },
+        "14": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(14d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(14d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n"
+        },
+        "3": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(3d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(3d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n"
+        },
+        "30": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n"
+        },
+        "7": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(7d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(7d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project Timestamp, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by Timestamp desc\n"
+        }
+      },
+      "table": "DeviceNetworkEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    },
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(1d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(1d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(14d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(14d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(3d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(3d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(30d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(30d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(7d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(7d)\n| where isnotempty(RemoteUrl)\n| extend ParsedUrl = parse_url(iff(RemoteUrl contains \"://\", RemoteUrl, strcat(\"https://\",RemoteUrl)))\n| extend CampaignHost = tolower(trim_end(@\"\\.+\",tostring(ParsedUrl.Host)))\n| where CampaignHost in (\"wln.ink\", \"pt.macbookboost.pro\", \"pt.macosboost.pro\")\n| project TimeGenerated, DeviceName, ActionType, CampaignHost, RemoteIP, RemotePort, InitiatingProcessFileName\n| order by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceNetworkEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
