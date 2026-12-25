@@ -1,0 +1,6 @@
+AADServicePrincipalSignInLogs
+| where TimeGenerated > ago(14d)
+| where ResultType in ("7000215", "7000222", "700016", "700027") and isnotempty(IPAddress) and isnotempty(AppId)
+| summarize Failures=count(), Apps=make_set(AppId, 20), Errors=make_set(ResultType, 4) by IPAddress, Hour=bin(TimeGenerated, 1h)
+| where array_length(Apps) >= 3
+| order by Failures desc

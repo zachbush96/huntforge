@@ -1,0 +1,53 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Microsoft documented a software distribution compromise in which the DEUTZ updater wrote script artifacts into Windows Startup. It also observed the Startup launcher running PowerShell. These behaviors support separate file and process triage on affected endpoints.",
+      "location": "Initial access: Payloads written by a trusted updater, Persistence and execution through the Startup folder, and Advanced hunting queries",
+      "modified": "2026-12-14",
+      "observation_date": null,
+      "published": "2026-12-14",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-15T10:49:54Z",
+  "hunts": [
+    "HF-2026-0060",
+    "HF-2026-0061"
+  ],
+  "id": "HF-INT-DBE3E58AB6846B",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-12-14",
+  "related": [],
+  "release_id": "hf-20261225-42855fc5f4b8",
+  "retrieved": "2026-12-25T12:57:57Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "77443e6f2092b9058bbdcdc397e80370285bb63500ee91668b71d5f88937a539",
+  "software": [
+    "DEUTZ Update Tool",
+    "ARTEX"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+  "status": "active",
+  "summary": "Microsoft documented a software distribution compromise in which the DEUTZ updater wrote script artifacts into Windows Startup. It also observed the Startup launcher running PowerShell. These behaviors support separate file and process triage on affected endpoints.",
+  "tags": [
+    "Supply Chain",
+    "Persistence"
+  ],
+  "techniques": [
+    "T1547.001",
+    "T1059.001"
+  ],
+  "title": "Agentic offensive framework used in software supply chain attack affecting hundreds",
+  "updated": "2026-12-15T15:34:02Z"
+}

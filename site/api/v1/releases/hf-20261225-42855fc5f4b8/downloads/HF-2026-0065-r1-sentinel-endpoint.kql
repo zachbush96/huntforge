@@ -1,0 +1,6 @@
+DeviceFileEvents
+| where TimeGenerated > ago(7d)
+| where ActionType in~ ("FileCreated", "FileModified", "FileRenamed")
+| where FolderPath startswith "/etc/cron" or FolderPath startswith "/var/spool/cron" or (FolderPath == "/etc" and FileName == "crontab")
+| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName
+| order by TimeGenerated desc

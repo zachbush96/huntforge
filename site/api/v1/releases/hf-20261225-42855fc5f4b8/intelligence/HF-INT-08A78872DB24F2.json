@@ -1,0 +1,46 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2020-1472"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "The DFIR Report describes a tax-themed script linked to Lunar Spider, followed by credential theft and data transfers using Rclone and FTP. The report describes an attempted use of CVE-2020-1472 during lateral movement. It does not establish success for that attempt.",
+      "location": "Key Takeaways and Zerologon attempt during lateral movement",
+      "modified": null,
+      "observation_date": null,
+      "published": "2025-09-29",
+      "source": "dfir-report",
+      "source_id": "dfir-report:48447",
+      "url": "https://thedfirreport.com/2025/09/29/from-a-single-click-how-lunar-spider-enabled-a-near-two-month-intrusion/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-11-25T16:21:23Z",
+  "hunts": [],
+  "id": "HF-INT-08A78872DB24F2",
+  "in_window": false,
+  "kind": "Research",
+  "published": "2025-09-29",
+  "related": [
+    "HF-INT-79274682724605"
+  ],
+  "release_id": "hf-20261225-42855fc5f4b8",
+  "retrieved": "2026-12-25T12:57:57Z",
+  "revision": 3,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "a2fff0b481dafb9d4258f6575a95eeded78f2d2d7c8d87b298475865dfccac2e",
+  "source": "dfir-report",
+  "source_id": "dfir-report:48447",
+  "status": "active",
+  "summary": "The DFIR Report describes a tax-themed script linked to Lunar Spider, followed by credential theft and data transfers using Rclone and FTP. The report describes an attempted use of CVE-2020-1472 during lateral movement. It does not establish success for that attempt.",
+  "tags": [
+    "Identity",
+    "Malware",
+    "Exfiltration"
+  ],
+  "title": "From a Single Click: How Lunar Spider Enabled a Near Two-Month Intrusion",
+  "updated": "2026-12-21T23:04:19Z"
+}

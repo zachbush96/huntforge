@@ -1,0 +1,60 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-143945"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "As of December 22, Microsoft reported no observed exploitation or related customer compromise for CVE-2026-143945. It describes possible Node.js crashes, shell launches, downloads and discovery commands. Verify running versions and patch affected deployments. The technique mappings describe hypothetical activity.",
+      "location": "What we are seeing, Microsoft Defender XDR detections, Advanced hunting queries 1 through 5 and MITRE ATT&CK Techniques",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-22",
+      "source": "microsoft",
+      "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-23T13:07:53Z",
+  "hunts": [
+    "HF-2026-0069",
+    "HF-2026-0070"
+  ],
+  "id": "HF-INT-91B1498E93754F",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-12-22",
+  "related": [
+    "HF-INT-C19668732DDD4D"
+  ],
+  "release_id": "hf-20261225-42855fc5f4b8",
+  "retrieved": "2026-12-25T12:57:57Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "f328a6757c59c9b74f7de37e4ddf3e901f73bf3655e172f1f6f2e91f719c8a6a",
+  "software": [
+    "Node.js"
+  ],
+  "source": "microsoft",
+  "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+  "status": "active",
+  "summary": "As of December 22, Microsoft reported no observed exploitation or related customer compromise for CVE-2026-143945. It describes possible Node.js crashes, shell launches, downloads and discovery commands. Verify running versions and patch affected deployments. The technique mappings describe hypothetical activity.",
+  "tags": [
+    "Node.js",
+    "Exposure"
+  ],
+  "techniques": [
+    "T1059.004",
+    "T1105",
+    "T1033",
+    "T1082",
+    "T1190",
+    "T1499.004"
+  ],
+  "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+  "updated": "2026-12-23T13:07:53Z"
+}

@@ -1,0 +1,59 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-144980"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-24",
+      "epss": "0.011720000",
+      "percentile": "0.692790000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.00759000",
+      "percentile": "0.57190000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA lists exploitation of an information disclosure vulnerability in the Movable Type Data API. An unauthenticated user could obtain sensitive information from list operations. The federal remediation deadline is December 26, 2026.",
+      "location": "KEV 2026.12.23, CVE-2026-144980, shortDescription and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-23",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-144980",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-144980"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-23T23:02:01Z",
+  "hunts": [],
+  "id": "HF-INT-35A2D1B5F324B4",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Movable Type",
+  "published": "2026-12-23",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-C231F62FA3408A"
+  ],
+  "release_id": "hf-20261225-42855fc5f4b8",
+  "remediation_due": "2026-12-26",
+  "retrieved": "2026-12-25T12:57:57Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "bf13ce8fe3d031ec9e47b17e812d04978fec26f830b7cdac626e945fb02d02a9",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-144980",
+  "status": "active",
+  "summary": "CISA lists exploitation of an information disclosure vulnerability in the Movable Type Data API. An unauthenticated user could obtain sensitive information from list operations. The federal remediation deadline is December 26, 2026.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+  "updated": "2026-12-23T23:02:01Z",
+  "vendor": "Six Apart"
+}
