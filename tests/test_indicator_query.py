@@ -2,7 +2,7 @@ import json
 import re
 import unittest
 from copy import deepcopy
-from datetime import date
+from datetime import date, timedelta
 from unittest.mock import patch
 
 from pipeline.collect import CATALOG, PROFILE_CATALOG
@@ -101,9 +101,17 @@ class IndicatorQueryTests(unittest.TestCase):
         self.assertEqual(result["exclusion_counts"], {"expired": 1, "review_due": 1, "not_reported": 1})
         self.assertEqual(len(next(iter(inline_indicators(result["queries"]["30"]).values()))), 1)
 
+    def eligible_fixture(self, row):
+        fixture = deepcopy(row)
+        day = date.fromisoformat(self.as_of)
+        fixture.update(reported=(day - timedelta(days=1)).isoformat(),
+                       aging_review=(day + timedelta(days=1)).isoformat(),
+                       source_expires=None)
+        return fixture
+
     def test_exact_url_case_and_multiple_provenance_records(self):
-        original = deepcopy(next(row for row in self.catalog["indicators"] if row["type"] == "url"))
-        original.update(value="HTTPS://EXAMPLE.ORG/Case?Token=AbC", reported="2026-11-01", aging_review="2026-12-31")
+        original = self.eligible_fixture(next(row for row in self.catalog["indicators"] if row["type"] == "url"))
+        original["value"] = "HTTPS://EXAMPLE.ORG/Case?Token=AbC"
         another = {**original, "record_id": self.catalog["records"][1]["id"]}
         first = self.compile([original, another, original])
         second = self.compile([another, original])
@@ -120,7 +128,7 @@ class IndicatorQueryTests(unittest.TestCase):
         self.assertEqual({row["IntelRecordId"] for row in matches[url]}, {original["record_id"], another["record_id"]})
 
     def test_text_stays_in_the_data_literal_and_zero_rows_skip_validation(self):
-        indicator = deepcopy(self.catalog["indicators"][0])
+        indicator = self.eligible_fixture(self.catalog["indicators"][0])
         context = 'Example "text"; quoted Unicode and newline:\n| take 1 // \N{GREEK SMALL LETTER PI}'
         indicator["context"] = context
         result = self.compile([indicator])
