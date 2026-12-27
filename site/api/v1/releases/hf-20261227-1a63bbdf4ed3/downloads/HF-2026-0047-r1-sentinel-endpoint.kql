@@ -1,0 +1,7 @@
+DeviceProcessEvents
+| where TimeGenerated > ago(14d)
+| where FileName in~ ("python.exe", "pythonw.exe")
+| where FolderPath contains @"\DeviceSync\b2\py39"
+| where ProcessCommandLine contains "py_client_b2_dll.py" or ProcessCommandLine contains "py_client_dsv2.py"
+| project TimeGenerated, DeviceName, AccountName, InitiatingProcessFileName, FileName, FolderPath, ProcessCommandLine
+| order by TimeGenerated desc
