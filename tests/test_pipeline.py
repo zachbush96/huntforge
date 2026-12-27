@@ -145,6 +145,11 @@ class CollectorTests(unittest.TestCase):
         with patch("pipeline.collect.kev", side_effect=TimeoutError), patch("pipeline.collect.epss", side_effect=TimeoutError), \
                 patch("pipeline.collect.advisory", side_effect=inputs), patch("pipeline.collect.shadowserver", side_effect=TimeoutError), \
                 patch("pipeline.collect.attack", return_value=(reference,{"coverage":"reference"})):
+            # The checked-in catalog may predate reviewed notes and research.
+            # Establish a publication with those inputs before adding the test seed.
+            original_ids = {row["id"] for row in previous["records"]}
+            previous, _, _ = collection(start, end, previous, "2026-11-26T11:00:00Z")
+            self.assertTrue(original_ids.issubset({row["id"] for row in previous["records"]}))
             after, changes, _ = collection(start, end, previous, "2026-11-26T12:00:00Z", seed)
         self.assertEqual([x["state"] for x in after["sources"] if x["id"] == "cisa-kev"], ["cached"])
         for source in ("cert-fr", "unit-42", "cisco-talos"):
