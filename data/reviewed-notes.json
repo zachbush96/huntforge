@@ -638,6 +638,25 @@
     },
     "intake": "a5982319dfcf6f2a31ce4cf97aab1f1434d31e64b273067175d255f99d233400"
   },
+  "HF-INT-111D3BB6215C10": {
+    "fields": {
+      "cves": [],
+      "evidence": [
+        {
+          "claim": "Unit 42 describes misuse of ScreenConnect and AnyDesk in two intrusion sets. Check whether the tool is approved on the host, then review the installer parent, installation path and child processes. Legitimate support sessions can produce similar activity.",
+          "location": "Executive Summary, Abuse with RMMs in Practice, Delivery, Hiding and Impact",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-28",
+          "source": "unit-42",
+          "source_id": "unit-42:192526",
+          "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"
+        }
+      ],
+      "summary": "Unit 42 describes misuse of ScreenConnect and AnyDesk in two intrusion sets. Check whether the tool is approved on the host, then review the installer parent, installation path and child processes. Legitimate support sessions can produce similar activity."
+    },
+    "intake": "66b63a3bfeb98844ae0b78504b1a610a46a8985d46748aa73a8d9437dc7ad4e2"
+  },
   "HF-INT-11E67F5FF393D6": {
     "fields": {
       "evidence": [
@@ -2068,6 +2087,29 @@
       "summary": "Kaspersky describes affected ASP.NET deployments for CVE-2026-142748 and lists detection coverage for its own products. Confirm product-specific alerts on affected hosts before drawing incident conclusions."
     },
     "intake": "4921c51c04816490d27bf8f0812a2da4113adbf927ad5059ae2be07eb9999164"
+  },
+  "HF-INT-253932536AB08D": {
+    "fields": {
+      "cves": [
+        "CVE-2026-139968",
+        "CVE-2026-152654",
+        "CVE-2026-155261"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA added vulnerabilities in Six Apart Movable Type, SonicWall SMA1000 appliances and Rocket Terminal Emulator to KEV based on active exploitation. Check each product against vendor remediation guidance.",
+          "location": "Alert introduction and three catalog additions",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-28",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "summary": "CISA added vulnerabilities in Six Apart Movable Type, SonicWall SMA1000 appliances and Rocket Terminal Emulator to KEV based on active exploitation. Check each product against vendor remediation guidance."
+    },
+    "intake": "ba8affce319ee285c9fe02bca6b666bc75d5ffd1e3e3e1355304e8fa41b0d942"
   },
   "HF-INT-278E30A66B3EF7": {
     "fields": {
@@ -8631,6 +8673,27 @@
     },
     "intake": "30100aa9dc9bce3ca601c682835b701cc2572b9e3df3e7247cffce3064167c44"
   },
+  "HF-INT-976A6AB56C62D4": {
+    "fields": {
+      "cves": [
+        "CVE-2026-159194"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports remote code execution risk in Forgejo 17.x before 17.0.15 and versions before 15.0.15. The advisory cites exploitation since December 24. Check deployed versions against the Forgejo release notes.",
+          "location": "Systemes affectes, Identifiants, Exploitation and Documentation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-28",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1754",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/"
+        }
+      ],
+      "summary": "CERT-FR reports remote code execution risk in Forgejo 17.x before 17.0.15 and versions before 15.0.15. The advisory cites exploitation since December 24. Check deployed versions against the Forgejo release notes."
+    },
+    "intake": "100963b1bf08b5808b8456f4f8c231e22f507aeaccc81af28a837fad196ce9b5"
+  },
   "HF-INT-98768D50F2230D": {
     "fields": {
       "evidence": [
@@ -9881,6 +9944,30 @@
     },
     "intake": "7298b18fa190a813366a487dfa49bc1ae22c5ae2da4eb683807243d535a73a5e"
   },
+  "HF-INT-D5685F7E222745": {
+    "fields": {
+      "cves": [
+        "CVE-2026-160308",
+        "CVE-2026-160309",
+        "CVE-2026-160310",
+        "CVE-2026-160325"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR lists four vulnerabilities in easypanel before 2.32.2 involving security policy bypass or remote code execution. The advisory references a public proof of concept. It does not establish exploitation in the wild.",
+          "location": "Systemes affectes, Risques, Identifiants and Exploitation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-28",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1756",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1756/"
+        }
+      ],
+      "summary": "CERT-FR lists four vulnerabilities in easypanel before 2.32.2 involving security policy bypass or remote code execution. The advisory references a public proof of concept. It does not establish exploitation in the wild."
+    },
+    "intake": "6783fa0366d8f7c47bba8121cffbfe1e4038486ebe3e80391710c1b45f06e2cf"
+  },
   "HF-INT-D6080BEC31A689": {
     "fields": {
       "evidence": [
@@ -10062,6 +10149,27 @@
       "summary": "Kaspersky describes how gaps in update chains, product naming differences and distribution-specific package metadata affect OS vulnerability assessments. Reconcile Windows update history and Linux package versions with vendor guidance before classifying a system as affected."
     },
     "intake": "76591d2966cbcb473fb1a4f4c7a2558dffbd1b597507991baa3d4d2d81a74349"
+  },
+  "HF-INT-E6852968A63FFE": {
+    "fields": {
+      "cves": [
+        "CVE-2026-160184"
+      ],
+      "evidence": [
+        {
+          "claim": "CERT-FR reports remote code execution risk in HestiaCP before 1.10.6. The advisory cites a published proof of concept. It does not establish exploitation in the wild.",
+          "location": "Systemes affectes, Identifiants and Exploitation",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-28",
+          "source": "cert-fr",
+          "source_id": "cert-fr:CERTFR-2026-AVI-1755",
+          "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1755/"
+        }
+      ],
+      "summary": "CERT-FR reports remote code execution risk in HestiaCP before 1.10.6. The advisory cites a published proof of concept. It does not establish exploitation in the wild."
+    },
+    "intake": "8749b6ee16cccd73025ba62c06e460ccfa02cd8c1aaea86753598805b09834b7"
   },
   "HF-INT-E8C7FB668C562C": {
     "fields": {
