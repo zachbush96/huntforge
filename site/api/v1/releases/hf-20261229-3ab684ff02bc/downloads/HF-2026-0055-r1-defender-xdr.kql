@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where FileName =~ "opencode.exe" and InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe")
+| where FolderPath contains @"\PDFViewer\opencode" and ProcessCommandLine contains "--auto"
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine
+| order by Timestamp desc
