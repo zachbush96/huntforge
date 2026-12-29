@@ -1,0 +1,7 @@
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FolderPath startswith "/"
+| where FileName =~ "ssh"
+| where InitiatingProcessFileName in~ ("httpd", "apache2", "nginx", "php", "php-cgi", "java", "mysqld", "postgres") or InitiatingProcessFileName startswith "php-fpm"
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName
+| order by Timestamp desc

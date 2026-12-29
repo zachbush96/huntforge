@@ -1,0 +1,104 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-155261"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-29",
+      "epss": "0.013960000",
+      "percentile": "0.740610000"
+    },
+    {
+      "date": "2026-12-28",
+      "epss": "0.00584000",
+      "percentile": "0.49252000"
+    },
+    {
+      "date": "2026-12-27",
+      "epss": "0.00584000",
+      "percentile": "0.49234000"
+    },
+    {
+      "date": "2026-12-26",
+      "epss": "0.00584000",
+      "percentile": "0.49218000"
+    },
+    {
+      "date": "2026-12-25",
+      "epss": "0.00584000",
+      "percentile": "0.49469000"
+    },
+    {
+      "date": "2026-12-24",
+      "epss": "0.00584000",
+      "percentile": "0.49555000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.00584000",
+      "percentile": "0.49529000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.00584000",
+      "percentile": "0.49445000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.00584000",
+      "percentile": "0.49460000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.00584000",
+      "percentile": "0.49456000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.00584000",
+      "percentile": "0.49432000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA added CVE-2026-155261 to KEV based on active exploitation. Rocket Terminal Emulator Web Edition may relay connections to destinations reachable from the application server. Compare its network activity with approved terminal hosts. Federal remediation due 2026-12-31.",
+      "location": "KEV CVE-2026-155261, shortDescription, dateAdded and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-155261",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-29T04:40:37Z",
+  "hunts": [],
+  "id": "HF-INT-6FE9CB862A8284",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Rocket Terminal Emulator",
+  "published": "2026-12-28",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-253932536AB08D"
+  ],
+  "release_id": "hf-20261229-c906af9e1ec1",
+  "remediation_due": "2026-12-31",
+  "retrieved": "2026-12-29T19:21:35Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "72aa20c44718b396a4b5409bc55de5665e9472ed752d3fe984a47c8707ee3a49",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-155261",
+  "status": "active",
+  "summary": "CISA added CVE-2026-155261 to KEV based on active exploitation. Rocket Terminal Emulator Web Edition may relay connections to destinations reachable from the application server. Compare its network activity with approved terminal hosts. Federal remediation due 2026-12-31.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+  "updated": "2026-12-29T19:02:17Z",
+  "vendor": "Rocket Software"
+}
