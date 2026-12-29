@@ -1,0 +1,79 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-139968"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-28",
+      "epss": "0.022310000",
+      "percentile": "0.838260000"
+    },
+    {
+      "date": "2026-12-27",
+      "epss": "0.02231000",
+      "percentile": "0.83817000"
+    },
+    {
+      "date": "2026-12-26",
+      "epss": "0.02231000",
+      "percentile": "0.83808000"
+    },
+    {
+      "date": "2026-12-25",
+      "epss": "0.02231000",
+      "percentile": "0.83829000"
+    },
+    {
+      "date": "2026-12-24",
+      "epss": "0.01089000",
+      "percentile": "0.67268000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.01089000",
+      "percentile": "0.67232000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-139968",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-139968"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-29T04:40:37Z",
+  "hunts": [],
+  "id": "HF-INT-6BF23031F66B90",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Movable Type",
+  "published": "2026-12-28",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-253932536AB08D"
+  ],
+  "release_id": "hf-20261228-7c468db32124",
+  "remediation_due": "2026-12-31",
+  "retrieved": "2026-12-29T04:40:37Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "974a2368a8d3d0f7c1b95bf18a52c7487b89846e73efef917e159f7d841753a6",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-139968",
+  "status": "active",
+  "summary": "CISA added CVE-2026-139968 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2026-12-31.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Six Apart Movable Type Code Injection Vulnerability",
+  "updated": "2026-12-29T04:40:37Z",
+  "vendor": "Six Apart"
+}

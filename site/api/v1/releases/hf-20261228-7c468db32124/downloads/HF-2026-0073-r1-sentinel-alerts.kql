@@ -1,0 +1,5 @@
+SecurityAlert
+| where TimeGenerated > ago(14d)
+| where AlertName in~ ("Failed service principal sign-ins across multiple applications from a suspicious IP address", "Suspicious service principal sign-in from a threat-associated IP address")
+| project TimeGenerated, ProductName, AlertName, AlertSeverity, CompromisedEntity, SystemAlertId
+| order by TimeGenerated desc
