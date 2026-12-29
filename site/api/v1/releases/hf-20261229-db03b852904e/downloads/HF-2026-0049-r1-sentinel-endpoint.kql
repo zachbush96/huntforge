@@ -1,0 +1,6 @@
+DeviceEvents
+| where TimeGenerated > ago(14d)
+| where ActionType in ("ScheduledTaskCreated", "ScheduledTaskUpdated")
+| where AdditionalFields contains "MicrosoftEdge_dcntel"
+| project TimeGenerated, DeviceName, ActionType, InitiatingProcessFileName, AdditionalFields
+| order by TimeGenerated desc
