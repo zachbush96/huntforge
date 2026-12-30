@@ -1,0 +1,10 @@
+# Weekly threat hunting package
+
+The Wednesday edition covers the previous Thursday through Wednesday inclusive, using publisher dates and the America/New_York calendar. December 30, 2026 is the first edition. The download stays fixed between weekly runs. The Hunts view rolls forward with each daily release, so its seven-day list may differ from the frozen edition.
+
+1. Reconcile main, the accepted catalogs and any pending reviewed work. Collect the latest available records in isolation. Review every source publication in the window, including related CVEs, and distinguish observed activity from possible impact. Document missing evidence.
+2. Reuse equivalent hunts and author missing evidence-backed rules. Preserve publisher identities, review requirements and evidence gates. Recollect with the accepted catalogs, run the locked analyzer and resolve quarantines. An empty week requires another evidence review before packaging. Never advance the date on old material.
+3. In an ignored JSON file, map each uncovered intelligence ID to a specific reason. Use an empty object if all records have coverage. After the reviewed collection, run `python -m pipeline.weekly --through YYYY-MM-DD --gaps .cache/gaps.json` for the due Wednesday. The generator refuses empty, incomplete, duplicate and backdated editions.
+4. Run the README tests, build, verification and browser checks. The paired public files `website/weekly.zip` and `website/weekly.js` travel together in the reviewed release. Keep scratch files and unreviewed inputs out of Git. Check the deployed checksum, homepage download, date filter and archived publication before declaring success.
+
+The ZIP contains one directory per represented ATT&CK tactic and one subdirectory per hunt. Each profile-specific text file includes executable KQL with commented interpretation, limitations, triage and evidence. Choose one compatible profile for each hunt. Seven days is the rolling telemetry lookback at execution. SecurityAlert queries require upstream alerts and cannot replace event-level coverage. No tenant execution is implied.

@@ -1063,5 +1063,275 @@
     ],
     "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+  },
+  {
+    "claim": "Unit 42 documents misuse of ScreenConnect and AnyDesk. Check installer ancestry, paths, related file hashes and network activity against authorized support operations. Tool presence alone does not show misuse.",
+    "cves": [],
+    "date": "2026-12-28",
+    "indicators": [],
+    "key": "week52-15c10",
+    "location": "Delivery, Hiding, Impact and Indicators of Compromise, including Table 1",
+    "source": "unit-42",
+    "tags": [
+      "APT Activity",
+      "LOLBins"
+    ],
+    "techniques": [
+      "T1219.002",
+      "T1036",
+      "T1105",
+      "T1219",
+      "T1071.001",
+      "T1071"
+    ],
+    "title": "Abuse With RMMs: The Needle in a Haystack",
+    "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"
+  },
+  {
+    "claim": "Securelist describes periodic callbacks, including fixed and variable intervals. Regular traffic can also come from routine services.",
+    "cves": [],
+    "date": "2026-12-28",
+    "indicators": [],
+    "key": "week52-5b449",
+    "location": "Beaconing, Framework examples and timing discussion",
+    "source": "securelist",
+    "tags": [
+      "Malware"
+    ],
+    "techniques": [
+      "T1071"
+    ],
+    "title": "What happens after infection? A look at common C2 communication methods",
+    "url": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/"
+  },
+  {
+    "claim": "Microsoft describes Storm-3429 using trusted integrations, enumerating directory resources and adding application credentials in some tenants.",
+    "cves": [
+      "CVE-2026-143945"
+    ],
+    "date": "2026-12-30",
+    "indicators": [],
+    "key": "week52-97c84",
+    "location": "What we are seeing, abuse of trusted application integrations",
+    "source": "microsoft",
+    "tags": [
+      "Agentic AI"
+    ],
+    "techniques": [
+      "T1098.001"
+    ],
+    "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/"
+  },
+  {
+    "claim": "CISA added Movable Type, SonicWall SMA1000 and Rocket Terminal Emulator vulnerabilities to KEV. Review the linked KEV entries for product impact and remediation.",
+    "cves": [
+      "CVE-2026-139968",
+      "CVE-2026-152654",
+      "CVE-2026-155261"
+    ],
+    "date": "2026-12-28",
+    "indicators": [],
+    "key": "week52-ab08d",
+    "location": "Opening paragraph and list of KEV additions",
+    "source": "cisa-advisories",
+    "tags": [
+      "Identity",
+      "Exploitation"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+    "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+  },
+  {
+    "claim": "CISA added vulnerabilities affecting GLPI, GenericObject, CAREL boss and Nu Html Checker to KEV. Review the linked KEV entries for product impact and remediation.",
+    "cves": [
+      "CVE-2020-15175",
+      "CVE-2026-149358",
+      "CVE-2026-161211",
+      "CVE-2026-52728"
+    ],
+    "date": "2026-12-29",
+    "indicators": [],
+    "key": "week52-e171c",
+    "location": "Opening paragraph and list of KEV additions",
+    "source": "cisa-advisories",
+    "tags": [
+      "Identity",
+      "Exploitation"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+    "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+  },
+  {
+    "claim": "CISA added eight vulnerabilities affecting Trellix HX, PaperCut and VMware vCenter to KEV. Review the linked KEV entries for product impact and remediation.",
+    "cves": [
+      "CVE-2026-107101",
+      "CVE-2026-107105",
+      "CVE-2026-13403",
+      "CVE-2026-149566",
+      "CVE-2026-160616",
+      "CVE-2026-160618",
+      "CVE-2026-160619",
+      "CVE-2026-94182"
+    ],
+    "date": "2026-12-30",
+    "indicators": [],
+    "key": "week52-6725b",
+    "location": "Opening paragraph and list of KEV additions",
+    "source": "cisa-advisories",
+    "tags": [
+      "Identity",
+      "Exploitation"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+    "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+  },
+  {
+    "claim": "CERT-FR reports remote code execution and security policy bypass risks in Meteor. Check releases before 3.4.4 and 3.5.x before 3.5.5.",
+    "cves": [
+      "CVE-2026-162163",
+      "CVE-2026-162164"
+    ],
+    "date": "2026-12-30",
+    "indicators": [],
+    "key": "week52-60663",
+    "location": "Risques, Systemes affectes, Identifiants and Solutions",
+    "source": "cert-fr",
+    "tags": [
+      "Vulnerability management"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "Multiples vulnérabilités dans Meteor (30 décembre 2026)",
+    "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1758/"
+  },
+  {
+    "claim": "CERT-FR reports remote code execution risk in Forgejo 17.x before 17.0.5 and versions before 15.0.15. The advisory cites exploitation since December 24. Check deployed versions against the Forgejo release notes.",
+    "cves": [
+      "CVE-2026-159194"
+    ],
+    "date": "2026-12-28",
+    "indicators": [],
+    "key": "week52-c62d4",
+    "location": "Risques, Systemes affectes, Identifiants and Solutions",
+    "source": "cert-fr",
+    "tags": [
+      "Vulnerability management"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "Vulnérabilité dans Forgejo (28 décembre 2026)",
+    "updated_date": "2026-12-29",
+    "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/"
+  },
+  {
+    "claim": "CERT-FR reports a security policy bypass in Apache Tomcat. It recommends checking the vendor fixes for branches 9.0, 10.1 and 11.0. The advisory lists fixed releases 9.0.125, 10.1.63 and 11.0.30 respectively. It reports publication of a proof of concept on December 23, 2026, which does not establish exploitation in the wild.",
+    "cves": [
+      "CVE-2026-138046"
+    ],
+    "date": "2026-12-24",
+    "indicators": [],
+    "key": "week52-44e38",
+    "location": "Risques, Systemes affectes, Identifiants and Solutions",
+    "source": "cert-fr",
+    "tags": [
+      "Vulnerability management"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
+    "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/"
+  },
+  {
+    "claim": "CERT-FR reports exploitation on December 28 involving Systancia CyberElements Gate through 8.9.1 and Cleanroom through 4.6.1. The advisory covers remote code execution and privilege escalation. Check affected deployments against the vendor bulletin and apply the available patches.",
+    "cves": [
+      "CVE-2026-145722",
+      "CVE-2026-145723"
+    ],
+    "date": "2026-12-30",
+    "indicators": [],
+    "key": "week52-ac284",
+    "location": "Risques, Systemes affectes, Identifiants and Solutions",
+    "source": "cert-fr",
+    "tags": [
+      "Vulnerability management"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "Multiples vulnérabilités dans les produits Systancia (30 décembre 2026)",
+    "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/"
+  },
+  {
+    "claim": "CERT-FR lists four vulnerabilities in easypanel before 2.32.2 involving security policy bypass or remote code execution. The advisory references a public proof of concept. It does not establish exploitation in the wild.",
+    "cves": [
+      "CVE-2026-160308",
+      "CVE-2026-160309",
+      "CVE-2026-160310",
+      "CVE-2026-160325"
+    ],
+    "date": "2026-12-28",
+    "indicators": [],
+    "key": "week52-22745",
+    "location": "Risques, Systemes affectes, Identifiants and Solutions",
+    "source": "cert-fr",
+    "tags": [
+      "Vulnerability management"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "Multiples vulnérabilités dans easypanel (28 décembre 2026)",
+    "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1756/"
+  },
+  {
+    "claim": "CERT-FR reports remote code execution risk in Apache Perl versions 1.99_09 through 2.0.14.",
+    "cves": [
+      "CVE-2026-154397"
+    ],
+    "date": "2026-12-30",
+    "indicators": [],
+    "key": "week52-4c3d7",
+    "location": "Risques, Systemes affectes, Identifiants and Solutions",
+    "source": "cert-fr",
+    "tags": [
+      "Vulnerability management"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "Vulnérabilité dans Apache Perl (30 décembre 2026)",
+    "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1759/"
+  },
+  {
+    "claim": "CERT-FR reports remote code execution risk in HestiaCP before 1.10.6. The advisory cites a published proof of concept. It does not establish exploitation in the wild.",
+    "cves": [
+      "CVE-2026-160184"
+    ],
+    "date": "2026-12-28",
+    "indicators": [],
+    "key": "week52-63ffe",
+    "location": "Risques, Systemes affectes, Identifiants and Solutions",
+    "source": "cert-fr",
+    "tags": [
+      "Vulnerability management"
+    ],
+    "techniques": [
+      "T1190"
+    ],
+    "title": "Vulnérabilité dans HestiaCP (28 décembre 2026)",
+    "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1755/"
   }
 ]

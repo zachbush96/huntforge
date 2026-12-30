@@ -32,6 +32,23 @@ CURATED_EVIDENCE = {
     "f6": {"https://www.f6.ru/blog/CVE-2026-76466/"},
 }
 CURATED_FEED_EVIDENCE = {
+    "cert-fr": {
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1758/": "cert-fr:CERTFR-2026-AVI-1758",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/": "cert-fr:CERTFR-2026-AVI-1754",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/": "cert-fr:CERTFR-2026-AVI-1753",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/": "cert-fr:CERTFR-2026-AVI-1757",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1756/": "cert-fr:CERTFR-2026-AVI-1756",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1759/": "cert-fr:CERTFR-2026-AVI-1759",
+        "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1755/": "cert-fr:CERTFR-2026-AVI-1755",
+    },
+    "cisa-advisories": {
+        "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+    },
+    "unit-42": {
+        "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/": "unit-42:192526",
+    },
     "fbi-flash": {
         "https://www.ic3.gov/CSA/2026/261116.pdf": "fbi-flash:261116",
     },
@@ -40,6 +57,7 @@ CURATED_FEED_EVIDENCE = {
             "https://cloud.google.com/blog/topics/threat-intelligence/shutting-the-door-on-the-xcpe-botnet/",
     },
     "securelist": {
+        "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/": "securelist:122579",
         "https://securelist.com/virtualization-security-esxi-and-proxmox-ransomware-cases/121819/": "securelist:121819",
     },
     "dfir-report": {
@@ -81,7 +99,7 @@ def reviewed():
         ref = evidence(source, url, source_id, item["date"], item["location"], item["claim"])
         ref["observation_date"] = item.get("observation_date")
         ref["modified"] = item.get("updated_date")
-        kind = "Advisory" if source == "fbi-flash" else "Research"
+        kind = "Advisory" if source in {"fbi-flash", "cert-fr", "cisa-advisories"} else "Research"
         row = record(source, source_id, item["date"], item["title"], item["claim"], kind, "unrated",
                      [ref], cves=cves, tags=item["tags"], techniques=item["techniques"], software=item.get("software", []),
                      **({"actors": item["actors"]} if item.get("actors") else {}))

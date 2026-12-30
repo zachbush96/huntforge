@@ -113,6 +113,11 @@ main { min-width: 0; }
 h1, h2, h3, p { margin-top: 0; }
 .brief-hero h1 { margin: 0 0 8px; font: 950 clamp(36px, 3.87vw, 67px)/.99 var(--heavy); letter-spacing: -.042em; }
 .brief-intro { font: 650 .82rem/1.48 var(--mono); max-width: 70%; margin: 0 0 21px; }
+.weekly-package { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: -6px 0 16px; }
+.weekly-package .btn { padding: 9px 13px; text-align: center; line-height: 1.35; }
+.weekly-package .btn:hover { background: #333; color: #fff; }
+.weekly-package svg { flex: none; }
+.weekly-package span { background: var(--paper, white); font: 650 .74rem/1.5 var(--mono); }
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; position: relative; }
 .metric { min-height: 57px; border: 1px solid var(--line); padding: 4px 18px 6px; background: #fcfcfc; background-image: radial-gradient(#c5c5c5 .45px, transparent .65px); background-size: 4px 4px; position: relative; }
 .metric { text-decoration: none; }
