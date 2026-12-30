@@ -1,0 +1,9 @@
+SecurityAlert
+| where TimeGenerated > ago(7d)
+| where isnotempty(SystemAlertId)
+| extend Evidence = strcat(AlertName, " ", Description, " ", tostring(ExtendedProperties))
+| extend MatchedCVE = toupper(extract(@"(?i)\b(?:CVE-2026-159194)\b", 0, Evidence))
+| where isnotempty(MatchedCVE)
+| where tostring(Techniques) contains "T1190" or AlertName has_any ("exploit", "exploitation", "intrusion")
+| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId
+| top 200 by TimeGenerated desc

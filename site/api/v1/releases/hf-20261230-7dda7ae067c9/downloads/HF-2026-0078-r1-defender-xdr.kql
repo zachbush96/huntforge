@@ -1,0 +1,10 @@
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where ActionType == "ConnectionSuccess" and isnotempty(RemoteIP) and isnotempty(InitiatingProcessFileName) and isnotempty(DeviceName)
+| project DeviceName, InitiatingProcessFileName, RemoteIP, RemotePort, Seen=Timestamp
+| sort by DeviceName asc, InitiatingProcessFileName asc, RemoteIP asc, RemotePort asc, Seen asc
+| extend Gap = datetime_diff('second', Seen, prev(Seen)), Hour=bin(Seen,1h), SameGroup=DeviceName == prev(DeviceName) and InitiatingProcessFileName == prev(InitiatingProcessFileName) and RemoteIP == prev(RemoteIP) and RemotePort == prev(RemotePort) and bin(Seen,1h) == bin(prev(Seen),1h)
+| where SameGroup
+| summarize Gaps=count(), MeanSeconds=avg(Gap), Spread=stdev(Gap) by DeviceName, InitiatingProcessFileName, RemoteIP, RemotePort, Hour
+| where Gaps >= 8 and MeanSeconds >= 3 and Spread < MeanSeconds * 0.1
+| top 200 by Gaps desc

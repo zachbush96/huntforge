@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("AnyDesk.exe", "ScreenConnect.ClientService.exe")
+| where FolderPath matches regex @"(?i)\\(Music|Videos|Microsoft Visual C\+\+[^\\]*)(\\|$)"
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName
+| top 200 by Timestamp desc

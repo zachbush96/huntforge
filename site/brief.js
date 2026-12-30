@@ -1,5 +1,7 @@
 import { badge, bars, day, escape, hoursAgo, icon, link, neutral, pagination, resultWindow, resultsToolbar, route, sourceNames, table, utc } from "./ui.js";
 
+import { weekly } from "./weekly.js";
+
 export function findingTags(data, record, limit) {
   const cves = record.cves.map(cve => {
     const section = data.records.some(row => row.kind === "Vulnerability" && row.cves.includes(cve)) ? "vulnerabilities" : "intelligence";
@@ -68,6 +70,10 @@ export function briefMain(data, state) {
     <section class="brief-hero"><div class="globe-art" aria-hidden="true"></div><p class="eyebrow">The Brief / Daily Threat Overview</p>
       <h1>Daily Threat Brief</h1>
       <p class="brief-intro">A concise, actionable summary of significant public threat intelligence,<br class="hero-break"> with Microsoft Sentinel hunting guidance.</p>
+      <div class="weekly-package">
+        <a class="btn inverted" href="./weekly.zip?v=${weekly.sha256.slice(0,12)}" download="HuntForge-${weekly.through}.zip">${icon("download")} Download the weekly threat hunting package</a>
+        <span>ZIP · ${weekly.count} hunts · ${day(weekly.from)} – ${day(weekly.through)}</span>
+      </div>
       <div class="metrics">${stats.map(([number,label,href]) => `<a class="metric" href="${escape(href)}" aria-label="${label}, ${number}"><b>${number}</b><span>${label}</span><small aria-hidden="true">${icon("chevron")}</small></a>`).join("")}</div>
       <p class="run-line"><span>${link("REPORT DATE: " + day(through),route("intelligence",null,onDate))}</span>
        <span>${link(`COVERAGE: ${day(from)}–${day(through)}`,route("intelligence",null,{start:from,through}))}</span>

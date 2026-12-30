@@ -21,6 +21,12 @@ function shell(id, content, title, intro) {
     <h1>${neutral(title || name)}</h1>${intro ?? `<p class="intro">${escape(text)}</p>`}${content}</div></main>`;
 }
 
+function inLastWeek(data, row) {
+  const end = Date.parse(data.manifest.window.through);
+  const age = end - Date.parse(row.source_published);
+  return age >= 0 && age < 7 * 86400000;
+}
+
 function evidenceInWindow(data,row) {
   const date = row.source_published || row.evidence?.[0]?.published || "";
   return date >= data.manifest.window.from && date <= data.manifest.window.through;
@@ -52,7 +58,7 @@ function filtered(data, state, rows) {
       (!huntIndicators || huntIndicators.includes(row.id)) &&
       (!changedHunts || changedHunts.has(row.id)) &&
       (!following || state.preferences.followed.includes(row.id)) &&
-      (!evidenceRange || evidenceInWindow(data,row) === (evidenceRange === "recent")) &&
+      (!evidenceRange || (evidenceRange === "week" ? inLastWeek(data,row) : evidenceInWindow(data,row) === (evidenceRange === "recent"))) &&
       (!actor || row.actors?.includes(actor)) &&
       (!mappedTechniques || mappedTechniques.has(row.id)) &&
       (!exploitCoverage || Boolean(row.exploitation_hunts?.length) === (exploitCoverage === "covered")) &&
@@ -79,7 +85,7 @@ function filters(data,state,kind) {
   const tactics = dropdown("tactic","Tactic",namedValues(kind === "hunts" ? data.hunts.map(row=>tacticKey(row.tactic)) :
     data.reference.flatMap(row=>row.tactics || []),tacticName),f.tactic);
   const extras = kind === "hunts" ? [source, technique, tactics,
-    dropdown("evidenceRange","Source date",[["recent","Release window"],["older","Older reporting"]],f.evidenceRange),
+    dropdown("evidenceRange","Source date",[["week","Past 7 days"],["recent","Release window"],["older","Older reporting"]],f.evidenceRange),
     dropdown("actor","Actor",namedValues(data.hunts.flatMap(row=>row.actors || [])),f.actor),
     dropdown("tag","Topic",namedValues(data.hunts.flatMap(row=>row.tags || [])),f.tag),
     dropdown("profile","Profile",data.profiles.map(x=>[x.id,x.short]),f.profile),
@@ -95,7 +101,7 @@ function filters(data,state,kind) {
       dropdown("malware","Software",namedValues(data.records.flatMap(row=>row.software || [])),f.malware),
       `<label>CVE<input type="search" data-filter="cve" value="${escape(f.cve || "")}" placeholder="CVE identifier"></label>`,
       kind === "vulnerabilities" ? dropdown("exploitCoverage","Exploitation hunt coverage",[["covered","With exploitation hunts"],["uncovered","Without exploitation hunts"]],f.exploitCoverage) : ""];
-  const labels = {evidenceRange:f.evidenceRange === "recent" ? "Release window" : "Older reporting",
+  const labels = {evidenceRange:f.evidenceRange === "week" ? "Past 7 days" : f.evidenceRange === "recent" ? "Release window" : "Older reporting",
     following:"Following", coverage:"With behavioral hunts",
     exploitCoverage:f.exploitCoverage === "covered" ? "With exploitation hunts" : "Without exploitation hunts",
     change:changeOptions.find(([value])=>value===f.change)?.[1], category:entityTypes[f.category],
@@ -196,6 +202,7 @@ export function catalog(data, state) {
   if (isHunts) {
     const recent = data.hunts.filter(row=>evidenceInWindow(data,row)).length;
     contents += `<nav class="detail-links" aria-label="Hunt collections">
+      ${anchor(`${data.hunts.filter(row=>inLastWeek(data,row)).length} hunts from the past 7 days`,route("hunts",null,{evidenceRange:"week"}),"history")}
       ${anchor(`${recent} hunts from the latest 30-day window`,route("hunts",null,{evidenceRange:"recent"}),"history")}
       ${anchor("ARTEX and agentic AI",route("hunts",null,{q:"ARTEX"}),"search")}
       ${anchor("Nation-state",route("hunts",null,{tag:"Nation-State"}),"users")}
