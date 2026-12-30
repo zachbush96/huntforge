@@ -1,0 +1,199 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2020-15175"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-29",
+      "epss": "0.698590000",
+      "percentile": "0.994010000"
+    },
+    {
+      "date": "2026-12-28",
+      "epss": "0.69859000",
+      "percentile": "0.99400000"
+    },
+    {
+      "date": "2026-12-27",
+      "epss": "0.69859000",
+      "percentile": "0.99400000"
+    },
+    {
+      "date": "2026-12-26",
+      "epss": "0.69859000",
+      "percentile": "0.99399000"
+    },
+    {
+      "date": "2026-12-25",
+      "epss": "0.69859000",
+      "percentile": "0.99401000"
+    },
+    {
+      "date": "2026-12-24",
+      "epss": "0.69859000",
+      "percentile": "0.99401000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.69859000",
+      "percentile": "0.99400000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.69859000",
+      "percentile": "0.99398000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.69859000",
+      "percentile": "0.99398000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.69859000",
+      "percentile": "0.99397000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.69859000",
+      "percentile": "0.99396000"
+    },
+    {
+      "date": "2026-12-18",
+      "epss": "0.69859000",
+      "percentile": "0.99396000"
+    },
+    {
+      "date": "2026-12-17",
+      "epss": "0.69859000",
+      "percentile": "0.99395000"
+    },
+    {
+      "date": "2026-12-16",
+      "epss": "0.69859000",
+      "percentile": "0.99394000"
+    },
+    {
+      "date": "2026-12-15",
+      "epss": "0.69859000",
+      "percentile": "0.99393000"
+    },
+    {
+      "date": "2026-12-14",
+      "epss": "0.69859000",
+      "percentile": "0.99419000"
+    },
+    {
+      "date": "2026-12-13",
+      "epss": "0.69859000",
+      "percentile": "0.99419000"
+    },
+    {
+      "date": "2026-12-12",
+      "epss": "0.69859000",
+      "percentile": "0.99419000"
+    },
+    {
+      "date": "2026-12-11",
+      "epss": "0.69859000",
+      "percentile": "0.99418000"
+    },
+    {
+      "date": "2026-12-10",
+      "epss": "0.69859000",
+      "percentile": "0.99392000"
+    },
+    {
+      "date": "2026-12-09",
+      "epss": "0.69859000",
+      "percentile": "0.99391000"
+    },
+    {
+      "date": "2026-12-08",
+      "epss": "0.69859000",
+      "percentile": "0.99387000"
+    },
+    {
+      "date": "2026-12-07",
+      "epss": "0.69859000",
+      "percentile": "0.99386000"
+    },
+    {
+      "date": "2026-12-06",
+      "epss": "0.69859000",
+      "percentile": "0.99386000"
+    },
+    {
+      "date": "2026-12-05",
+      "epss": "0.69859000",
+      "percentile": "0.99385000"
+    },
+    {
+      "date": "2026-12-04",
+      "epss": "0.69859000",
+      "percentile": "0.99384000"
+    },
+    {
+      "date": "2026-12-03",
+      "epss": "0.69859000",
+      "percentile": "0.99383000"
+    },
+    {
+      "date": "2026-12-02",
+      "epss": "0.69859000",
+      "percentile": "0.99381000"
+    },
+    {
+      "date": "2026-12-01",
+      "epss": "0.69859000",
+      "percentile": "0.99381000"
+    },
+    {
+      "date": "2026-11-30",
+      "epss": "0.69859000",
+      "percentile": "0.99546000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA added CVE-2020-15175 to KEV based on active exploitation. A GLPI access control issue can expose stored application files. Check the files directory protections and review requests for sensitive files. A request alone does not establish disclosure. Federal remediation due 2027-01-01.",
+      "location": "KEV CVE-2020-15175, shortDescription, dateAdded and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-29",
+      "source": "cisa-kev",
+      "source_id": "CVE-2020-15175",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2020-15175"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-29T19:02:17Z",
+  "hunts": [],
+  "id": "HF-INT-3D229C16C763AF",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "GLPI",
+  "published": "2026-12-29",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-9A277E787E171C"
+  ],
+  "release_id": "hf-20261230-af83c271ddfd",
+  "remediation_due": "2027-01-01",
+  "retrieved": "2026-12-30T13:10:26Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "2a00b1f2e3064ec842920faf40a99d48256e38f4d763cec9a3b99fbf1d442883",
+  "source": "cisa-kev",
+  "source_id": "CVE-2020-15175",
+  "status": "active",
+  "summary": "CISA added CVE-2020-15175 to KEV based on active exploitation. A GLPI access control issue can expose stored application files. Check the files directory protections and review requests for sensitive files. A request alone does not establish disclosure. Federal remediation due 2027-01-01.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+  "updated": "2026-12-29T19:02:17Z",
+  "vendor": "GLPI Project / Teclib"
+}
