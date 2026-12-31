@@ -1,0 +1,62 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2020-15175",
+    "CVE-2026-149358",
+    "CVE-2026-161211",
+    "CVE-2026-52728"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CISA added vulnerabilities affecting GLPI, GenericObject, CAREL boss and Nu Html Checker to KEV. Review the linked KEV entries for product impact and remediation.",
+      "location": "Opening paragraph and list of KEV additions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-29",
+      "source": "cisa-advisories",
+      "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-29T19:06:39Z",
+  "hunts": [
+    "HF-2026-0086",
+    "HF-2026-0087",
+    "HF-2026-0088",
+    "HF-2026-0098"
+  ],
+  "id": "HF-INT-9A277E787E171C",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Advisory",
+  "published": "2026-12-29",
+  "related": [
+    "HF-INT-3D229C16C763AF",
+    "HF-INT-43D67CC499D235",
+    "HF-INT-972FCEB93F8C63",
+    "HF-INT-A385CBA4ECA208",
+    "HF-INT-F41007BD850415"
+  ],
+  "release_id": "hf-20261230-dccd28107c00",
+  "retrieved": "2026-12-31T03:44:14Z",
+  "revision": 3,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "83d55cf20dc3b7f9f11b30b73dd62ae97b653a3801651153f91f2ba059cbfdf8",
+  "software": [],
+  "source": "cisa-advisories",
+  "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+  "status": "active",
+  "summary": "CISA added vulnerabilities affecting GLPI, GenericObject, CAREL boss and Nu Html Checker to KEV. Review the linked KEV entries for product impact and remediation.",
+  "tags": [
+    "Identity",
+    "Exploitation"
+  ],
+  "techniques": [
+    "T1190"
+  ],
+  "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+  "updated": "2026-12-30T22:39:19Z"
+}
