@@ -1,0 +1,139 @@
+{
+  "confidence": "Analyst triage hypothesis. ATT&CK describes the investigation focus. A result alone does not confirm compromise or attribution.",
+  "considerations": [
+    "Requires DeviceNetworkEvents in the selected profile. Missing fields or collection gaps can hide activity.",
+    "Web filters, security research and reassigned domains.",
+    "Identify the matching host in the original event and inspect nearby downloads, processes and approved support sessions."
+  ],
+  "description": "Investigative lead only. Verify timing, attribution and application context.",
+  "evidence": [
+    {
+      "claim": "Unit 42 documents misuse of ScreenConnect and AnyDesk. Check installer ancestry, paths, related file hashes and network activity against authorized support operations. Tool presence alone does not show misuse.",
+      "location": "Delivery, Hiding, Impact and Indicators of Compromise, including Table 1",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "unit-42",
+      "source_id": "unit-42:192526",
+      "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"
+    }
+  ],
+  "expected_output": "One event per matching destination. Inspect the original remote URL to determine its reported role.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-30T22:39:19Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "A device communicated with a reported relay, lure, redirector or Digger host.",
+  "id": "HF-2026-0083",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceNetworkEvents",
+  "profiles": [
+    "sentinel-endpoint",
+    "defender-xdr"
+  ],
+  "published": "2026-12-30T22:39:19Z",
+  "release_id": "hf-20261231-10329ae389ed",
+  "research": "week52-15c10",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "29b865c80d10a55af398024816bc09ec59b3d55207ab98d59b7daeb3e95fc470",
+  "source_ids": [
+    "HF-INT-111D3BB6215C10"
+  ],
+  "source_published": "2026-12-28",
+  "status": "partially_validated",
+  "tactic": "Command and Control",
+  "tags": [
+    "APT Activity",
+    "LOLBins"
+  ],
+  "technique": "T1219",
+  "title": "Connections to Reported Remote Support Infrastructure",
+  "updated": "2026-12-30T22:39:19Z",
+  "validation": {
+    "date": "2026-12-30T22:39:19Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 20
+  },
+  "variants": {
+    "defender-xdr": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(1d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(1d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n"
+        },
+        "14": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(14d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(14d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n"
+        },
+        "3": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(3d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(3d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n"
+        },
+        "30": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n"
+        },
+        "7": {
+          "json": "DeviceNetworkEvents\n| where Timestamp > ago(7d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where Timestamp > ago(7d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by Timestamp desc\n"
+        }
+      },
+      "table": "DeviceNetworkEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    },
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(1d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(1d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(14d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(14d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(3d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(3d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(30d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(30d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceNetworkEvents\n| where TimeGenerated > ago(7d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceNetworkEvents\n| where TimeGenerated > ago(7d)\n| where tolower(tostring(split(replace_regex(RemoteUrl, @\"(?i)^https?://\", \"\"), \"/\")[0])) in~ (\"442.open-fast-ports.com\", \"442.fast-ports.com\", \"442.bot-ports.com\", \"support.open-port-online.xyz\", \"open.open-port-online.xyz\", \"support.open-port-vpn.top\", \"open2.trusts-vpns.top\", \"safe.trusts-vpns.top\", \"update.tap-vpns.top\", \"enter.fast-ports.com\", \"enter.open-fast-ports.com\", \"dl.services-manager.org\", \"dl.ddu.software\", \"updateblocker.org\", \"updateblocker.io\", \"3-shared-ai.theworkpc.com\", \"downloadputty.net\", \"downloadputty.io\", \"download-putty.org\", \"forticlient.io\", \"crystal-diskinfo.net\", \"occt.dev\", \"hibit-uninstaller.com\", \"winmerge.io\", \"ventoy.io\", \"cpuz.online\")\n| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceNetworkEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

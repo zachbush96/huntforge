@@ -1,0 +1,121 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-149566"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-31",
+      "epss": "0.022060000",
+      "percentile": "0.836920000"
+    },
+    {
+      "date": "2026-12-30",
+      "epss": "0.01263000",
+      "percentile": "0.71444000"
+    },
+    {
+      "date": "2026-12-29",
+      "epss": "0.01263000",
+      "percentile": "0.71404000"
+    },
+    {
+      "date": "2026-12-28",
+      "epss": "0.01263000",
+      "percentile": "0.71382000"
+    },
+    {
+      "date": "2026-12-27",
+      "epss": "0.01263000",
+      "percentile": "0.71366000"
+    },
+    {
+      "date": "2026-12-26",
+      "epss": "0.01263000",
+      "percentile": "0.71351000"
+    },
+    {
+      "date": "2026-12-25",
+      "epss": "0.01263000",
+      "percentile": "0.71410000"
+    },
+    {
+      "date": "2026-12-24",
+      "epss": "0.01263000",
+      "percentile": "0.71405000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.01263000",
+      "percentile": "0.71377000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.01263000",
+      "percentile": "0.71300000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.01263000",
+      "percentile": "0.71275000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.01263000",
+      "percentile": "0.71260000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.01263000",
+      "percentile": "0.71243000"
+    },
+    {
+      "date": "2026-12-18",
+      "epss": "0.00540000",
+      "percentile": "0.47001000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-30",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-149566",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566"
+    }
+  ],
+  "exploitation_hunts": [
+    "HF-2026-0099"
+  ],
+  "first_retrieved": "2026-12-30T22:39:19Z",
+  "hunts": [],
+  "id": "HF-INT-DFE17F9EB840C2",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "VMware vCenter",
+  "published": "2026-12-30",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-7A6FC91346725B"
+  ],
+  "release_id": "hf-20261231-10329ae389ed",
+  "remediation_due": "2027-01-02",
+  "retrieved": "2026-12-31T23:14:03Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "278f6df2bc4b70a0db37883ebef20327d01a8f3b4c0fdb6f7af157710ceef589",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-149566",
+  "status": "active",
+  "summary": "CISA added CVE-2026-149566 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2027-01-02.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+  "updated": "2026-12-30T22:39:19Z",
+  "vendor": "Broadcom"
+}

@@ -1,0 +1,64 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-160777"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-31",
+      "epss": "0.014460000",
+      "percentile": "0.749470000"
+    },
+    {
+      "date": "2026-12-30",
+      "epss": "0.01446000",
+      "percentile": "0.74932000"
+    },
+    {
+      "date": "2026-12-29",
+      "epss": "0.00997000",
+      "percentile": "0.64595000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA added CVE-2026-160777 to KEV based on active exploitation. HaloPSA ticket imports can bypass authentication. Review unexpected administrator application registrations, password changes and ticket deletions. Federal remediation due 2027-01-03.",
+      "location": "KEV CVE-2026-160777, shortDescription, dateAdded and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-31",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-160777",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-31T20:32:49Z",
+  "hunts": [],
+  "id": "HF-INT-CDC00C46552563",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "HaloPSA",
+  "published": "2026-12-31",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-C0218C2005577D"
+  ],
+  "release_id": "hf-20261231-10329ae389ed",
+  "remediation_due": "2027-01-03",
+  "retrieved": "2026-12-31T23:14:03Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "e0f286171c29943e462575080d557d4f783beec9cff69d7f25821b5b0f406fa6",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-160777",
+  "status": "active",
+  "summary": "CISA added CVE-2026-160777 to KEV based on active exploitation. HaloPSA ticket imports can bypass authentication. Review unexpected administrator application registrations, password changes and ticket deletions. Federal remediation due 2027-01-03.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+  "updated": "2026-12-31T23:14:03Z",
+  "vendor": "Halo Service Solutions"
+}

@@ -1,0 +1,105 @@
+{
+  "confidence": "Analyst triage hypothesis. ATT&CK describes the investigation focus. A result alone does not confirm compromise or attribution.",
+  "considerations": [
+    "Requires CommonSecurityLog in the selected profile. Missing fields or collection gaps can hide activity.",
+    "Normal validation clients, development tests and approved presets.",
+    "Confirm the target runs the affected checker. Compare parameter values locally with approved presets and review service process history. POST bodies may be unavailable."
+  ],
+  "cves": [
+    "CVE-2026-161211"
+  ],
+  "description": "Analyst inference from documented product behavior. A match is not proof of exploitation. Scope results to confirmed affected deployments. Scope to affected assets for CVE-2026-161211. The query is an inferred check based on the linked KEV impact, not a published detection. Review Nu Html Checker requests alongside the vendor guidance referenced by CISA.",
+  "evidence": [
+    {
+      "claim": "CISA added vulnerabilities affecting GLPI, GenericObject, CAREL boss and Nu Html Checker to KEV. Review the linked KEV entries for product impact and remediation.",
+      "location": "Opening paragraph and list of KEV additions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-29",
+      "source": "cisa-advisories",
+      "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "expected_output": "One proxy event containing a schema selection parameter. Review the original event on the authorized system.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-30T22:39:19Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "Requests selecting a schema or preset on the conventional checker path merit comparison with approved presets. This covers URL-visible parameters only.",
+  "id": "HF-2026-0088",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "CommonSecurityLog",
+  "profiles": [
+    "sentinel-cef"
+  ],
+  "published": "2026-12-30T22:39:19Z",
+  "release_id": "hf-20261231-10329ae389ed",
+  "research": "week52-e171c",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "996e5f7de23c88cd22334299568040f3ad68514bddd2a4d6fcc721eaf1e36f02",
+  "source_ids": [
+    "HF-INT-9A277E787E171C"
+  ],
+  "source_published": "2026-12-29",
+  "status": "partially_validated",
+  "tactic": "Initial Access",
+  "tags": [
+    "Identity",
+    "Exploitation"
+  ],
+  "technique": "T1190",
+  "title": "Nu Checker Schema Selection in Proxy Requests",
+  "updated": "2026-12-30T22:39:19Z",
+  "validation": {
+    "date": "2026-12-30T22:39:19Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-cef": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(1d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(1d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(14d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(14d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(3d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(3d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(30d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(30d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "CommonSecurityLog\n| where TimeGenerated > ago(7d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "CommonSecurityLog\n| where TimeGenerated > ago(7d)\n| where RequestURL matches regex @\"(?i)/nu/?\\?[^#]*\\b(schema|preset)=\"\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct\n| top 200 by TimeGenerated desc\n"
+        }
+      },
+      "table": "CommonSecurityLog",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

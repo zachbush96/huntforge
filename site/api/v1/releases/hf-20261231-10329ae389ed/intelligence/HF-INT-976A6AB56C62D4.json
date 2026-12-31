@@ -1,0 +1,49 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-159194"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CERT-FR reports remote code execution risk in Forgejo 17.x before 17.0.5 and versions before 15.0.15. The advisory cites exploitation since December 24. Check deployed versions against the Forgejo release notes.",
+      "location": "Risques, Systemes affectes, Identifiants and Solutions",
+      "modified": "2026-12-29",
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "cert-fr",
+      "source_id": "cert-fr:CERTFR-2026-AVI-1754",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1754/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-28T23:06:05Z",
+  "hunts": [
+    "HF-2026-0091"
+  ],
+  "id": "HF-INT-976A6AB56C62D4",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Advisory",
+  "published": "2026-12-28",
+  "related": [],
+  "release_id": "hf-20261231-10329ae389ed",
+  "retrieved": "2026-12-31T23:14:03Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "a21311ead594285eb6ab891fda4472c64a28516b07b5b7299353eac6b272ba7b",
+  "software": [],
+  "source": "cert-fr",
+  "source_id": "cert-fr:CERTFR-2026-AVI-1754",
+  "status": "active",
+  "summary": "CERT-FR reports remote code execution risk in Forgejo 17.x before 17.0.5 and versions before 15.0.15. The advisory cites exploitation since December 24. Check deployed versions against the Forgejo release notes.",
+  "tags": [
+    "Vulnerability management"
+  ],
+  "techniques": [
+    "T1190"
+  ],
+  "title": "Vulnérabilité dans Forgejo (28 décembre 2026)",
+  "updated": "2026-12-30T22:39:19Z"
+}

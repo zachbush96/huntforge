@@ -1,0 +1,105 @@
+{
+  "confidence": "Analyst triage hypothesis. ATT&CK describes the investigation focus. A result alone does not confirm compromise or attribution.",
+  "considerations": [
+    "Requires SecurityAlert in the selected profile. Missing fields or collection gaps can hide activity.",
+    "Vulnerability scans, blocked attempts, simulations and informational alerts can include the same identifiers.",
+    "Confirm the named asset runs an affected Systancia CyberElements version. Compare alert timing to patch history and inspect service logs for successful requests and unexpected changes."
+  ],
+  "cves": [
+    "CVE-2026-145722",
+    "CVE-2026-145723"
+  ],
+  "description": "Existing alert review only. The detection provider must name the CVE and supply exploitation context. Restrict interpretation to externally reachable services. Missing alerts do not establish safety.",
+  "evidence": [
+    {
+      "claim": "CERT-FR reports exploitation on December 28 involving Systancia CyberElements Gate through 8.9.1 and Cleanroom through 4.6.1. The advisory covers remote code execution and privilege escalation. Check affected deployments against the vendor bulletin and apply the available patches.",
+      "location": "Risques, Systemes affectes, Identifiants and Solutions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-30",
+      "source": "cert-fr",
+      "source_id": "cert-fr:CERTFR-2026-AVI-1757",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/"
+    }
+  ],
+  "expected_output": "One latest alert per ID with the first matching CVE and affected entity. Check the original alert for additional CVEs.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-30T22:39:19Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "An exploitation alert naming a Systancia CyberElements advisory CVE may identify an affected service needing investigation.",
+  "id": "HF-2026-0093",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "SecurityAlert",
+  "profiles": [
+    "sentinel-alerts"
+  ],
+  "published": "2026-12-30T22:39:19Z",
+  "release_id": "hf-20261231-10329ae389ed",
+  "research": "week52-ac284",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "483301296f60ad43177cad93711313bbb3d71468247dc417709e936c87a919a0",
+  "source_ids": [
+    "HF-INT-D2C0628C2AC284"
+  ],
+  "source_published": "2026-12-30",
+  "status": "partially_validated",
+  "tactic": "Initial Access",
+  "tags": [
+    "Vulnerability management"
+  ],
+  "technique": "T1190",
+  "title": "Systancia CyberElements Exploitation Alert Review",
+  "updated": "2026-12-30T22:39:19Z",
+  "validation": {
+    "date": "2026-12-30T22:39:19Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-alerts": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-145722|CVE-2026-145723)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        }
+      },
+      "table": "SecurityAlert",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}
