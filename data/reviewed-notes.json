@@ -9242,6 +9242,25 @@
     },
     "intake": "326148022b7da8a97c9a5b2cebc177cb97d86a89d4f315f7ccfad9633cc22c44"
   },
+  "HF-INT-B3539E622F7B96": {
+    "fields": {
+      "cves": [],
+      "evidence": [
+        {
+          "claim": "Microsoft discusses MAI Cyber 2 Flash and the cost of automated security analysis. This is product guidance, with no specific incident attributed to a customer environment.",
+          "location": "Introduction and MAI Cyber 2 Flash overview",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-31",
+          "source": "microsoft",
+          "source_id": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/"
+        }
+      ],
+      "summary": "Microsoft discusses MAI Cyber 2 Flash and the cost of automated security analysis. This is product guidance, with no specific incident attributed to a customer environment."
+    },
+    "intake": "53462575df5c987a349982bc6c4e42b7deced2f72d4c9f0a3bc74062dd522897"
+  },
   "HF-INT-B3DF8E3287AFCC": {
     "fields": {
       "evidence": [
@@ -9410,6 +9429,27 @@
       "summary": "Cisco Talos details Microsoft patch coverage for CVE-2026-105519 and lists vendor detection coverage. CISA separately lists the CVE as known exploited."
     },
     "intake": "987e5e5d2031474d6f83822ff240e93e6d8ec4c25cdcf9b27f787d48d6d34bd1"
+  },
+  "HF-INT-C0218C2005577D": {
+    "fields": {
+      "cves": [
+        "CVE-2026-160777"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA added the HaloPSA authentication bypass to KEV based on active exploitation. Review affected deployments and follow vendor remediation guidance. This alert and the KEV record describe the same finding.",
+          "location": "Opening paragraph and catalog addition",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-31",
+          "source": "cisa-advisories",
+          "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+        }
+      ],
+      "summary": "CISA added the HaloPSA authentication bypass to KEV based on active exploitation. Review affected deployments and follow vendor remediation guidance. This alert and the KEV record describe the same finding."
+    },
+    "intake": "4af564cd3379451551e8cda5adfc378068618e8293f0851381b4fdd42c75902e"
   },
   "HF-INT-C0FDECA5BFD2C1": {
     "fields": {
@@ -9900,6 +9940,29 @@
     },
     "intake": "f4f04b40b8e602dab2dd64933492804035c82e9a4e26d2adfb1d6f7576fbb8b2"
   },
+  "HF-INT-CB8C53C5BD05EF": {
+    "fields": {
+      "cves": [
+        "CVE-2013-5948",
+        "CVE-2020-8515",
+        "CVE-2021-41653"
+      ],
+      "evidence": [
+        {
+          "claim": "Unit 42 describes Aeternum, Smargaft, ClearFake and ErrTraffic using smart contracts in command and control. The report lists file hashes and campaign infrastructure. Shared blockchain services alone do not establish compromise. The cited router and DVR vulnerabilities relate to Smargaft propagation.",
+          "location": "Executive Summary, Smargaft profile and Indicators of Compromise, Tables 8 through 12",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-31",
+          "source": "unit-42",
+          "source_id": "unit-42:194001",
+          "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/"
+        }
+      ],
+      "summary": "Unit 42 describes Aeternum, Smargaft, ClearFake and ErrTraffic using smart contracts in command and control. The report lists file hashes and campaign infrastructure. Shared blockchain services alone do not establish compromise. The cited router and DVR vulnerabilities relate to Smargaft propagation."
+    },
+    "intake": "de286faf9952955b92fd0937c900ebcc489cd870ad32120035fb334f8310cca3"
+  },
   "HF-INT-CBD1D361AC0E37": {
     "fields": {
       "evidence": [
@@ -9956,6 +10019,27 @@
       "summary": "CERT-FR identifies affected Cisco Secure Email Gateway releases and refers defenders to Cisco for mitigation of CVE-2026-131530."
     },
     "intake": "8f1c478386742b3ce3023c006a60d8169e569616275367b091b5fc2be84b24a8"
+  },
+  "HF-INT-CDC00C46552563": {
+    "fields": {
+      "cves": [
+        "CVE-2026-160777"
+      ],
+      "evidence": [
+        {
+          "claim": "CISA added CVE-2026-160777 to KEV based on active exploitation. HaloPSA ticket imports can bypass authentication. Review unexpected administrator application registrations, password changes and ticket deletions. Federal remediation due 2027-01-03.",
+          "location": "KEV CVE-2026-160777, shortDescription, dateAdded and dueDate",
+          "modified": null,
+          "observation_date": null,
+          "published": "2026-12-31",
+          "source": "cisa-kev",
+          "source_id": "CVE-2026-160777",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777"
+        }
+      ],
+      "summary": "CISA added CVE-2026-160777 to KEV based on active exploitation. HaloPSA ticket imports can bypass authentication. Review unexpected administrator application registrations, password changes and ticket deletions. Federal remediation due 2027-01-03."
+    },
+    "intake": "1d5e8c901ba230d7c976d58bfea6cf04c9cba93931f316265c2b34874bcaf133"
   },
   "HF-INT-CE1D410DF7889E": {
     "fields": {
