@@ -1,0 +1,66 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-160618"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-31",
+      "epss": "0.010240000",
+      "percentile": "0.654520000"
+    },
+    {
+      "date": "2026-12-30",
+      "epss": "0.00613000",
+      "percentile": "0.50770000"
+    },
+    {
+      "date": "2026-12-29",
+      "epss": "0.00613000",
+      "percentile": "0.50757000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-30",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-160618",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160618"
+    }
+  ],
+  "exploitation_hunts": [
+    "HF-2026-0099"
+  ],
+  "first_retrieved": "2026-12-30T22:39:19Z",
+  "hunts": [],
+  "id": "HF-INT-1AF0835AB40C40",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "NG/MF",
+  "published": "2026-12-30",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-7A6FC91346725B"
+  ],
+  "release_id": "hf-20261231-03b34a234fc6",
+  "remediation_due": "2027-01-13",
+  "retrieved": "2026-12-31T20:32:49Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "1b28fd54b6f49a472deb818dd81a646f2a4d3dad65592f070640d813ec83c3ff",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-160618",
+  "status": "active",
+  "summary": "CISA added CVE-2026-160618 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2027-01-13.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "PaperCut MF External Control of File Name or Path Vulnerability",
+  "updated": "2026-12-30T22:39:19Z",
+  "vendor": "PaperCut"
+}

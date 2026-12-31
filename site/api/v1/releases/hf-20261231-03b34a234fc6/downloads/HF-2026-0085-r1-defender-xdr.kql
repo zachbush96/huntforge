@@ -1,0 +1,5 @@
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where (RemoteIP == "145.79.140.47" and RemotePort == 443) or (RemoteIP == "58.187.49.229" and InitiatingProcessFileName =~ "AnyDesk.exe")
+| project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName
+| top 200 by Timestamp desc

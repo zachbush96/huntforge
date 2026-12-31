@@ -1,0 +1,64 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-160777"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-31",
+      "epss": "0.014460000",
+      "percentile": "0.749470000"
+    },
+    {
+      "date": "2026-12-30",
+      "epss": "0.01446000",
+      "percentile": "0.74932000"
+    },
+    {
+      "date": "2026-12-29",
+      "epss": "0.00997000",
+      "percentile": "0.64595000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-31",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-160777",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-31T20:32:49Z",
+  "hunts": [],
+  "id": "HF-INT-CDC00C46552563",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "HaloPSA",
+  "published": "2026-12-31",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-C0218C2005577D"
+  ],
+  "release_id": "hf-20261231-03b34a234fc6",
+  "remediation_due": "2027-01-03",
+  "retrieved": "2026-12-31T20:32:49Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "1d5e8c901ba230d7c976d58bfea6cf04c9cba93931f316265c2b34874bcaf133",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-160777",
+  "status": "active",
+  "summary": "CISA added CVE-2026-160777 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2027-01-03.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+  "updated": "2026-12-31T20:32:49Z",
+  "vendor": "Halo Service Solutions"
+}

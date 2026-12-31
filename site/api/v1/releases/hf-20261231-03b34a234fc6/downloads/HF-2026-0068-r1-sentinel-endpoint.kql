@@ -1,0 +1,6 @@
+DeviceFileEvents
+| where TimeGenerated > ago(30d)
+| where ActionType in~ ("FileCreated", "FileModified", "FileRenamed")
+| where FileName in~ ("zz9911v8.vbs", "zz9911v9.vbs", "zz9911v10.vbs", "zz9911v11.vbs", "zz9911v12.vbs", "zz9911v13.vbs", "zz9911v14.vbs")
+| summarize FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Events=count(), DeviceCount=dcount(DeviceName), Devices=make_set(DeviceName, 25) by Script=tolower(FileName)
+| order by FirstSeen asc

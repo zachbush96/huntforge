@@ -1,0 +1,59 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Unit 42 documents misuse of ScreenConnect and AnyDesk. Check installer ancestry, paths, related file hashes and network activity against authorized support operations. Tool presence alone does not show misuse.",
+      "location": "Delivery, Hiding, Impact and Indicators of Compromise, including Table 1",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "unit-42",
+      "source_id": "unit-42:192526",
+      "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-28T23:06:05Z",
+  "hunts": [
+    "HF-2026-0079",
+    "HF-2026-0080",
+    "HF-2026-0081",
+    "HF-2026-0082",
+    "HF-2026-0083",
+    "HF-2026-0084",
+    "HF-2026-0085"
+  ],
+  "id": "HF-INT-111D3BB6215C10",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-12-28",
+  "related": [],
+  "release_id": "hf-20261231-03b34a234fc6",
+  "retrieved": "2026-12-31T20:32:49Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "4bfca0aef47ea4e1f4ff011f2198e4450e84350abcc692f4a4350cafb2ad3d74",
+  "software": [],
+  "source": "unit-42",
+  "source_id": "unit-42:192526",
+  "status": "active",
+  "summary": "Unit 42 documents misuse of ScreenConnect and AnyDesk. Check installer ancestry, paths, related file hashes and network activity against authorized support operations. Tool presence alone does not show misuse.",
+  "tags": [
+    "APT Activity",
+    "LOLBins"
+  ],
+  "techniques": [
+    "T1219.002",
+    "T1036",
+    "T1105",
+    "T1219",
+    "T1071.001",
+    "T1071"
+  ],
+  "title": "Abuse With RMMs: The Needle in a Haystack",
+  "updated": "2026-12-30T22:39:19Z"
+}
