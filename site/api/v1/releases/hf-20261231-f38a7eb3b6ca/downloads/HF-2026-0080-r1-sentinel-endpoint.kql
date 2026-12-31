@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where TimeGenerated > ago(7d)
+| where FileName =~ "AnyDesk.exe" and InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe")
+| where ProcessCommandLine contains "--install" and ProcessCommandLine contains "--silent"
+| project TimeGenerated, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName
+| top 200 by TimeGenerated desc

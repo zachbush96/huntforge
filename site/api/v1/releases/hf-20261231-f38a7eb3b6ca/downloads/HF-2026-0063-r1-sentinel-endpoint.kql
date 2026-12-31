@@ -1,0 +1,6 @@
+DeviceFileEvents
+| where TimeGenerated > ago(7d)
+| where ActionType in~ ("FileCreated", "FileModified", "FileRenamed")
+| where (FileName endswith ".php" or FileName endswith ".jsp") and (FolderPath startswith "/var/www/" or FolderPath contains "/webapps/" or FolderPath startswith "/srv/www/" or FolderPath contains "/htdocs/")
+| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName
+| order by TimeGenerated desc

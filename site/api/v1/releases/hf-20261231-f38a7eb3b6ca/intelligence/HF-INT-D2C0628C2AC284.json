@@ -1,0 +1,50 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-145722",
+    "CVE-2026-145723"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CERT-FR reports exploitation on December 28 involving Systancia CyberElements Gate through 8.9.1 and Cleanroom through 4.6.1. The advisory covers remote code execution and privilege escalation. Check affected deployments against the vendor bulletin and apply the available patches.",
+      "location": "Risques, Systemes affectes, Identifiants and Solutions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-30",
+      "source": "cert-fr",
+      "source_id": "cert-fr:CERTFR-2026-AVI-1757",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-30T13:10:26Z",
+  "hunts": [
+    "HF-2026-0093"
+  ],
+  "id": "HF-INT-D2C0628C2AC284",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Advisory",
+  "published": "2026-12-30",
+  "related": [],
+  "release_id": "hf-20261231-f38a7eb3b6ca",
+  "retrieved": "2026-12-31T13:11:01Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "de1697a5fd79e77ebb9313e1fc4bbd4d36ef796ca2f58ac2a33f403de833c72a",
+  "software": [],
+  "source": "cert-fr",
+  "source_id": "cert-fr:CERTFR-2026-AVI-1757",
+  "status": "active",
+  "summary": "CERT-FR reports exploitation on December 28 involving Systancia CyberElements Gate through 8.9.1 and Cleanroom through 4.6.1. The advisory covers remote code execution and privilege escalation. Check affected deployments against the vendor bulletin and apply the available patches.",
+  "tags": [
+    "Vulnerability management"
+  ],
+  "techniques": [
+    "T1190"
+  ],
+  "title": "Multiples vulnérabilités dans les produits Systancia (30 décembre 2026)",
+  "updated": "2026-12-30T22:39:19Z"
+}

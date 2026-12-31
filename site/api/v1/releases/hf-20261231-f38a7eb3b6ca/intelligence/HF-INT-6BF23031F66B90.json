@@ -1,0 +1,91 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-139968"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-30",
+      "epss": "0.093620000",
+      "percentile": "0.956770000"
+    },
+    {
+      "date": "2026-12-29",
+      "epss": "0.08812000",
+      "percentile": "0.95464000"
+    },
+    {
+      "date": "2026-12-28",
+      "epss": "0.02231000",
+      "percentile": "0.83826000"
+    },
+    {
+      "date": "2026-12-27",
+      "epss": "0.02231000",
+      "percentile": "0.83817000"
+    },
+    {
+      "date": "2026-12-26",
+      "epss": "0.02231000",
+      "percentile": "0.83808000"
+    },
+    {
+      "date": "2026-12-25",
+      "epss": "0.02231000",
+      "percentile": "0.83829000"
+    },
+    {
+      "date": "2026-12-24",
+      "epss": "0.01089000",
+      "percentile": "0.67268000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.01089000",
+      "percentile": "0.67232000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA added CVE-2026-139968 to KEV based on active exploitation. Six Apart Movable Type installations may permit unauthorized Perl code execution. Check deployed versions and review unexpected web application activity. Federal remediation due 2026-12-31.",
+      "location": "KEV CVE-2026-139968, shortDescription, dateAdded and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-139968",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-139968"
+    }
+  ],
+  "exploitation_hunts": [
+    "HF-2026-0097"
+  ],
+  "first_retrieved": "2026-12-29T04:40:37Z",
+  "hunts": [],
+  "id": "HF-INT-6BF23031F66B90",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Movable Type",
+  "published": "2026-12-28",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-253932536AB08D"
+  ],
+  "release_id": "hf-20261231-f38a7eb3b6ca",
+  "remediation_due": "2026-12-31",
+  "retrieved": "2026-12-31T13:11:01Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "f0d25e87ab61a8ffed291027f047fef41841806e25c812a68be7fad879501b7d",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-139968",
+  "status": "active",
+  "summary": "CISA added CVE-2026-139968 to KEV based on active exploitation. Six Apart Movable Type installations may permit unauthorized Perl code execution. Check deployed versions and review unexpected web application activity. Federal remediation due 2026-12-31.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Six Apart Movable Type Code Injection Vulnerability",
+  "updated": "2026-12-29T19:02:17Z",
+  "vendor": "Six Apart"
+}
