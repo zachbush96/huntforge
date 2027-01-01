@@ -1,0 +1,52 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-160308",
+    "CVE-2026-160309",
+    "CVE-2026-160310",
+    "CVE-2026-160325"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CERT-FR lists four vulnerabilities in easypanel before 2.32.2 involving security policy bypass or remote code execution. The advisory references a public proof of concept. It does not establish exploitation in the wild.",
+      "location": "Risques, Systemes affectes, Identifiants and Solutions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "cert-fr",
+      "source_id": "cert-fr:CERTFR-2026-AVI-1756",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1756/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-28T23:06:05Z",
+  "hunts": [
+    "HF-2026-0094"
+  ],
+  "id": "HF-INT-D5685F7E222745",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Advisory",
+  "published": "2026-12-28",
+  "related": [],
+  "release_id": "hf-20270101-a43824f0b0a0",
+  "retrieved": "2027-01-01T20:52:43Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "24ad6899c9025c702e9759bdb24926932b983fb047e8975a24176a3e69e4da81",
+  "software": [],
+  "source": "cert-fr",
+  "source_id": "cert-fr:CERTFR-2026-AVI-1756",
+  "status": "active",
+  "summary": "CERT-FR lists four vulnerabilities in easypanel before 2.32.2 involving security policy bypass or remote code execution. The advisory references a public proof of concept. It does not establish exploitation in the wild.",
+  "tags": [
+    "Vulnerability management"
+  ],
+  "techniques": [
+    "T1190"
+  ],
+  "title": "Multiples vulnérabilités dans easypanel (28 décembre 2026)",
+  "updated": "2026-12-30T22:39:19Z"
+}

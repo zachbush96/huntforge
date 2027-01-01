@@ -1,0 +1,72 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-161211"
+  ],
+  "epss": [
+    {
+      "date": "2027-01-01",
+      "epss": "0.062580000",
+      "percentile": "0.939730000"
+    },
+    {
+      "date": "2026-12-31",
+      "epss": "0.06258000",
+      "percentile": "0.93966000"
+    },
+    {
+      "date": "2026-12-30",
+      "epss": "0.06258000",
+      "percentile": "0.93960000"
+    },
+    {
+      "date": "2026-12-29",
+      "epss": "0.02955000",
+      "percentile": "0.87987000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA added CVE-2026-161211 to KEV based on active exploitation. Nu Html Checker web services may execute commands with the checker service account when processing an untrusted schema. Review the deployed checker version and unexpected child processes. Federal remediation due 2027-01-01.",
+      "location": "KEV CVE-2026-161211, shortDescription, dateAdded and dueDate",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-29",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-161211",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211"
+    }
+  ],
+  "exploitation_hunts": [
+    "HF-2026-0088",
+    "HF-2026-0098"
+  ],
+  "first_retrieved": "2026-12-29T19:02:17Z",
+  "hunts": [],
+  "id": "HF-INT-972FCEB93F8C63",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Nu.Validator",
+  "published": "2026-12-29",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-9A277E787E171C"
+  ],
+  "release_id": "hf-20270101-a43824f0b0a0",
+  "remediation_due": "2027-01-01",
+  "retrieved": "2027-01-01T20:52:43Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "87217ae0448928873c46d204d4f5af45329a32b4d24cdadbc56582e1d613166c",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-161211",
+  "status": "active",
+  "summary": "CISA added CVE-2026-161211 to KEV based on active exploitation. Nu Html Checker web services may execute commands with the checker service account when processing an untrusted schema. Review the deployed checker version and unexpected child processes. Federal remediation due 2027-01-01.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+  "updated": "2026-12-29T19:02:17Z",
+  "vendor": "Validator"
+}

@@ -1,0 +1,6 @@
+DeviceFileEvents
+| where TimeGenerated > ago(7d)
+| where ActionType == "FileDeleted" and FileName =~ ".htaccess"
+| where FolderPath matches regex @"(?i)[\\/]glpi[\\/]files[\\/]?$"
+| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName
+| top 200 by TimeGenerated desc

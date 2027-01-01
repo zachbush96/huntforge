@@ -1,0 +1,7 @@
+DeviceNetworkEvents
+| where TimeGenerated > ago(7d)
+| where ActionType == "ConnectionSuccess"
+| extend MatchedIP = replace_string(tolower(RemoteIP), "::ffff:", "")
+| where (MatchedIP == "8.210.69.51" and RemotePort in (9876, 9092)) or (MatchedIP == "47.239.64.37" and RemotePort in (7006, 7007)) or (RemotePort == 443 and MatchedIP in ("47.238.130.37", "8.210.203.136", "8.210.20.147"))
+| project TimeGenerated, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, MatchedIP, RemotePort
+| order by TimeGenerated desc

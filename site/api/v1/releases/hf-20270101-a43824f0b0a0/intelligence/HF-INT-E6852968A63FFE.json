@@ -1,0 +1,49 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-160184"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CERT-FR reports remote code execution risk in HestiaCP before 1.10.6. The advisory cites a published proof of concept. It does not establish exploitation in the wild.",
+      "location": "Risques, Systemes affectes, Identifiants and Solutions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "cert-fr",
+      "source_id": "cert-fr:CERTFR-2026-AVI-1755",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1755/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-28T23:06:05Z",
+  "hunts": [
+    "HF-2026-0096"
+  ],
+  "id": "HF-INT-E6852968A63FFE",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Advisory",
+  "published": "2026-12-28",
+  "related": [],
+  "release_id": "hf-20270101-a43824f0b0a0",
+  "retrieved": "2027-01-01T20:52:43Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "b65045d9d543a9e0710dba3849f04422775902e904b1f39ca204fe4e1e873f1b",
+  "software": [],
+  "source": "cert-fr",
+  "source_id": "cert-fr:CERTFR-2026-AVI-1755",
+  "status": "active",
+  "summary": "CERT-FR reports remote code execution risk in HestiaCP before 1.10.6. The advisory cites a published proof of concept. It does not establish exploitation in the wild.",
+  "tags": [
+    "Vulnerability management"
+  ],
+  "techniques": [
+    "T1190"
+  ],
+  "title": "Vulnérabilité dans HestiaCP (28 décembre 2026)",
+  "updated": "2026-12-30T22:39:19Z"
+}

@@ -1,0 +1,50 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-162163",
+    "CVE-2026-162164"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CERT-FR reports remote code execution and security policy bypass risks in Meteor. Check releases before 3.4.4 and 3.5.x before 3.5.5.",
+      "location": "Risques, Systemes affectes, Identifiants and Solutions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-30",
+      "source": "cert-fr",
+      "source_id": "cert-fr:CERTFR-2026-AVI-1758",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1758/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-30T20:15:20Z",
+  "hunts": [
+    "HF-2026-0090"
+  ],
+  "id": "HF-INT-5A7AF51E360663",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Advisory",
+  "published": "2026-12-30",
+  "related": [],
+  "release_id": "hf-20270101-a43824f0b0a0",
+  "retrieved": "2027-01-01T20:52:43Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "856848ea2acc646e1415cd99a5afeecb27b3d93ba6a6d4cff39ab9d932334d25",
+  "software": [],
+  "source": "cert-fr",
+  "source_id": "cert-fr:CERTFR-2026-AVI-1758",
+  "status": "active",
+  "summary": "CERT-FR reports remote code execution and security policy bypass risks in Meteor. Check releases before 3.4.4 and 3.5.x before 3.5.5.",
+  "tags": [
+    "Vulnerability management"
+  ],
+  "techniques": [
+    "T1190"
+  ],
+  "title": "Multiples vulnérabilités dans Meteor (30 décembre 2026)",
+  "updated": "2026-12-30T22:39:19Z"
+}

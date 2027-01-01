@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("AnyDesk.exe", "ScreenConnect.ClientService.exe")
+| where InitiatingProcessFileName in~ ("w3wp.exe", "winword.exe", "excel.exe", "outlook.exe")
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName
+| top 200 by Timestamp desc

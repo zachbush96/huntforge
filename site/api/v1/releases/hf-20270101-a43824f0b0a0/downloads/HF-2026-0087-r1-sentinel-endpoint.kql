@@ -1,0 +1,6 @@
+DeviceFileEvents
+| where TimeGenerated > ago(7d)
+| where ActionType in ("FileCreated", "FileModified") and FileName endswith ".php"
+| where FolderPath has "genericobject" and FolderPath has_any ("locales", "locale")
+| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName
+| top 200 by TimeGenerated desc

@@ -1,0 +1,112 @@
+{
+  "confidence": "Analyst triage hypothesis. ATT&CK describes the investigation focus. A result alone does not confirm compromise or attribution.",
+  "considerations": [
+    "Requires SecurityAlert in the selected profile. Missing fields or collection gaps can hide activity.",
+    "Vulnerability scans, blocked attempts, simulations and informational alerts can include the same identifiers.",
+    "Confirm the named asset runs an affected Trellix, PaperCut and vCenter version. Compare alert timing to patch history and inspect service logs for successful requests and unexpected changes."
+  ],
+  "cves": [
+    "CVE-2026-107101",
+    "CVE-2026-107105",
+    "CVE-2026-13403",
+    "CVE-2026-149566",
+    "CVE-2026-160616",
+    "CVE-2026-160618",
+    "CVE-2026-160619",
+    "CVE-2026-94182"
+  ],
+  "description": "Existing alert review only. The detection provider must name the CVE and supply exploitation context. Restrict interpretation to externally reachable services. Missing alerts do not establish safety.",
+  "evidence": [
+    {
+      "claim": "CISA added eight vulnerabilities affecting Trellix HX, PaperCut and VMware vCenter to KEV. Review the linked KEV entries for product impact and remediation.",
+      "location": "Opening paragraph and list of KEV additions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-30",
+      "source": "cisa-advisories",
+      "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "expected_output": "One latest alert per ID with the first matching CVE and affected entity. Check the original alert for additional CVEs.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-30T22:39:19Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "An exploitation alert naming a Trellix, PaperCut and vCenter advisory CVE may identify an affected service needing investigation.",
+  "id": "HF-2026-0099",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "SecurityAlert",
+  "profiles": [
+    "sentinel-alerts"
+  ],
+  "published": "2026-12-30T22:39:19Z",
+  "release_id": "hf-20270101-a43824f0b0a0",
+  "research": "week52-6725b",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "e4c6dbc492dd613588e22c41e537972e7b2d87691610eb85b639db898dd4f811",
+  "source_ids": [
+    "HF-INT-7A6FC91346725B"
+  ],
+  "source_published": "2026-12-30",
+  "status": "partially_validated",
+  "tactic": "Initial Access",
+  "tags": [
+    "Identity",
+    "Exploitation"
+  ],
+  "technique": "T1190",
+  "title": "Trellix, PaperCut and vCenter Exploitation Alert Review",
+  "updated": "2026-12-30T22:39:19Z",
+  "validation": {
+    "date": "2026-12-30T22:39:19Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-alerts": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(1d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(14d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(3d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(30d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "SecurityAlert\n| where TimeGenerated > ago(7d)\n| where isnotempty(SystemAlertId)\n| extend Evidence = strcat(AlertName, \" \", Description, \" \", tostring(ExtendedProperties))\n| extend MatchedCVE = toupper(extract(@\"(?i)\\b(?:CVE-2026-107101|CVE-2026-107105|CVE-2026-13403|CVE-2026-149566|CVE-2026-160616|CVE-2026-160618|CVE-2026-160619|CVE-2026-94182)\\b\", 0, Evidence))\n| where isnotempty(MatchedCVE)\n| where tostring(Techniques) contains \"T1190\" or AlertName has_any (\"exploit\", \"exploitation\", \"intrusion\")\n| summarize arg_max(TimeGenerated, AlertName, AlertSeverity, CompromisedEntity, ProductName, MatchedCVE) by SystemAlertId\n| top 200 by TimeGenerated desc\n"
+        }
+      },
+      "table": "SecurityAlert",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

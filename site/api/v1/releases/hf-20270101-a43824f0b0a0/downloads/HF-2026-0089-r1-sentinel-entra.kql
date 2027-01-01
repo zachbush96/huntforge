@@ -1,0 +1,11 @@
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where Category =~ "ApplicationManagement" and Result =~ "success"
+| where OperationName =~ "Add service principal credentials" or OperationName has_all ("certificates", "secrets", "application")
+| extend Caller = tostring(InitiatedBy.app.servicePrincipalId)
+| where isnotempty(Caller)
+| mv-expand Target = TargetResources
+| extend TargetId = tostring(Target.id), TargetType = tostring(Target.type)
+| where TargetType in~ ("Application", "ServicePrincipal") and isnotempty(TargetId) and Caller != TargetId
+| project TimeGenerated, Caller, TargetId, TargetType, OperationName, CorrelationId
+| top 200 by TimeGenerated desc
