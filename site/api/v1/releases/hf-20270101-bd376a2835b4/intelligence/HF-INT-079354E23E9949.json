@@ -1,0 +1,136 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-107101"
+  ],
+  "epss": [
+    {
+      "date": "2026-12-31",
+      "epss": "0.013460000",
+      "percentile": "0.731580000"
+    },
+    {
+      "date": "2026-12-30",
+      "epss": "0.00808000",
+      "percentile": "0.58717000"
+    },
+    {
+      "date": "2026-12-29",
+      "epss": "0.00808000",
+      "percentile": "0.58687000"
+    },
+    {
+      "date": "2026-12-28",
+      "epss": "0.00808000",
+      "percentile": "0.58671000"
+    },
+    {
+      "date": "2026-12-27",
+      "epss": "0.00808000",
+      "percentile": "0.58651000"
+    },
+    {
+      "date": "2026-12-26",
+      "epss": "0.00808000",
+      "percentile": "0.58634000"
+    },
+    {
+      "date": "2026-12-25",
+      "epss": "0.00808000",
+      "percentile": "0.58766000"
+    },
+    {
+      "date": "2026-12-24",
+      "epss": "0.00699000",
+      "percentile": "0.55010000"
+    },
+    {
+      "date": "2026-12-23",
+      "epss": "0.00699000",
+      "percentile": "0.54968000"
+    },
+    {
+      "date": "2026-12-22",
+      "epss": "0.00699000",
+      "percentile": "0.54860000"
+    },
+    {
+      "date": "2026-12-21",
+      "epss": "0.00699000",
+      "percentile": "0.54869000"
+    },
+    {
+      "date": "2026-12-20",
+      "epss": "0.00699000",
+      "percentile": "0.54858000"
+    },
+    {
+      "date": "2026-12-19",
+      "epss": "0.00699000",
+      "percentile": "0.54833000"
+    },
+    {
+      "date": "2026-12-18",
+      "epss": "0.00699000",
+      "percentile": "0.54894000"
+    },
+    {
+      "date": "2026-12-17",
+      "epss": "0.00699000",
+      "percentile": "0.54842000"
+    },
+    {
+      "date": "2026-12-16",
+      "epss": "0.00699000",
+      "percentile": "0.54819000"
+    },
+    {
+      "date": "2026-12-15",
+      "epss": "0.00577000",
+      "percentile": "0.49113000"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CISA listed this vulnerability based on evidence of exploitation in the wild.",
+      "location": "KEV catalog entry",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-30",
+      "source": "cisa-kev",
+      "source_id": "CVE-2026-107101",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107101"
+    }
+  ],
+  "exploitation_hunts": [
+    "HF-2026-0099"
+  ],
+  "first_retrieved": "2026-12-30T22:39:19Z",
+  "hunts": [],
+  "id": "HF-INT-079354E23E9949",
+  "in_window": true,
+  "kind": "Vulnerability",
+  "product": "Trellix HX Console",
+  "published": "2026-12-30",
+  "ransomware_use": "unknown",
+  "related": [
+    "HF-INT-7A6FC91346725B"
+  ],
+  "release_id": "hf-20270101-bd376a2835b4",
+  "remediation_due": "2027-01-02",
+  "retrieved": "2027-01-01T13:15:23Z",
+  "revision": 1,
+  "schema_version": 1,
+  "severity": "high",
+  "signature": "fc78e7b8eefa7dd279e48e72f20c7d1c61698417357d92f006ec5993c66a0513",
+  "source": "cisa-kev",
+  "source_id": "CVE-2026-107101",
+  "status": "active",
+  "summary": "CISA added CVE-2026-107101 to the Known Exploited Vulnerabilities catalog based on evidence of exploitation in the wild. Federal remediation due 2027-01-02.",
+  "tags": [
+    "Exploitation"
+  ],
+  "title": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+  "updated": "2026-12-30T22:39:19Z",
+  "vendor": "Trellix"
+}

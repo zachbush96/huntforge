@@ -1,0 +1,8 @@
+MicrosoftGraphActivityLogs
+| where TimeGenerated > ago(14d)
+| where RequestMethod =~ "GET" and isnotempty(ServicePrincipalId)
+| where tostring(parse_url(RequestUri).Path) has "messages"
+| where RequestUri contains "$search=" or RequestUri contains "%24search="
+| summarize Searches=count(), Successes=countif(ResponseStatusCode between (200 .. 299)) by AppId, ServicePrincipalId, IPAddress, Window=bin(TimeGenerated, 30m)
+| where Searches >= 3
+| order by Searches desc

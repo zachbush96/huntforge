@@ -1,0 +1,5 @@
+DeviceNetworkEvents
+| where TimeGenerated > ago(7d)
+| where tolower(tostring(split(replace_regex(RemoteUrl, @"(?i)^https?://", ""), "/")[0])) in~ ("442.open-fast-ports.com", "442.fast-ports.com", "442.bot-ports.com", "support.open-port-online.xyz", "open.open-port-online.xyz", "support.open-port-vpn.top", "open2.trusts-vpns.top", "safe.trusts-vpns.top", "update.tap-vpns.top", "enter.fast-ports.com", "enter.open-fast-ports.com", "dl.services-manager.org", "dl.ddu.software", "updateblocker.org", "updateblocker.io", "3-shared-ai.theworkpc.com", "downloadputty.net", "downloadputty.io", "download-putty.org", "forticlient.io", "crystal-diskinfo.net", "occt.dev", "hibit-uninstaller.com", "winmerge.io", "ventoy.io", "cpuz.online")
+| project TimeGenerated, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName
+| top 200 by TimeGenerated desc

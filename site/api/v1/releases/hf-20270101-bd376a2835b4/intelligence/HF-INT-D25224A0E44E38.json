@@ -1,0 +1,49 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [
+    "CVE-2026-138046"
+  ],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "CERT-FR reports a security policy bypass in Apache Tomcat. It recommends checking the vendor fixes for branches 9.0, 10.1 and 11.0. The advisory lists fixed releases 9.0.125, 10.1.63 and 11.0.30 respectively. It reports publication of a proof of concept on December 23, 2026, which does not establish exploitation in the wild.",
+      "location": "Risques, Systemes affectes, Identifiants and Solutions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-24",
+      "source": "cert-fr",
+      "source_id": "cert-fr:CERTFR-2026-AVI-1753",
+      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1753/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-24T19:32:00Z",
+  "hunts": [
+    "HF-2026-0092"
+  ],
+  "id": "HF-INT-D25224A0E44E38",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Advisory",
+  "published": "2026-12-24",
+  "related": [],
+  "release_id": "hf-20270101-bd376a2835b4",
+  "retrieved": "2027-01-01T13:15:23Z",
+  "revision": 3,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "2003d4e93df04c7b84af83b1d5c9e2b3359ce08771d667b70200aa978f87bade",
+  "software": [],
+  "source": "cert-fr",
+  "source_id": "cert-fr:CERTFR-2026-AVI-1753",
+  "status": "active",
+  "summary": "CERT-FR reports a security policy bypass in Apache Tomcat. It recommends checking the vendor fixes for branches 9.0, 10.1 and 11.0. The advisory lists fixed releases 9.0.125, 10.1.63 and 11.0.30 respectively. It reports publication of a proof of concept on December 23, 2026, which does not establish exploitation in the wild.",
+  "tags": [
+    "Vulnerability management"
+  ],
+  "techniques": [
+    "T1190"
+  ],
+  "title": "Vulnérabilité dans Apache Tomcat (24 décembre 2026)",
+  "updated": "2026-12-30T22:39:19Z"
+}

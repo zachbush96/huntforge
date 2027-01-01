@@ -1,0 +1,105 @@
+{
+  "confidence": "Analyst triage hypothesis. ATT&CK describes the investigation focus. A result alone does not confirm compromise or attribution.",
+  "considerations": [
+    "Requires DeviceFileEvents in the selected profile. Missing fields or collection gaps can hide activity.",
+    "Authorized translation, object administration or plugin upgrades.",
+    "Correlate with object-type audit history and compare changed files to known-good copies."
+  ],
+  "cves": [
+    "CVE-2026-52728"
+  ],
+  "description": "Analyst inference from documented product behavior. A match is not proof of exploitation. Scope results to confirmed affected deployments. Scope to affected assets for CVE-2026-52728. The query is an inferred check based on the linked KEV impact, not a published detection. Review GenericObject locale files alongside the vendor guidance referenced by CISA.",
+  "evidence": [
+    {
+      "claim": "CISA added vulnerabilities affecting GLPI, GenericObject, CAREL boss and Nu Html Checker to KEV. Review the linked KEV entries for product impact and remediation.",
+      "location": "Opening paragraph and list of KEV additions",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-29",
+      "source": "cisa-advisories",
+      "source_id": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+    }
+  ],
+  "expected_output": "One created or modified PHP file under a matching locale path.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-30T22:39:19Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "PHP locale file changes in GenericObject paths outside a planned object update deserve investigation. This narrow path heuristic can miss custom deployments.",
+  "id": "HF-2026-0087",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceFileEvents",
+  "profiles": [
+    "sentinel-endpoint"
+  ],
+  "published": "2026-12-30T22:39:19Z",
+  "release_id": "hf-20270101-bd376a2835b4",
+  "research": "week52-e171c",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "2d2ced38295872df1f6b910e9aacb532e609ccc4116c4746c9f4f305127b7b91",
+  "source_ids": [
+    "HF-INT-9A277E787E171C"
+  ],
+  "source_published": "2026-12-29",
+  "status": "partially_validated",
+  "tactic": "Initial Access",
+  "tags": [
+    "Identity",
+    "Exploitation"
+  ],
+  "technique": "T1190",
+  "title": "GenericObject PHP Locale File Changes",
+  "updated": "2026-12-30T22:39:19Z",
+  "validation": {
+    "date": "2026-12-30T22:39:19Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where ActionType in (\"FileCreated\", \"FileModified\") and FileName endswith \".php\"\n| where FolderPath has \"genericobject\" and FolderPath has_any (\"locales\", \"locale\")\n| project TimeGenerated, DeviceName, FolderPath, FileName, ActionType, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceFileEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+DeviceFileEvents
+| where TimeGenerated > ago(14d)
+| where InitiatingProcessFileName =~ "DeutzUpdateTool.exe"
+| where ActionType in~ ("FileCreated", "FileModified")
+| where FolderPath endswith @"\Start Menu\Programs\Startup" or FolderPath contains @"\Start Menu\Programs\Startup\"
+| where FileName endswith ".vbs" or FileName endswith ".ps1"
+| project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, InitiatingProcessFileName
+| order by TimeGenerated desc
