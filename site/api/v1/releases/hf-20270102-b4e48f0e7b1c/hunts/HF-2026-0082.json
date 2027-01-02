@@ -1,0 +1,102 @@
+{
+  "confidence": "Analyst triage hypothesis. ATT&CK describes the investigation focus. A result alone does not confirm compromise or attribution.",
+  "considerations": [
+    "Requires DeviceFileEvents in the selected profile. Missing fields or collection gaps can hide activity.",
+    "Quarantined samples, research copies and authorized incident response.",
+    "Confirm file origin, execution, service creation and child process timeline before escalation."
+  ],
+  "description": "Exact historical file matches only. Two repurposed legitimate files excluded. Per-host changes or absent hashes reduce coverage.",
+  "evidence": [
+    {
+      "claim": "Unit 42 documents misuse of ScreenConnect and AnyDesk. Check installer ancestry, paths, related file hashes and network activity against authorized support operations. Tool presence alone does not show misuse.",
+      "location": "Delivery, Hiding, Impact and Indicators of Compromise, including Table 1",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "unit-42",
+      "source_id": "unit-42:192526",
+      "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/"
+    }
+  ],
+  "expected_output": "One file event matching a reported SHA-256. A file match does not establish execution.",
+  "history": [
+    {
+      "change": "Created",
+      "date": "2026-12-30T22:39:19Z",
+      "revision": 1,
+      "summary": "Created evidence-backed hunt and validated all supported variants."
+    }
+  ],
+  "hypothesis": "Reported loader, configured client, script, miner or web shell artifacts may remain on endpoints.",
+  "id": "HF-2026-0082",
+  "indicator_ids": [],
+  "lookback": 7,
+  "performance": "Time filter first, then table-specific predicates and a narrow projection.",
+  "primary_table": "DeviceFileEvents",
+  "profiles": [
+    "sentinel-endpoint"
+  ],
+  "published": "2026-12-30T22:39:19Z",
+  "release_id": "hf-20270102-b4e48f0e7b1c",
+  "research": "week52-15c10",
+  "revision": 1,
+  "schema_version": 1,
+  "scope": "Evidence review, static checks, Microsoft Kusto syntax and schema analysis. Engine and workspace execution not run.",
+  "signature": "82e6a22ce6dfaa9e7071536ac4fb4fd1fc69a6788e45bf558726ff2bc57ede8a",
+  "source_ids": [
+    "HF-INT-111D3BB6215C10"
+  ],
+  "source_published": "2026-12-28",
+  "status": "partially_validated",
+  "tactic": "Command and Control",
+  "tags": [
+    "APT Activity",
+    "LOLBins"
+  ],
+  "technique": "T1105",
+  "title": "Unit 42 Remote Support Campaign File Matches",
+  "updated": "2026-12-30T22:39:19Z",
+  "validation": {
+    "date": "2026-12-30T22:39:19Z",
+    "validator": "Microsoft.Azure.Kusto.Language 12.4.1",
+    "variants_checked": 10
+  },
+  "variants": {
+    "sentinel-endpoint": {
+      "profile_revision": 2,
+      "queries": {
+        "1": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(1d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "14": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(14d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "3": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(3d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "30": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(30d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        },
+        "7": {
+          "json": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n| summarize Results = make_list(pack_all())\n| project JSON = tostring(Results)\n",
+          "table": "DeviceFileEvents\n| where TimeGenerated > ago(7d)\n| where SHA256 in~ (\"c59e673c2960bdaa3f48d9ed4c9111503bfd53906e0883cf026596fce75832c7\", \"a6719d57611e189cc0f74a08337923534b0bda0f5be8694ab8bfbc58430b2958\", \"c934cc868a7e985753ccaaef66d3e0714819be1d5549d600e113e09c93142cb9\", \"1a287a7f08f184429e4b34834da50e8b8c6e21b680f417af520c9ffe19f71eac\", \"c5a23de2786d9984976938a9c73876c6642838b3f95ab62d866d4c6fe540d91c\", \"4491af3af73e33d98da93c26c438ed8f28cc4635a8b41d5ede5e415a8be43c7f\", \"8eecfde0514d6750e74c4866d9defd648d5c68d878f2b9ebe004ce78792eeaa3\", \"174c1065b52e870ae00bfcde4b30ccdd475da0800d54b1662e3b1dfa06b18230\", \"6d962885ba35313dc82a428cfe8f4a4bd704795b7c0864334a37c098f22f66f0\", \"26955ef5b97d2c3d5387dc692bf07a5e10117e85b96159b5ef102ab16f6e14d2\", \"415955f5243168e87dd6c8b370b68b1ad874e506867a7f613fb080b4325b00c4\", \"530a49321712c3d94ebec914c077f52815c81a5f2aaa127d2d0b5b213db3f927\")\n| project TimeGenerated, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessFileName\n| top 200 by TimeGenerated desc\n"
+        }
+      },
+      "table": "DeviceFileEvents",
+      "validation": {
+        "analyst": "not_run",
+        "engine": "not_run",
+        "evidence": "pass",
+        "schema": "pass",
+        "static": "pass",
+        "syntax": "pass",
+        "synthetic_fixture": "not_run",
+        "workspace": "not_run"
+      }
+    }
+  }
+}

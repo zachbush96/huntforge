@@ -1,0 +1,5 @@
+CommonSecurityLog
+| where TimeGenerated > ago(7d)
+| where RequestClientApplication startswith "artex-enrich/"
+| project TimeGenerated, SourceIP, DestinationHostName, DestinationIP, DeviceAction, DeviceProduct, RequestClientApplication
+| order by TimeGenerated desc

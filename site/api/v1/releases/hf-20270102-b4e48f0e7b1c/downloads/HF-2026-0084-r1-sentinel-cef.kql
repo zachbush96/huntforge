@@ -1,0 +1,5 @@
+CommonSecurityLog
+| where TimeGenerated > ago(7d)
+| where RequestClientApplication =~ "MinerClient/1.0" and RequestURL matches regex @"/(ws|api/boot/event|api/claude/upload|api/discord/upload|api/cookies/tool-info/)(\?|$)"
+| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct
+| top 200 by TimeGenerated desc

@@ -1,0 +1,6 @@
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where ProcessCommandLine matches regex @"(?i)(?:^|[/\s])wln[.]ink/i(?:[?#\s\x22\x27]|$)"
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath, InitiatingProcessFileName, ProcessCommandLine
+| order by Timestamp desc

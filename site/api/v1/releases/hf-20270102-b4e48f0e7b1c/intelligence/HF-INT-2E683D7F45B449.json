@@ -1,0 +1,47 @@
+{
+  "confidence": "Publisher-reported",
+  "cves": [],
+  "epss": [],
+  "evidence": [
+    {
+      "claim": "Securelist describes periodic callbacks, including fixed and variable intervals. Regular traffic can also come from routine services.",
+      "location": "Beaconing, Framework examples and timing discussion",
+      "modified": null,
+      "observation_date": null,
+      "published": "2026-12-28",
+      "source": "securelist",
+      "source_id": "securelist:122579",
+      "url": "https://securelist.com/tr/how-malware-communicates-with-c2-servers/122579/"
+    }
+  ],
+  "exploitation_hunts": [],
+  "first_retrieved": "2026-12-28T13:13:45Z",
+  "hunts": [
+    "HF-2026-0078"
+  ],
+  "id": "HF-INT-2E683D7F45B449",
+  "in_window": true,
+  "indicators": [],
+  "kind": "Research",
+  "published": "2026-12-28",
+  "related": [],
+  "release_id": "hf-20270102-b4e48f0e7b1c",
+  "retrieved": "2027-01-02T13:11:47Z",
+  "revision": 2,
+  "schema_version": 1,
+  "severity": "unrated",
+  "signature": "455e55de17641dee1eee18f8dde5259ff5debab7d2cd414d0b3f3e5ca3de1937",
+  "software": [],
+  "source": "securelist",
+  "source_id": "securelist:122579",
+  "status": "active",
+  "summary": "Securelist describes periodic callbacks, including fixed and variable intervals. Regular traffic can also come from routine services.",
+  "tags": [
+    "Malware"
+  ],
+  "techniques": [
+    "T1071"
+  ],
+  "title": "What happens after infection? A look at common C2 communication methods",
+  "updated": "2026-12-30T22:39:19Z"
+}

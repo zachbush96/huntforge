@@ -1,0 +1,5 @@
+CommonSecurityLog
+| where TimeGenerated > ago(7d)
+| where RequestURL matches regex @"(?i)/nu/?\?[^#]*\b(schema|preset)="
+| project TimeGenerated, SourceIP, DestinationIP, DeviceAction, DeviceProduct
+| top 200 by TimeGenerated desc
